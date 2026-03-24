@@ -42,61 +42,131 @@ const subjectColors: Record<Subject, string> = {
   science: '#5A5A40',
 };
 
-const subjectConfig: Record<Subject, { id: string; name: string; icon: React.ReactNode; component: React.ReactNode }[]> = {
+type SubTopic = { id: string; name: string; component: React.ReactNode };
+type Topic = { id: string; name: string; icon: React.ReactNode; subTopics?: SubTopic[]; component?: React.ReactNode };
+type SubjectConfig = Record<Subject, Topic[]>;
+
+const subjectConfig: SubjectConfig = {
   polity: [
-    { id: 'tree', name: 'Constitutional Tree', icon: <BookOpen size={18} />, component: <ConstitutionalTree /> },
-    { id: 'preamble', name: 'Preamble', icon: <FileText size={18} />, component: <SubjectPage title="Preamble" subTopics={{ intro: { title: 'Philosophy', details: 'Objectives and significance.' } }} /> },
-    { id: 'fr', name: 'Fundamental Rights', icon: <Scale size={18} />, component: <SubjectPage title="Fundamental Rights" subTopics={{ rights: { title: 'Articles 12-35', details: 'Rights and restrictions.' } }} /> },
-    { id: 'dpsp', name: 'DPSP', icon: <Scale size={18} />, component: <SubjectPage title="DPSP" subTopics={{ dpsp: { title: 'Articles 36-51', details: 'Socio-economic goals.' } }} /> },
-    { id: 'bill', name: 'Bill Lifecycle', icon: <FileText size={18} />, component: <BillLifecycle /> },
-    { id: 'federal', name: 'Federal Structure', icon: <Scale size={18} />, component: <FederalStructure /> },
-    { id: 'amendment', name: 'Amendment Process', icon: <Edit3 size={18} />, component: <AmendmentProcess /> },
-    { id: 'emergency', name: 'Emergency Provisions', icon: <AlertTriangle size={18} />, component: <EmergencyProvisions /> },
-    { id: 'map', name: 'Constitutional Map', icon: <MapIcon size={18} />, component: <ConstitutionalMap /> },
+    { 
+      id: 'constitution', name: 'Constitution', icon: <BookOpen size={18} />, 
+      subTopics: [
+        { id: 'tree', name: 'Constitutional Tree', component: <ConstitutionalTree /> },
+        { id: 'preamble', name: 'Preamble', component: <SubjectPage title="Preamble" subTopics={{ intro: { title: 'Philosophy', details: 'Objectives and significance.' } }} /> },
+        { id: 'map', name: 'Constitutional Map', component: <ConstitutionalMap /> },
+      ] 
+    },
+    { 
+      id: 'rights', name: 'Rights & Duties', icon: <Scale size={18} />,
+      subTopics: [
+        { id: 'fr', name: 'Fundamental Rights', component: <SubjectPage title="Fundamental Rights" subTopics={{ rights: { title: 'Articles 12-35', details: 'Rights and restrictions.' } }} /> },
+        { id: 'dpsp', name: 'DPSP', component: <SubjectPage title="DPSP" subTopics={{ dpsp: { title: 'Articles 36-51', details: 'Socio-economic goals.' } }} /> },
+      ]
+    },
+    { 
+      id: 'governance', name: 'Governance', icon: <FileText size={18} />,
+      subTopics: [
+        { id: 'bill', name: 'Bill Lifecycle', component: <BillLifecycle /> },
+        { id: 'federal', name: 'Federal Structure', component: <FederalStructure /> },
+        { id: 'amendment', name: 'Amendment Process', component: <AmendmentProcess /> },
+        { id: 'emergency', name: 'Emergency Provisions', component: <EmergencyProvisions /> },
+      ]
+    },
   ],
   history: [
-    { id: 'timeline', name: 'History Timeline', icon: <HistoryIcon size={18} />, component: <HistoryTimeline onViewDetails={(name) => {}} /> },
-    { id: 'ancient', name: 'Ancient India', icon: <BookOpen size={18} />, component: <AncientIndia /> },
-    { id: 'medieval', name: 'Medieval India', icon: <BookOpen size={18} />, component: <MedievalIndia /> },
-    { id: 'modern', name: 'Modern India', icon: <BookOpen size={18} />, component: <ModernIndia /> },
+    { 
+      id: 'timeline', name: 'Timeline', icon: <HistoryIcon size={18} />, component: <HistoryTimeline onViewDetails={(name) => {}} /> 
+    },
+    { 
+      id: 'periods', name: 'Periods', icon: <BookOpen size={18} />,
+      subTopics: [
+        { id: 'ancient', name: 'Ancient India', component: <AncientIndia /> },
+        { id: 'medieval', name: 'Medieval India', component: <MedievalIndia /> },
+        { id: 'modern', name: 'Modern India', component: <ModernIndia /> },
+      ]
+    },
   ],
   geography: [
-    { id: 'physiographic', name: 'Physiographic Divisions', icon: <MapIcon size={18} />, component: <GeographyMap initialView="physiographic" /> },
-    { id: 'rivers', name: 'River Systems', icon: <MapIcon size={18} />, component: <GeographyMap initialView="rivers" /> },
-    { id: 'climate', name: 'Climate Zones', icon: <MapIcon size={18} />, component: <GeographyMap initialView="climate" /> },
-    { id: 'soil', name: 'Soil Types', icon: <Leaf size={18} />, component: <SubjectPage title="Soil Types" subTopics={{ types: { title: 'Soil Types', details: 'Alluvial, Black, Red, Laterite, etc.' } }} /> },
-    { id: 'vegetation', name: 'Vegetation', icon: <Leaf size={18} />, component: <SubjectPage title="Vegetation" subTopics={{ veg: { title: 'Vegetation', details: 'Tropical evergreen, deciduous, etc.' } }} /> },
+    { 
+      id: 'physical', name: 'Physical Geography', icon: <MapIcon size={18} />,
+      subTopics: [
+        { id: 'physiographic', name: 'Physiographic Divisions', component: <GeographyMap initialView="physiographic" /> },
+        { id: 'rivers', name: 'River Systems', component: <GeographyMap initialView="rivers" /> },
+        { id: 'climate', name: 'Climate Zones', component: <GeographyMap initialView="climate" /> },
+      ]
+    },
+    { 
+      id: 'resources', name: 'Resources', icon: <Leaf size={18} />,
+      subTopics: [
+        { id: 'soil', name: 'Soil Types', component: <SubjectPage title="Soil Types" subTopics={{ types: { title: 'Soil Types', details: 'Alluvial, Black, Red, Laterite, etc.' } }} /> },
+        { id: 'vegetation', name: 'Vegetation', component: <SubjectPage title="Vegetation" subTopics={{ veg: { title: 'Vegetation', details: 'Tropical evergreen, deciduous, etc.' } }} /> },
+      ]
+    },
   ],
   economy: [
-    { id: 'growth', name: 'Economic Growth', icon: <TrendingUp size={18} />, component: <SubjectPage title="Economic Growth" subTopics={{ growth: { title: 'Growth', details: 'GDP, inflation, and development.' } }} /> },
-    { id: 'flow', name: 'Economic Flow', icon: <TrendingUp size={18} />, component: <EconomicFlow /> },
-    { id: 'trade-analysis', name: 'Trade Analysis', icon: <Landmark size={18} />, component: <TradeAnalysis /> },
-    { id: 'trade-overview', name: 'Trade Overview', icon: <Globe size={18} />, component: <TradeOverview /> },
-    { id: 'banking', name: 'Banking System', icon: <Landmark size={18} />, component: <BankingSystem /> },
-    { id: 'fiscal', name: 'Fiscal Policy', icon: <FileText size={18} />, component: <FiscalPolicy /> },
-    { id: 'industry', name: 'Industry', icon: <Landmark size={18} />, component: <Industry /> },
+    { 
+      id: 'macro', name: 'Macroeconomics', icon: <TrendingUp size={18} />,
+      subTopics: [
+        { id: 'growth', name: 'Economic Growth', component: <SubjectPage title="Economic Growth" subTopics={{ growth: { title: 'Growth', details: 'GDP, inflation, and development.' } }} /> },
+        { id: 'flow', name: 'Economic Flow', component: <EconomicFlow /> },
+        { id: 'fiscal', name: 'Fiscal Policy', component: <FiscalPolicy /> },
+      ]
+    },
+    { 
+      id: 'sectors', name: 'Sectors', icon: <Landmark size={18} />,
+      subTopics: [
+        { id: 'banking', name: 'Banking System', component: <BankingSystem /> },
+        { id: 'industry', name: 'Industry', component: <Industry /> },
+        { id: 'trade-analysis', name: 'Trade Analysis', component: <TradeAnalysis /> },
+        { id: 'trade-overview', name: 'Trade Overview', component: <TradeOverview /> },
+      ]
+    },
   ],
   environment: [
-    { id: 'ecosystems', name: 'Ecosystems', icon: <Leaf size={18} />, component: <Ecosystems /> },
-    { id: 'biodiversity', name: 'Biodiversity', icon: <Leaf size={18} />, component: <Biodiversity /> },
-    { id: 'climate', name: 'Climate Change', icon: <AlertTriangle size={18} />, component: <ClimateChange /> },
-    { id: 'pollution', name: 'Pollution', icon: <AlertTriangle size={18} />, component: <Pollution /> },
-    { id: 'laws', name: 'Environmental Laws', icon: <AlertTriangle size={18} />, component: <SubjectPage title="Environmental Laws" subTopics={{ laws: { title: 'Laws', details: 'Wildlife Protection Act, Environment Protection Act, etc.' } }} /> },
+    { 
+      id: 'ecology', name: 'Ecology', icon: <Leaf size={18} />,
+      subTopics: [
+        { id: 'ecosystems', name: 'Ecosystems', component: <Ecosystems /> },
+        { id: 'biodiversity', name: 'Biodiversity', component: <Biodiversity /> },
+      ]
+    },
+    { 
+      id: 'issues', name: 'Environmental Issues', icon: <AlertTriangle size={18} />,
+      subTopics: [
+        { id: 'climate', name: 'Climate Change', component: <ClimateChange /> },
+        { id: 'pollution', name: 'Pollution', component: <Pollution /> },
+        { id: 'laws', name: 'Environmental Laws', component: <SubjectPage title="Environmental Laws" subTopics={{ laws: { title: 'Laws', details: 'Wildlife Protection Act, Environment Protection Act, etc.' } }} /> },
+      ]
+    },
   ],
   science: [
-    { id: 'ai', name: 'AI & Robotics', icon: <BrainCircuit size={18} />, component: <AIAndRobotics /> },
-    { id: 'comm', name: 'Communication Tech', icon: <Wifi size={18} />, component: <CommunicationTech /> },
-    { id: 'cyber', name: 'Cybersecurity', icon: <ShieldCheck size={18} />, component: <Cybersecurity /> },
-    { id: 'physics', name: 'Physics', icon: <Atom size={18} />, component: <Physics /> },
-    { id: 'chemistry', name: 'Chemistry', icon: <Atom size={18} />, component: <Chemistry /> },
-    { id: 'biology', name: 'Biology', icon: <Atom size={18} />, component: <Biology /> },
+    { 
+      id: 'tech', name: 'Technology', icon: <BrainCircuit size={18} />,
+      subTopics: [
+        { id: 'ai', name: 'AI & Robotics', component: <AIAndRobotics /> },
+        { id: 'comm', name: 'Communication Tech', component: <CommunicationTech /> },
+        { id: 'cyber', name: 'Cybersecurity', component: <Cybersecurity /> },
+      ]
+    },
+    { 
+      id: 'basics', name: 'Basic Sciences', icon: <Atom size={18} />,
+      subTopics: [
+        { id: 'physics', name: 'Physics', component: <Physics /> },
+        { id: 'chemistry', name: 'Chemistry', component: <Chemistry /> },
+        { id: 'biology', name: 'Biology', component: <Biology /> },
+      ]
+    },
   ],
 };
 
 export default function ContentGraph() {
   const [activeSubject, setActiveSubject] = useState<Subject>('polity');
-  const [activeTabId, setActiveTabId] = useState<string>(subjectConfig[activeSubject][0]?.id || '');
+  const [activeTopicId, setActiveTopicId] = useState<string>(subjectConfig[activeSubject][0]?.id || '');
+  const [activeSubTopicId, setActiveSubTopicId] = useState<string>(
+    subjectConfig[activeSubject][0]?.subTopics?.[0]?.id || subjectConfig[activeSubject][0]?.id || ''
+  );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>({ [activeTopicId]: true });
 
   const subjects: { id: Subject; name: string }[] = [
     { id: 'polity', name: 'Polity' },
@@ -107,30 +177,26 @@ export default function ContentGraph() {
     { id: 'science', name: 'Science' },
   ];
 
-  const currentTabs = subjectConfig[activeSubject];
+  const currentTopics = subjectConfig[activeSubject];
   
   let activeComponent;
-  if (!currentTabs || currentTabs.length === 0) {
+  const activeTopic = currentTopics.find(t => t.id === activeTopicId);
+  
+  if (activeTopic?.subTopics) {
+    const activeSubTopic = activeTopic.subTopics.find(st => st.id === activeSubTopicId);
+    activeComponent = activeSubTopic?.component;
+  } else {
+    activeComponent = activeTopic?.component;
+  }
+
+  if (!activeComponent) {
     activeComponent = (
       <div className="p-8 text-center text-gray-500 flex flex-col items-center justify-center h-full">
         <AlertTriangle size={48} className="mb-4 text-yellow-500" />
-        <h2 className="text-xl font-bold mb-2">No Content Available</h2>
-        <p>We are currently updating the content for this subject. Please check back later.</p>
+        <h2 className="text-xl font-bold mb-2">Content Unavailable</h2>
+        <p>The requested content is not available at the moment.</p>
       </div>
     );
-  } else {
-    const activeTab = currentTabs.find(t => t.id === activeTabId);
-    if (!activeTab || !activeTab.component) {
-      activeComponent = (
-        <div className="p-8 text-center text-gray-500 flex flex-col items-center justify-center h-full">
-          <AlertTriangle size={48} className="mb-4 text-yellow-500" />
-          <h2 className="text-xl font-bold mb-2">Visualization Missing</h2>
-          <p>The requested visualization is not available at the moment.</p>
-        </div>
-      );
-    } else {
-      activeComponent = activeTab.component;
-    }
   }
 
   return (
@@ -160,7 +226,10 @@ export default function ContentGraph() {
               <button
                 onClick={() => {
                   setActiveSubject(subject.id as Subject);
-                  setActiveTabId(subjectConfig[subject.id as Subject][0]?.id || '');
+                  const firstTopic = subjectConfig[subject.id as Subject][0];
+                  setActiveTopicId(firstTopic.id);
+                  setActiveSubTopicId(firstTopic.subTopics?.[0]?.id || firstTopic.id);
+                  setExpandedTopics({ [firstTopic.id]: true });
                   if (window.innerWidth < 768) setIsSidebarOpen(false);
                 }}
                 className={`w-full flex items-center justify-between px-4 py-3 text-sm font-bold uppercase tracking-wider ${
@@ -173,21 +242,46 @@ export default function ContentGraph() {
               </button>
               {activeSubject === subject.id && (
                 <nav className="px-2 pb-2 space-y-1">
-                  {subjectConfig[subject.id as Subject].map(tab => (
-                    <button
-                      key={tab.id}
-                      onClick={() => {
-                        setActiveTabId(tab.id);
-                        if (window.innerWidth < 768) setIsSidebarOpen(false);
-                      }}
-                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        activeTabId === tab.id ? 'bg-gray-100' : 'text-gray-600 hover:bg-gray-50'
-                      }`}
-                      style={activeTabId === tab.id ? { color: subjectColors[subject.id], backgroundColor: `${subjectColors[subject.id]}10` } : {}}
-                    >
-                      {tab.icon}
-                      {tab.name}
-                    </button>
+                  {subjectConfig[subject.id as Subject].map(topic => (
+                    <div key={topic.id}>
+                      <button
+                        onClick={() => {
+                          setExpandedTopics(prev => ({ ...prev, [topic.id]: !prev[topic.id] }));
+                          if (!topic.subTopics) {
+                            setActiveTopicId(topic.id);
+                            if (window.innerWidth < 768) setIsSidebarOpen(false);
+                          }
+                        }}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                          activeTopicId === topic.id ? 'bg-gray-100' : 'text-gray-600 hover:bg-gray-50'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          {topic.icon}
+                          {topic.name}
+                        </div>
+                        {topic.subTopics && <ChevronDown size={14} className={`transition-transform ${expandedTopics[topic.id] ? 'rotate-180' : ''}`} />}
+                      </button>
+                      {topic.subTopics && expandedTopics[topic.id] && (
+                        <div className="pl-9 pr-2 py-1 space-y-1">
+                          {topic.subTopics.map(subTopic => (
+                            <button
+                              key={subTopic.id}
+                              onClick={() => {
+                                setActiveTopicId(topic.id);
+                                setActiveSubTopicId(subTopic.id);
+                                if (window.innerWidth < 768) setIsSidebarOpen(false);
+                              }}
+                              className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                                activeSubTopicId === subTopic.id ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'
+                              }`}
+                            >
+                              {subTopic.name}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   ))}
                 </nav>
               )}
@@ -199,11 +293,11 @@ export default function ContentGraph() {
             <nav className="space-y-1">
               <button
                 onClick={() => {
-                  setActiveTabId('practice');
+                  setActiveSubTopicId('practice');
                   if (window.innerWidth < 768) setIsSidebarOpen(false);
                 }}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                  activeTabId === 'practice' ? 'bg-[#2D8F6F]/10 text-[#2D8F6F]' : 'text-gray-600 hover:bg-gray-50'
+                  activeSubTopicId === 'practice' ? 'bg-[#2D8F6F]/10 text-[#2D8F6F]' : 'text-gray-600 hover:bg-gray-50'
                 }`}
               >
                 <BrainCircuit size={18} />
@@ -216,7 +310,7 @@ export default function ContentGraph() {
         {/* Main Content Area */}
         <div className="flex-1 overflow-auto bg-[#FAFAF7] p-6" onClick={() => isSidebarOpen && setIsSidebarOpen(false)}>
           <div className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            {activeTabId === 'practice' ? <PracticeEngine /> : activeComponent}
+            {activeSubTopicId === 'practice' ? <PracticeEngine /> : activeComponent}
           </div>
         </div>
       </div>
