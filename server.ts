@@ -1,8 +1,10 @@
 import express from 'express';
+import neo4j from 'neo4j-driver';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { rateLimit } from 'express-rate-limit';
+import { z } from 'zod';
 
 dotenv.config();
 
@@ -13,12 +15,72 @@ const limiter = rateLimit({
   legacyHeaders: false,
 });
 
+const syncSchema = z.object({
+  weakAreas: z.array(z.object({
+    topic: z.string().min(1).max(100),
+    subject: z.string().min(1).max(100),
+    mastery: z.number().min(0).max(100),
+  })).min(1).max(50),
+});
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
   app.use(express.json());
   app.use('/api/', limiter);
+
+  let driver: any = null;
+  if (process.env.NEO4J_URI) {
+    console.log('Initializing Neo4j driver with URI:', process.env.NEO4J_URI);
+    try {
+      driver = neo4j.driver(
+        process.env.NEO4J_URI,
+        neo4j.auth.basic(process.env.NEO4J_USER || 'neo4j', process.env.NEO4J_PASSWORD || 'password')
+      );
+      await driver.verifyConnectivity();
+      console.log('Neo4j driver initialized and verified successfully.');
+    } catch (error) {
+      console.error('Failed to initialize or verify Neo4j driver:', error);
+    }
+  } else {
+    console.warn('NEO4J_URI not set, knowledge graph sync will be disabled.');
+  }
+
+  app.post('/api/knowledge-graph/sync', async (req, res) => {
+    console.log('Received sync request:', req.body);
+    if (!driver) {
+      return res.status(503).json({ error: 'Knowledge graph service not configured' });
+    }
+
+    const validation = syncSchema.safeParse(req.body);
+    if (!validation.success) {
+      return res.status(400).json({ error: 'Invalid input', details: validation.error.issues });
+    }
+
+    const { weakAreas } = validation.data;
+    const session = driver.session();
+
+    try {
+      for (const area of weakAreas) {
+        await session.run(
+          `
+          MERGE (s:Student {id: $studentId})
+          MERGE (t:Topic {name: $topic, subject: $subject})
+          MERGE (s)-[r:has_weakness]->(t)
+          SET r.mastery = $mastery
+          `,
+          { studentId: 'current_student', topic: area.topic, subject: area.subject, mastery: area.mastery }
+        );
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Failed to sync to Neo4j' });
+    } finally {
+      await session.close();
+    }
+  });
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== 'production') {

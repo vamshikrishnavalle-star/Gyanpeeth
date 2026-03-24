@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
   ArrowLeft, BrainCircuit, Flame, Trophy, Target, 
@@ -45,6 +46,21 @@ const BADGES = [
 ];
 
 export default function Progress() {
+  console.log('Progress component mounted');
+  useEffect(() => {
+    console.log('Sync effect running');
+    fetch('/api/knowledge-graph/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ weakAreas: WEAK_AREAS })
+    })
+    .then(async (res) => {
+      const data = await res.json();
+      console.log('Sync response:', { status: res.status, data });
+    })
+    .catch((err) => console.error('Sync error:', err));
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
       <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20">
