@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GoogleGenAI, Type } from '@google/genai';
 import { BrainCircuit, Loader2, CheckCircle, XCircle, ChevronRight, RefreshCw } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { Link } from 'react-router-dom';
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -152,6 +153,12 @@ Explain why the correct answer is right and why the other options are wrong. Be 
                 <option value="Panchayati Raj">Panchayati Raj</option>
                 <option value="Constitutional Bodies">Constitutional Bodies</option>
               </select>
+              <Link 
+                to={`/syllabus/polity/${topic.toLowerCase().replace(/\s+/g, '-')}`}
+                className="px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors flex items-center"
+              >
+                View Syllabus
+              </Link>
               <select 
                 value={difficulty} 
                 onChange={e => setDifficulty(e.target.value)}

@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { 
   ArrowLeft, BrainCircuit, Flame, Trophy, Target, 
   TrendingUp, AlertCircle, Calendar, BookOpen, Activity 
@@ -46,14 +45,6 @@ const BADGES = [
 ];
 
 export default function Progress() {
-  useEffect(() => {
-    fetch('/api/knowledge-graph/sync', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ weakAreas: WEAK_AREAS })
-    }).catch(console.error);
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
       <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20">
@@ -145,7 +136,7 @@ export default function Progress() {
                   <option>Last 30 Days</option>
                 </select>
               </div>
-              <div className="h-64 w-full min-h-[256px]">
+              <div className="h-64 w-full min-h-[256px] overflow-hidden">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                   <ComposedChart data={TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>

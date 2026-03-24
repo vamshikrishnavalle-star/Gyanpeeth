@@ -23,6 +23,7 @@ const SubjectSyllabus = lazy(() => import('./pages/SubjectSyllabus'));
 const TopicDetail = lazy(() => import('./pages/TopicDetail'));
 
 export default function App() {
+  console.log('App component rendering');
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [needsOnboarding, setNeedsOnboarding] = useState(false);

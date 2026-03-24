@@ -15,9 +15,10 @@ async function testConnection() {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
     if(error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Please check your Firebase configuration. ");
+      console.error("Firebase connection error: The client is offline. This usually means the Firestore database is not initialized or the configuration is incorrect. Config:", firebaseConfig);
+    } else {
+      console.error("Firebase connection error:", error);
     }
-    // Skip logging for other errors, as this is simply a connection test.
   }
 }
 testConnection();

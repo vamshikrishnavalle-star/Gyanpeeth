@@ -14,6 +14,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+console.log('main.tsx running');
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>

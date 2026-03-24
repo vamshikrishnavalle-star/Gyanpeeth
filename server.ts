@@ -1,54 +1,24 @@
 import express from 'express';
-import neo4j from 'neo4j-driver';
 import dotenv from 'dotenv';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
+import { rateLimit } from 'express-rate-limit';
 
 dotenv.config();
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // limit each IP to 100 requests per windowMs
+  standardHeaders: true,
+  legacyHeaders: false,
+});
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
   app.use(express.json());
-
-  let driver: any = null;
-  if (process.env.NEO4J_URI) {
-    driver = neo4j.driver(
-      process.env.NEO4J_URI,
-      neo4j.auth.basic(process.env.NEO4J_USER || 'neo4j', process.env.NEO4J_PASSWORD || 'password')
-    );
-  } else {
-    console.warn('NEO4J_URI not set, knowledge graph sync will be disabled.');
-  }
-
-  app.post('/api/knowledge-graph/sync', async (req, res) => {
-    if (!driver) {
-      return res.status(503).json({ error: 'Knowledge graph service not configured' });
-    }
-    const { weakAreas } = req.body;
-    const session = driver.session();
-
-    try {
-      for (const area of weakAreas) {
-        await session.run(
-          `
-          MERGE (s:Student {id: $studentId})
-          MERGE (t:Topic {name: $topic, subject: $subject})
-          MERGE (s)-[r:has_weakness]->(t)
-          SET r.mastery = $mastery
-          `,
-          { studentId: 'current_student', topic: area.topic, subject: area.subject, mastery: area.mastery }
-        );
-      }
-      res.json({ success: true });
-    } catch (error) {
-      console.error(error);
-      res.status(500).json({ error: 'Failed to sync to Neo4j' });
-    } finally {
-      await session.close();
-    }
-  });
+  app.use('/api/', limiter);
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== 'production') {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { FileEdit, Users, Building2, CheckCircle2 } from 'lucide-react';
 
 const AMENDMENT_TYPES = [

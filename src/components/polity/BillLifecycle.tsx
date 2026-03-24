@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Lottie from 'lottie-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { FileText, Users, Gavel, CheckCircle, XCircle } from 'lucide-react';
 
 const STAGES = [
