@@ -54,6 +54,11 @@ export default function MockTests() {
       { id: 2, title: 'Sectional: Modern History & Art/Culture', duration: '60 mins', questions: 50, difficulty: 'Medium', status: 'available' },
       { id: 3, title: 'Sectional: Indian Polity & Governance', duration: '60 mins', questions: 50, difficulty: 'Hard', status: 'available' },
     ],
+    history: [
+      { id: 8, title: 'Ancient India: Comprehensive Test', duration: '60 mins', questions: 40, difficulty: 'Medium', status: 'available' },
+      { id: 9, title: 'Medieval India: Comprehensive Test', duration: '60 mins', questions: 40, difficulty: 'Medium', status: 'available' },
+      { id: 10, title: 'Modern India: Comprehensive Test', duration: '90 mins', questions: 60, difficulty: 'Hard', status: 'available' },
+    ],
     csat: [
       { id: 4, title: 'Full Length Test 1 - CSAT Paper II', duration: '120 mins', questions: 80, difficulty: 'Medium', status: 'available' },
       { id: 5, title: 'Sectional: Reading Comprehension', duration: '45 mins', questions: 30, difficulty: 'Hard', status: 'available' },
@@ -153,7 +158,7 @@ export default function MockTests() {
 
         {/* Tabs */}
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-xl mb-8 overflow-x-auto">
-          {['prelims', 'csat', 'mains'].map((tab) => (
+          {['prelims', 'history', 'csat', 'mains'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab as any)}
@@ -163,7 +168,7 @@ export default function MockTests() {
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
-              {tab === 'prelims' ? 'GS Paper I (Prelims)' : tab === 'csat' ? 'CSAT Paper II' : 'GS Mains'}
+              {tab === 'prelims' ? 'GS Paper I (Prelims)' : tab === 'history' ? 'History' : tab === 'csat' ? 'CSAT Paper II' : 'GS Mains'}
             </button>
           ))}
         </div>

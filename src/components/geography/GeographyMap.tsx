@@ -10,7 +10,11 @@ const riverData = [
   { name: 'Yamuna', length: 1376 },
 ];
 
-export default function GeographyMap() {
+interface GeographyMapProps {
+  initialView?: 'physiographic' | 'rivers' | 'climate';
+}
+
+export default function GeographyMap({ initialView = 'physiographic' }: GeographyMapProps) {
   const { activeLayers, setLayerActive, selectedMapLayer, setSelectedMapLayer } = useVisualStore();
 
   const views = [
@@ -20,10 +24,12 @@ export default function GeographyMap() {
   ];
 
   useEffect(() => {
-    if (selectedMapLayer) {
-      setLayerActive(selectedMapLayer, true);
+    const view = views.find(v => v.id === initialView);
+    if (view) {
+      setSelectedMapLayer(view.layer);
+      setLayerActive(view.layer, true);
     }
-  }, [selectedMapLayer, setLayerActive]);
+  }, [initialView, setSelectedMapLayer, setLayerActive]);
 
   const handleViewChange = (id: string, layer: any) => {
     setSelectedMapLayer(layer);
