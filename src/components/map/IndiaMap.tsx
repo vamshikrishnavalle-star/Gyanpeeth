@@ -28,6 +28,7 @@ const LAYER_COLORS: Record<MapLayer, string> = {
   biosphere: '#2D8F6F',
   seismic: '#ef4444',
   economic: '#C68B1E',
+  economy: '#8B4513',
   historical: '#C45D30',
   gdp: '#8b5cf6',
   trade: '#10b981',
@@ -197,6 +198,22 @@ const getMockData = (layer: MapLayer): GeoJSON.FeatureCollection => {
       properties: { name: 'Chennai-Bengaluru Industrial Corridor', type: 'Industrial Corridor', status: 'Under Development' },
       geometry: { type: 'LineString', coordinates: [[80.2, 13.0], [79.0, 12.5], [77.5, 12.9]] }
     });
+  } else if (layer === 'economy') {
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Industrial Corridor', type: 'Delhi-Mumbai', status: 'Operational' },
+      geometry: { type: 'LineString', coordinates: [[77.2, 28.6], [72.8, 19.0]] }
+    });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'GDP Hub', region: 'Mumbai', contribution: 'High' },
+      geometry: { type: 'Point', coordinates: [72.87, 19.07] }
+    });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Trade Route', type: 'Maritime', volume: 'High' },
+      geometry: { type: 'LineString', coordinates: [[72.8, 19.0], [80.2, 13.0]] }
+    });
   } else if (layer === 'gdp') {
     features.push({
       type: 'Feature',
@@ -284,7 +301,7 @@ export default function IndiaMap() {
         map.current.resize();
 
         // Add dummy sources for layers
-        const layers: MapLayer[] = ['rivers', 'soil', 'climate', 'minerals', 'tribes', 'biosphere', 'seismic', 'economic', 'historical', 'gdp', 'trade', 'isro', 'defence'];
+        const layers: MapLayer[] = ['rivers', 'soil', 'climate', 'minerals', 'tribes', 'biosphere', 'seismic', 'economic', 'economy', 'historical', 'gdp', 'trade', 'isro', 'defence'];
         
         layers.forEach(layer => {
           if (!map.current) return;
@@ -422,7 +439,7 @@ export default function IndiaMap() {
   useEffect(() => {
     if (!map.current || !map.current.isStyleLoaded()) return;
 
-    const layers: MapLayer[] = ['rivers', 'soil', 'climate', 'minerals', 'tribes', 'biosphere', 'seismic', 'economic', 'historical', 'gdp', 'trade', 'isro', 'defence'];
+    const layers: MapLayer[] = ['rivers', 'soil', 'climate', 'minerals', 'tribes', 'biosphere', 'seismic', 'economic', 'economy', 'historical', 'gdp', 'trade', 'isro', 'defence'];
     layers.forEach(layer => {
       const visibility = activeLayers.has(layer) ? 'visible' : 'none';
       if (map.current?.getLayer(`${layer}-layer`)) {

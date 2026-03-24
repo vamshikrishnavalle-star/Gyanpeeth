@@ -95,7 +95,14 @@ export default function ConstitutionalTree() {
       .attr('r', 6)
       .attr('fill', d => d.children ? '#C45D30' : '#2D8F6F')
       .attr('stroke', '#fff')
-      .attr('stroke-width', 2);
+      .attr('stroke-width', 2)
+      .on('mouseover', function(event, d) {
+        d3.select(this).attr('r', 10).attr('fill', '#1A1A1F');
+        // Add a simple tooltip or highlight logic here
+      })
+      .on('mouseout', function(event, d) {
+        d3.select(this).attr('r', 6).attr('fill', d => d.children ? '#C45D30' : '#2D8F6F');
+      });
 
     node.append('text')
       .attr('dy', '0.31em')

@@ -9,6 +9,7 @@ export type MapLayer =
   | 'biosphere' 
   | 'seismic' 
   | 'economic' 
+  | 'economy'
   | 'historical'
   | 'gdp'
   | 'trade'
