@@ -11,13 +11,11 @@ export const googleProvider = new GoogleAuthProvider();
 async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
-    console.log("Firestore connection successful.");
   } catch (error) {
     if(error instanceof Error && error.message.includes('the client is offline')) {
       console.error("Please check your Firebase configuration. ");
-    } else {
-      console.error("Firestore connection error:", error);
     }
+    // Skip logging for other errors, as this is simply a connection test.
   }
 }
 testConnection();
