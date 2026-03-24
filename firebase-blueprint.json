@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences, progress, and subscription details.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name"
+        },
+        "examStage": {
+          "type": "string",
+          "enum": ["beginner", "6-12months", "prelims-cleared", "mains-appeared", "re-attempter"],
+          "description": "Current stage of UPSC preparation"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["english", "hindi", "bilingual"],
+          "description": "Preferred language for learning"
+        },
+        "dailyGoalHours": {
+          "type": "number",
+          "description": "Daily study goal in hours"
+        },
+        "streakCount": {
+          "type": "number",
+          "description": "Current consecutive days studied"
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["free", "prelims", "mains", "complete"],
+          "description": "Current subscription plan"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp"
+        }
+      },
+      "required": ["email", "name", "examStage", "language", "dailyGoalHours", "streakCount", "subscriptionTier", "createdAt"]
+    },
+    "StudySession": {
+      "title": "Study Session",
+      "description": "Tracks a single study session for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who performed the session"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["history", "geography", "polity", "economy", "environment", "science", "ethics", "current-affairs"],
+          "description": "The UPSC subject studied"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration of the session in minutes"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the session occurred"
+        },
+        "topicsCovered": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of specific topics covered"
+        }
+      },
+      "required": ["userId", "subject", "durationMinutes", "timestamp"]
+    },
+    "SavedVisualization": {
+      "title": "Saved Visualization",
+      "description": "A saved map state for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who saved the visualization"
+        },
+        "name": {
+          "type": "string",
+          "description": "User-given name for the visualization"
+        },
+        "activeLayers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of active map layers"
+        },
+        "selectedEra": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "The selected time range [start, end]"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the visualization was saved"
+        }
+      },
+      "required": ["userId", "name", "activeLayers", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores individual user profiles."
+    },
+    "/study_sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/StudySession"
+      },
+      "description": "Stores study session records."
+    },
+    "/saved_visualizations/{vizId}": {
+      "schema": {
+        "$ref": "#/entities/SavedVisualization"
+      },
+      "description": "Stores user-saved map visualizations."
+    }
+  }
+}

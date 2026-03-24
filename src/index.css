@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;600;700&family=Tiro+Devanagari+Hindi:wght@400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hindi: "Tiro Devanagari Hindi", serif;
+
+  --color-history: #C45D30;
+  --color-history-light: #FCEADE;
+  --color-geography: #1B7A4E;
+  --color-geography-light: #E0F5EC;
+  --color-polity: #1E3A6D;
+  --color-polity-light: #E0E8F5;
+  --color-economy: #C68B1E;
+  --color-economy-light: #FFF5DC;
+  --color-environment: #2D8F6F;
+  --color-environment-light: #E0F7EF;
+  --color-science: #6B4FA0;
+  --color-science-light: #F0E8FF;
+  --color-ethics: #8B5E3C;
+  --color-ethics-light: #F5EDE5;
+  --color-current-affairs: #D63E3E;
+  --color-current-affairs-light: #FDE8E8;
+
+  --color-bg-primary: #FAFAF7;
+  --color-bg-secondary: #F2F0EB;
+  --color-bg-dark: #1A1A1F;
+  --color-surface-card: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-text-primary: #1A1A1F;
+  --color-text-secondary: #5A5A65;
+  --color-text-muted: #8A8A95;
+  --color-accent-primary: #C45D30;
+  --color-accent-highlight: #FFD166;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.markdown-body {
+  font-family: var(--font-sans);
+}
+
+.markdown-body p {
+  margin-bottom: 1rem;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.markdown-body li {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-body strong {
+  font-weight: 700;
+  color: #fff;
+}

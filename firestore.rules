@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate string length
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+    function isValidUser() {
+      return hasRequiredFields(['email', 'name', 'examStage', 'language', 'dailyGoalHours', 'createdAt', 'streakCount', 'subscriptionTier']) &&
+             validStringLength('email', 3, 100) &&
+             validStringLength('name', 1, 100) &&
+             request.resource.data.examStage in ['beginner', '6-12months', 'prelims-cleared', 'mains-appeared', 're-attempter'] &&
+             request.resource.data.language in ['english', 'hindi', 'bilingual'] &&
+             request.resource.data.dailyGoalHours is number &&
+             request.resource.data.streakCount is number &&
+             request.resource.data.subscriptionTier in ['free', 'prelims', 'mains', 'complete'];
+    }
+
+    function isValidStudySession() {
+      return hasRequiredFields(['userId', 'subject', 'durationMinutes', 'timestamp']) &&
+             request.resource.data.userId == request.auth.uid &&
+             request.resource.data.subject in ['history', 'geography', 'polity', 'economy', 'environment', 'science', 'ethics', 'current-affairs'] &&
+             request.resource.data.durationMinutes is number &&
+             request.resource.data.durationMinutes > 0;
+    }
+
+    function isValidSavedVisualization() {
+      return hasRequiredFields(['userId', 'name', 'activeLayers', 'timestamp']) &&
+             request.resource.data.userId == request.auth.uid &&
+             validStringLength('name', 1, 100) &&
+             request.resource.data.activeLayers is list;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      
+      // Users can create their own profile. We enforce that subscriptionTier is 'free' on creation.
+      allow create: if isOwner(userId) && 
+                    isValidUser() && 
+                    request.resource.data.subscriptionTier == 'free';
+      
+      // Users can update their own profile, but cannot change their subscription tier.
+      allow update: if isOwner(userId) && 
+                    isValidUser() && 
+                    request.resource.data.subscriptionTier == resource.data.subscriptionTier;
+                    
+      allow delete: if isOwner(userId);
+    }
+
+    match /study_sessions/{sessionId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isValidStudySession();
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    match /saved_visualizations/{vizId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && isValidSavedVisualization();
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid && isValidSavedVisualization();
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+  }
+}
