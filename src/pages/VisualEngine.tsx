@@ -247,13 +247,12 @@ export default function VisualEngine() {
                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               </div>
               
-              <div className="space-y-3">
-                {LAYERS.map(layer => {
-                  const isActive = activeLayers.has(layer.id);
-                  return (
+              <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+                {LAYERS.filter(layer => activeLayers.has(layer.id)).length > 0 ? (
+                  LAYERS.filter(layer => activeLayers.has(layer.id)).map(layer => (
                     <div 
                       key={layer.id} 
-                      className={`flex items-center justify-between group cursor-pointer transition-opacity ${isActive ? 'opacity-100' : 'opacity-40 hover:opacity-60'}`}
+                      className="flex items-center justify-between group cursor-pointer"
                       onClick={() => toggleLayer(layer.id)}
                     >
                       <div className="flex items-center gap-3">
@@ -263,12 +262,14 @@ export default function VisualEngine() {
                         />
                         <span className="text-xs font-medium text-[#1A1A1F]">{layer.label}</span>
                       </div>
-                      <div className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${isActive ? 'bg-[#C45D30]/10 text-[#C45D30]' : 'bg-gray-100 text-gray-400'}`}>
-                        {isActive ? 'ON' : 'OFF'}
+                      <div className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#C45D30]/10 text-[#C45D30]">
+                        ON
                       </div>
                     </div>
-                  );
-                })}
+                  ))
+                ) : (
+                  <div className="text-xs text-gray-500 italic text-center py-4">No layers currently active. Select layers from the left panel.</div>
+                )}
               </div>
               
               <div className="mt-6 pt-4 border-t border-gray-100">

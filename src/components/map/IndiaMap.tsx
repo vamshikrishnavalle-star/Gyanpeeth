@@ -320,18 +320,21 @@ export default function IndiaMap() {
           });
 
           // Tooltip logic
-          map.current.on('mouseenter', `${layer}-layer`, (e) => {
+          map.current.on('mousemove', `${layer}-layer`, (e) => {
             if (!map.current || !popup.current || !e.features?.[0]) return;
             map.current.getCanvas().style.cursor = 'pointer';
             
             const props = e.features[0].properties;
-            let content = `<div class="p-2 font-sans">
-              <div class="font-bold text-[#1A1A1F] mb-1">${props?.name || 'Region'}</div>
-              <div class="space-y-1">`;
+            let content = `<div class="p-2 font-sans min-w-[150px]">
+              <div class="font-bold text-[#1A1A1F] mb-1.5 border-b border-gray-100 pb-1">${props?.name || 'Region'}</div>
+              <div class="space-y-1.5">`;
             
             Object.entries(props || {}).forEach(([key, val]) => {
               if (key !== 'name' && key !== 'id') {
-                content += `<div class="text-[10px] text-[#5A5A65]"><span class="font-bold uppercase">${key}:</span> ${val}</div>`;
+                content += `<div class="text-[11px] text-[#5A5A65] flex justify-between gap-3">
+                  <span class="font-bold uppercase text-gray-400">${key}:</span> 
+                  <span class="text-right font-medium">${val}</span>
+                </div>`;
               }
             });
             

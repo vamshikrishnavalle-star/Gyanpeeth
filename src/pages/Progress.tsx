@@ -21,7 +21,7 @@ const TREND_DATA = [
   { date: 'Sun', score: 85, target: 85 },
 ];
 
-export const WEAK_AREAS = [
+const WEAK_AREAS = [
   { topic: 'Directive Principles', subject: 'Polity', mastery: 35 },
   { topic: 'Ocean Currents', subject: 'Geography', mastery: 42 },
   { topic: 'Monetary Policy', subject: 'Economy', mastery: 45 },
@@ -145,8 +145,8 @@ export default function Progress() {
                   <option>Last 30 Days</option>
                 </select>
               </div>
-              <div className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-64 w-full min-h-[256px]">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                   <ComposedChart data={TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">

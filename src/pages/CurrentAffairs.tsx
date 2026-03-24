@@ -98,6 +98,65 @@ export default function CurrentAffairs() {
     setGeneratingPDF(false);
   };
 
+  const handleDownloadSinglePDF = (brief: any) => {
+    const doc = new jsPDF();
+    
+    // Title
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    const titleLines = doc.splitTextToSize(brief.title, 180);
+    doc.text(titleLines, 14, 20);
+    
+    let currentY = 20 + (titleLines.length * 7) + 5;
+    
+    // Meta info
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(100, 100, 100);
+    doc.text(`Category: ${brief.category}   |   Source: ${brief.source}   |   Date: ${new Date().toLocaleDateString()}`, 14, currentY);
+    
+    currentY += 15;
+    
+    // Summary
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(0, 0, 0);
+    doc.text('AI Summary', 14, currentY);
+    
+    currentY += 7;
+    doc.setFont('helvetica', 'normal');
+    const summaryLines = doc.splitTextToSize(brief.summary, 180);
+    doc.text(summaryLines, 14, currentY);
+    
+    currentY += (summaryLines.length * 6) + 10;
+    
+    // Key Entities
+    if (brief.keyEntities && brief.keyEntities.length > 0) {
+      doc.setFont('helvetica', 'bold');
+      doc.text('Key Entities', 14, currentY);
+      currentY += 7;
+      doc.setFont('helvetica', 'normal');
+      const entitiesText = brief.keyEntities.join(', ');
+      const entitiesLines = doc.splitTextToSize(entitiesText, 180);
+      doc.text(entitiesLines, 14, currentY);
+      currentY += (entitiesLines.length * 6) + 10;
+    }
+    
+    // UPSC Relevance
+    if (brief.upscRelevance) {
+      doc.setFont('helvetica', 'bold');
+      doc.text('UPSC Relevance', 14, currentY);
+      currentY += 7;
+      doc.setFont('helvetica', 'normal');
+      const relevanceLines = doc.splitTextToSize(brief.upscRelevance, 180);
+      doc.text(relevanceLines, 14, currentY);
+    }
+    
+    // Save
+    const filename = `${brief.title.substring(0, 30).replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+    doc.save(filename);
+  };
+
   const filteredBriefs = briefs.filter(b => 
     b.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
     b.category.toLowerCase().includes(searchQuery.toLowerCase())
@@ -173,6 +232,14 @@ export default function CurrentAffairs() {
                       <span className="flex items-center gap-1"><FileText size={14} /> {brief.source}</span>
                     </div>
                   </div>
+                  <button
+                    onClick={() => handleDownloadSinglePDF(brief)}
+                    className="flex items-center gap-2 px-3 py-1.5 bg-gray-50 hover:bg-gray-100 text-gray-600 rounded-lg text-xs font-medium transition-colors border border-gray-200 shrink-0"
+                    title="Download Article as PDF"
+                  >
+                    <Download size={14} />
+                    <span className="hidden sm:inline">Save PDF</span>
+                  </button>
                 </div>
                 
                 <p className="text-gray-700 leading-relaxed mb-6">

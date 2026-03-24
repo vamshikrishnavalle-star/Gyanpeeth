@@ -24,8 +24,8 @@ export function SubjectTimeBreakdown() {
         </div>
         <h3 className="text-lg font-bold text-gray-900">Time Distribution</h3>
       </div>
-      <div className="h-64 flex-1">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="h-64 flex-1 min-h-[256px]">
+        <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
           <PieChart>
             <Pie 
               data={timeData} 
