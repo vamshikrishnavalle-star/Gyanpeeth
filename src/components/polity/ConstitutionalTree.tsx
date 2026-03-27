@@ -100,7 +100,7 @@ export default function ConstitutionalTree() {
         d3.select(this).attr('r', 10).attr('fill', '#1A1A1F');
         // Add a simple tooltip or highlight logic here
       })
-      .on('mouseout', function(event, d) {
+      .on('mouseout', function(event, d: d3.HierarchyNode<TreeNode>) {
         d3.select(this).attr('r', 6).attr('fill', d => d.children ? '#C45D30' : '#2D8F6F');
       });
 

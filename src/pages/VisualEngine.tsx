@@ -88,6 +88,11 @@ const LAYER_DETAILS: Record<MapLayer, { title: string; description: string; keyF
     title: 'Defence Charts',
     description: 'India\'s defence capabilities and strategic assets.',
     keyFacts: ['Indigenous missile development.', 'Naval modernization.', 'Strategic partnerships.']
+  },
+  economy: {
+    title: 'Economy Overview',
+    description: 'Overview of India\'s economic structure and key sectors.',
+    keyFacts: ['Services sector is the largest contributor.', 'Agriculture employs the most.', 'Manufacturing is growing.']
   }
 };
 
