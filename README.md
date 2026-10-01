@@ -1,12 +1,4 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/bd6647b5-3ea7-4ecf-bb14-5159454ac6a5
+Gyanpeeth is a UPSC exam-preparation web app. Learners enter through authentication and onboarding, then use a dashboard to reach syllabus content, practice and assessments, current affairs, writing preparation, progress tracking, and visual study tools. The visual engine combines map and history-timeline views with shared selection state; content pages organize subject-specific material. Firebase provides the evidenced authentication and profile-storage layer, while Gemini is identified by the practice component as its question-generation integration. Several page implementations are unsampled, so their internal dependencies are not inferred.
 
 ## Run Locally
 
