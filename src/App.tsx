@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense, type ComponentType } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth, db } from './firebase';
@@ -6,21 +6,40 @@ import { doc, getDoc } from 'firebase/firestore';
 import { LanguageProvider } from './contexts/LanguageContext';
 import ConsentBanner from './components/ConsentBanner';
 
-const Login = lazy(() => import('./pages/Login'));
-const Onboarding = lazy(() => import('./pages/Onboarding'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const VisualEngine = lazy(() => import('./pages/VisualEngine'));
-const ContentGraph = lazy(() => import('./pages/ContentGraph'));
-const DiagnosticQuiz = lazy(() => import('./pages/DiagnosticQuiz'));
-const Progress = lazy(() => import('./pages/Progress'));
-const MainsLab = lazy(() => import('./pages/MainsLab'));
-const CurrentAffairs = lazy(() => import('./pages/CurrentAffairs'));
-const MockTests = lazy(() => import('./pages/MockTests'));
-const Community = lazy(() => import('./pages/Community'));
-const InterviewPrep = lazy(() => import('./pages/InterviewPrep'));
-const UserSettings = lazy(() => import('./pages/UserSettings'));
-const SubjectSyllabus = lazy(() => import('./pages/SubjectSyllabus'));
-const TopicDetail = lazy(() => import('./pages/TopicDetail'));
+function lazyWithRetry<T extends ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    try {
+      return await factory();
+    } catch (err) {
+      const hasReloaded = sessionStorage.getItem('gyanpeeth_chunk_reload');
+      if (!hasReloaded) {
+        sessionStorage.setItem('gyanpeeth_chunk_reload', '1');
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      sessionStorage.removeItem('gyanpeeth_chunk_reload');
+      throw err;
+    }
+  });
+}
+
+const Login = lazyWithRetry(() => import('./pages/Login'));
+const Onboarding = lazyWithRetry(() => import('./pages/Onboarding'));
+const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
+const VisualEngine = lazyWithRetry(() => import('./pages/VisualEngine'));
+const ContentGraph = lazyWithRetry(() => import('./pages/ContentGraph'));
+const DiagnosticQuiz = lazyWithRetry(() => import('./pages/DiagnosticQuiz'));
+const Progress = lazyWithRetry(() => import('./pages/Progress'));
+const MainsLab = lazyWithRetry(() => import('./pages/MainsLab'));
+const CurrentAffairs = lazyWithRetry(() => import('./pages/CurrentAffairs'));
+const MockTests = lazyWithRetry(() => import('./pages/MockTests'));
+const Community = lazyWithRetry(() => import('./pages/Community'));
+const InterviewPrep = lazyWithRetry(() => import('./pages/InterviewPrep'));
+const UserSettings = lazyWithRetry(() => import('./pages/UserSettings'));
+const SubjectSyllabus = lazyWithRetry(() => import('./pages/SubjectSyllabus'));
+const TopicDetail = lazyWithRetry(() => import('./pages/TopicDetail'));
 
 export default function App() {
   console.log('App component rendering');
@@ -74,6 +93,7 @@ export default function App() {
             <Route path="/settings" element={user && !needsOnboarding ? <UserSettings /> : <Navigate to="/" />} />
             <Route path="/syllabus/:subject" element={user && !needsOnboarding ? <SubjectSyllabus /> : <Navigate to="/" />} />
             <Route path="/syllabus/:subject/:topicName" element={user && !needsOnboarding ? <TopicDetail /> : <Navigate to="/" />} />
+            <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </Suspense>
         <ConsentBanner />

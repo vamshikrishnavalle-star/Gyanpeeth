@@ -27,7 +27,8 @@ export default function SubjectSyllabus() {
             details: {
               overview: t.overview,
               subTopics: t.subtopics || [],
-              keyFacts: t.keyFacts || [],
+              keyConcepts: t.keyFacts || [],
+              resources: t.sourceUrl ? [t.sourceUrl] : ['NCERT & Standard UPSC Reference'],
             },
           }))
         );
@@ -175,7 +176,7 @@ export default function SubjectSyllabus() {
                               <div>
                                 <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Key Concepts</h4>
                                 <ul className="list-disc list-inside space-y-1">
-                                  {topic.details.keyConcepts.map((concept, idx) => (
+                                  {(topic.details.keyConcepts || []).map((concept, idx) => (
                                     <li key={idx} className="text-sm text-gray-700">{concept}</li>
                                   ))}
                                 </ul>
@@ -183,7 +184,7 @@ export default function SubjectSyllabus() {
                               <div>
                                 <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Resources</h4>
                                 <ul className="list-disc list-inside space-y-1">
-                                  {topic.details.resources.map((resource, idx) => (
+                                  {(topic.details.resources || []).map((resource, idx) => (
                                     <li key={idx} className="text-sm text-gray-700">{resource}</li>
                                   ))}
                                 </ul>

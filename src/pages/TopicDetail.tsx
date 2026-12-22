@@ -36,7 +36,7 @@ export default function TopicDetail() {
                   <BookOpen className="text-[#C45D30]" size={24} /> Key Concepts
                 </h2>
                 <ul className="list-disc list-inside text-gray-600 space-y-2">
-                  {topic.details.keyConcepts.map((concept, i) => <li key={i}>{concept}</li>)}
+                  {(topic.details.keyConcepts || []).map((concept, i) => <li key={i}>{concept}</li>)}
                 </ul>
               </div>
               <div>
@@ -44,7 +44,7 @@ export default function TopicDetail() {
                   <ExternalLink className="text-[#C45D30]" size={24} /> Resources
                 </h2>
                 <ul className="list-disc list-inside text-gray-600 space-y-2">
-                  {topic.details.resources.map((resource, i) => <li key={i}>{resource}</li>)}
+                  {(topic.details.resources || []).map((resource, i) => <li key={i}>{resource}</li>)}
                 </ul>
               </div>
             </div>
