@@ -36,8 +36,8 @@ export const SYLLABUS_PART_2: FullSubject[] = [
           'NITI Aayog’s National MPI tracks Health, Education, and Standard of Living across 12 indicators.',
         ],
         resources: ['Economic Survey of India', 'NCERT Class 12 — Introductory Macroeconomics', 'Nitin Singhania / Ramesh Singh Indian Economy'],
-        visuals: 'https://picsum.photos/seed/indian-economy-growth/960/440',
-        images: [{ url: 'https://picsum.photos/seed/indian-economy-growth/960/440', caption: 'Structural transformation of India’s economy across agriculture, industry, and services.' }],
+        visuals: '/images/syllabus/indian-economy-growth.jpg',
+        images: [{ url: '/images/syllabus/indian-economy-growth.jpg', caption: 'Structural transformation of India’s economy across agriculture, industry, and services.' }],
         diagrams: [
           {
             title: 'India GVA Share by Sector (Approx. %)',
@@ -76,8 +76,8 @@ export const SYLLABUS_PART_2: FullSubject[] = [
           'RBI is also Banker to the Government and Manager of Public Debt.',
         ],
         resources: ['RBI Annual Report & Monetary Policy Statement', 'Vivek Singh / Mrunal Economy Notes'],
-        visuals: 'https://picsum.photos/seed/rbi-banking-finance/960/440',
-        images: [{ url: 'https://picsum.photos/seed/rbi-banking-finance/960/440', caption: 'Central banking, inflation targeting, and India’s digital payment architecture (UPI & CBDC).' }],
+        visuals: '/images/syllabus/rbi-banking-finance.jpg',
+        images: [{ url: '/images/syllabus/rbi-banking-finance.jpg', caption: 'Central banking, inflation targeting, and India’s digital payment architecture (UPI & CBDC).' }],
         diagrams: [
           {
             title: 'Monetary Policy Transmission Chain',
@@ -122,8 +122,8 @@ export const SYLLABUS_PART_2: FullSubject[] = [
           'Interest payments form the single largest component of Union revenue expenditure.',
         ],
         resources: ['Union Budget Highlights (indiabudget.gov.in)', 'PRS Budget Analysis'],
-        visuals: 'https://picsum.photos/seed/union-budget-economy/960/440',
-        images: [{ url: 'https://picsum.photos/seed/union-budget-economy/960/440', caption: 'Union Budget allocation balancing fiscal consolidation with public capital expenditure.' }],
+        visuals: '/images/syllabus/union-budget-economy.jpg',
+        images: [{ url: '/images/syllabus/union-budget-economy.jpg', caption: 'Union Budget allocation balancing fiscal consolidation with public capital expenditure.' }],
         diagrams: [
           {
             title: 'Deficit Hierarchy Comparison (Illustrative % of GDP)',
@@ -164,8 +164,8 @@ CACP recommends MSP for **22 mandated crops** (plus FRP for sugarcane) consideri
           'Agricultural exports focus on rice, marine products, spices, sugar, and buffalo meat.',
         ],
         resources: ['Economic Survey — Agriculture Chapter', 'Ministry of Agriculture Annual Report'],
-        visuals: 'https://picsum.photos/seed/india-agriculture-fields/960/440',
-        images: [{ url: 'https://picsum.photos/seed/india-agriculture-fields/960/440', caption: 'Modernizing Indian agriculture through micro-irrigation, e-NAM, and food processing.' }],
+        visuals: '/images/syllabus/india-agriculture-fields.jpg',
+        images: [{ url: '/images/syllabus/india-agriculture-fields.jpg', caption: 'Modernizing Indian agriculture through micro-irrigation, e-NAM, and food processing.' }],
         diagrams: [
           {
             title: 'Agri Farm-to-Fork Supply Chain',
@@ -207,8 +207,8 @@ CACP recommends MSP for **22 mandated crops** (plus FRP for sugarcane) consideri
           'Depreciation boosts exports but raises oil/import bills and inflation.',
         ],
         resources: ['Economic Survey — External Sector & Infrastructure', 'RBI BoP Releases'],
-        visuals: 'https://picsum.photos/seed/india-ports-trade/960/440',
-        images: [{ url: 'https://picsum.photos/seed/india-ports-trade/960/440', caption: 'Maritime trade corridors, ports, and multi-modal logistics under PM GatiShakti.' }],
+        visuals: '/images/syllabus/india-ports-trade.jpg',
+        images: [{ url: '/images/syllabus/india-ports-trade.jpg', caption: 'Maritime trade corridors, ports, and multi-modal logistics under PM GatiShakti.' }],
         diagrams: [
           {
             title: 'Balance of Payments Structure',
@@ -262,8 +262,8 @@ Energy flows **unidirectionally** through trophic levels (~10% transferred up pe
           'Phosphorus cycle lacks a gaseous atmospheric phase.',
         ],
         resources: ['NCERT Class 12 Biology — Last 4 Chapters', 'Shankar IAS Environment'],
-        visuals: 'https://picsum.photos/seed/mangrove-ecosystem/960/440',
-        images: [{ url: 'https://picsum.photos/seed/mangrove-ecosystem/960/440', caption: 'Coastal mangrove ecotones acting as carbon sinks and storm-surge buffers.' }],
+        visuals: '/images/syllabus/mangrove-ecosystem.jpg',
+        images: [{ url: '/images/syllabus/mangrove-ecosystem.jpg', caption: 'Coastal mangrove ecotones acting as carbon sinks and storm-surge buffers.' }],
         diagrams: [
           {
             title: 'Lindeman 10% Energy Pyramid (kcal)',
@@ -304,8 +304,8 @@ Energy flows **unidirectionally** through trophic levels (~10% transferred up pe
           'Chilika Lake was removed from the Montreux Record after successful ecological restoration.',
         ],
         resources: ['MoEFCC Annual Report', 'ENVIS Wildlife Portal', 'Shankar IAS / PMF IAS Environment'],
-        visuals: 'https://picsum.photos/seed/indian-tiger-wildlife/960/440',
-        images: [{ url: 'https://picsum.photos/seed/indian-tiger-wildlife/960/440', caption: 'India’s conservation network protecting flagship species and biodiverse hotspots.' }],
+        visuals: '/images/syllabus/indian-tiger-wildlife.jpg',
+        images: [{ url: '/images/syllabus/indian-tiger-wildlife.jpg', caption: 'India’s conservation network protecting flagship species and biodiverse hotspots.' }],
         diagrams: [
           {
             title: 'Biosphere Reserve Zonation Model',
@@ -348,8 +348,8 @@ Energy flows **unidirectionally** through trophic levels (~10% transferred up pe
           'Green Credits Programme incentivizes voluntary pro-environment actions.',
         ],
         resources: ['UNEP Emissions Gap Report', 'IPCC AR6 Synthesis Highlights', 'PIB Climate Releases'],
-        visuals: 'https://picsum.photos/seed/solar-renewable-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/solar-renewable-india/960/440', caption: 'Scaling utility solar parks, wind corridors, and green hydrogen toward Net Zero 2070.' }],
+        visuals: '/images/syllabus/solar-renewable-india.jpg',
+        images: [{ url: '/images/syllabus/solar-renewable-india.jpg', caption: 'Scaling utility solar parks, wind corridors, and green hydrogen toward Net Zero 2070.' }],
         diagrams: [
           {
             title: 'India’s 2030 Non-Fossil & Net Zero Progress Path',
@@ -390,8 +390,8 @@ Shift from relief-centric to **proactive risk reduction** aligned with the **Sen
           'Sendai Framework sets 7 global targets and 4 priorities for disaster risk reduction.',
         ],
         resources: ['NDMA Guidelines (ndma.gov.in)', 'CPCB Air Quality Bulletins'],
-        visuals: 'https://picsum.photos/seed/disaster-resilience-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/disaster-resilience-india/960/440', caption: 'Integrated early-warning systems, EIA compliance, and resilient infrastructure.' }],
+        visuals: '/images/syllabus/disaster-resilience-india.png',
+        images: [{ url: '/images/syllabus/disaster-resilience-india.png', caption: 'Integrated early-warning systems, EIA compliance, and resilient infrastructure.' }],
         diagrams: [
           {
             title: 'Disaster Management Cycle',
@@ -446,8 +446,8 @@ Shift from relief-centric to **proactive risk reduction** aligned with the **Sen
           'IN-SPACe authorizes private Indian space startups (Skyroot, Agnikul, Pixxel).',
         ],
         resources: ['ISRO Official Website (isro.gov.in)', 'Current Affairs — The Hindu Science Page'],
-        visuals: 'https://picsum.photos/seed/isro-space-rocket/960/440',
-        images: [{ url: 'https://picsum.photos/seed/isro-space-rocket/960/440', caption: 'Indigenous orbital launch vehicles and deep-space missions driving India’s space economy.' }],
+        visuals: '/images/syllabus/isro-space-rocket.webp',
+        images: [{ url: '/images/syllabus/isro-space-rocket.webp', caption: 'Indigenous orbital launch vehicles and deep-space missions driving India’s space economy.' }],
         diagrams: [
           {
             title: 'ISRO Launch Vehicle Payload to LEO (kg)',
@@ -488,8 +488,8 @@ Shift from relief-centric to **proactive risk reduction** aligned with the **Sen
           'Three-parent baby technique uses Mitochondrial Replacement Therapy (MRT).',
         ],
         resources: ['DBT / ICMR Press Releases', 'The Hindu Science & Tech Weekly'],
-        visuals: 'https://picsum.photos/seed/biotech-dna-lab/960/440',
-        images: [{ url: 'https://picsum.photos/seed/biotech-dna-lab/960/440', caption: 'Genomics, CAR-T therapy, and mRNA platforms transforming modern medicine.' }],
+        visuals: '/images/syllabus/biotech-dna-lab.png',
+        images: [{ url: '/images/syllabus/biotech-dna-lab.png', caption: 'Genomics, CAR-T therapy, and mRNA platforms transforming modern medicine.' }],
         diagrams: [
           {
             title: 'CRISPR-Cas9 Gene Editing Flow',
@@ -530,8 +530,8 @@ Shift from relief-centric to **proactive risk reduction** aligned with the **Sen
           'Quantum Key Distribution (QKD) detects eavesdropping instantly via quantum physics.',
         ],
         resources: ['DRDO / MeitY Releases', 'IndiaAI & National Quantum Mission Fact Sheets'],
-        visuals: 'https://picsum.photos/seed/quantum-ai-chip/960/440',
-        images: [{ url: 'https://picsum.photos/seed/quantum-ai-chip/960/440', caption: 'Semiconductor fabrication, sovereign AI compute, and quantum communication networks.' }],
+        visuals: '/images/syllabus/quantum-ai-chip.jpg',
+        images: [{ url: '/images/syllabus/quantum-ai-chip.jpg', caption: 'Semiconductor fabrication, sovereign AI compute, and quantum communication networks.' }],
         diagrams: [
           {
             title: 'India’s Nuclear Triad & Defence Layers',
@@ -570,8 +570,8 @@ Patents (20 yrs, Indian Patents Act 1970 — **Section 3(d)** prevents evergreen
           'India holds ~25% of global thorium reserves in coastal monazite sands.',
         ],
         resources: ['Department of Atomic Energy', 'Ministry of New & Renewable Energy (MNRE)'],
-        visuals: 'https://picsum.photos/seed/clean-energy-nuclear/960/440',
-        images: [{ url: 'https://picsum.photos/seed/clean-energy-nuclear/960/440', caption: 'Clean baseload power: India’s three-stage nuclear vision and green hydrogen transition.' }],
+        visuals: '/images/syllabus/clean-energy-nuclear.jpg',
+        images: [{ url: '/images/syllabus/clean-energy-nuclear.jpg', caption: 'Clean baseload power: India’s three-stage nuclear vision and green hydrogen transition.' }],
         diagrams: [
           {
             title: 'India’s 3-Stage Nuclear Fuel Cycle',

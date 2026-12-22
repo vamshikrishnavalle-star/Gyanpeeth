@@ -81,10 +81,10 @@ Known for classical Sanskrit literature (Kalidasa), advances in astronomy/mathem
           'Upinder Singh — A History of Ancient and Early Medieval India',
           'Tamil Nadu Class 11 History Textbook',
         ],
-        visuals: 'https://picsum.photos/seed/ancient-india-heritage/960/440',
+        visuals: '/images/syllabus/ancient-india-heritage.jpg',
         images: [
-          { url: 'https://picsum.photos/seed/ancient-india-heritage/960/440', caption: 'Ancient Indian urban planning, rock-cut architecture, and classical sculpture traditions.' },
-          { url: 'https://picsum.photos/seed/indus-valley-civilization/960/440', caption: 'Indus Valley drainage systems and burnt-brick citadel architecture (Harappa, Mohenjo-daro, Dholavira).' },
+          { url: '/images/syllabus/ancient-india-heritage.jpg', caption: 'Ancient Indian urban planning, rock-cut architecture, and classical sculpture traditions.' },
+          { url: '/images/syllabus/indus-valley-civilization.jpg', caption: 'Indus Valley drainage systems and burnt-brick citadel architecture (Harappa, Mohenjo-daro, Dholavira).' },
         ],
         diagrams: [
           {
@@ -189,10 +189,10 @@ Founded by Harihara & Bukka (1336) on the Tungabhadra river; peaked under **Kris
           'NCERT Class 12 — Themes in Indian History Part II',
           'Tamil Nadu Class 11 History (Chola & Vijayanagara chapters)',
         ],
-        visuals: 'https://picsum.photos/seed/medieval-india-forts/960/440',
+        visuals: '/images/syllabus/medieval-india-forts.jpg',
         images: [
-          { url: 'https://picsum.photos/seed/medieval-india-forts/960/440', caption: 'Indo-Islamic domes, arches, sandstone forts, and Deccan palace complexes.' },
-          { url: 'https://picsum.photos/seed/mughal-architecture-india/960/440', caption: 'Charbagh gardens and Pietra Dura inlay craftsmanship of the Mughal period.' },
+          { url: '/images/syllabus/medieval-india-forts.jpg', caption: 'Indo-Islamic domes, arches, sandstone forts, and Deccan palace complexes.' },
+          { url: '/images/syllabus/mughal-architecture-india.jpg', caption: 'Charbagh gardens and Pietra Dura inlay craftsmanship of the Mughal period.' },
         ],
         diagrams: [
           {
@@ -272,9 +272,9 @@ Regulating Act 1773 → Charter Acts (1813, 1833, 1853) → Indian Councils Acts
           'Sekhar Bandyopadhyay — From Plassey to Partition',
           'NCERT Class 12 — Themes in Indian History Part III',
         ],
-        visuals: 'https://picsum.photos/seed/modern-india-freedom/960/440',
+        visuals: '/images/syllabus/modern-india-freedom.jpg',
         images: [
-          { url: 'https://picsum.photos/seed/modern-india-freedom/960/440', caption: 'India’s freedom struggle, socio-religious reforms, and constitutional awakening.' },
+          { url: '/images/syllabus/modern-india-freedom.jpg', caption: 'India’s freedom struggle, socio-religious reforms, and constitutional awakening.' },
         ],
         diagrams: [
           {
@@ -332,9 +332,9 @@ Regulating Act 1773 → Charter Acts (1813, 1833, 1853) → Indian Councils Acts
           'Nitin Singhania — Indian Art and Culture',
           'CCRT Official Portal (ccrtindia.gov.in)',
         ],
-        visuals: 'https://picsum.photos/seed/indian-temple-art/960/440',
+        visuals: '/images/syllabus/indian-temple-art.jpg',
         images: [
-          { url: 'https://picsum.photos/seed/indian-temple-art/960/440', caption: 'Classical Indian temple carvings, gopurams, and UNESCO architectural heritage.' },
+          { url: '/images/syllabus/indian-temple-art.jpg', caption: 'Classical Indian temple carvings, gopurams, and UNESCO architectural heritage.' },
         ],
         diagrams: [
           {
@@ -377,8 +377,8 @@ Ideological rivalry between US (capitalism, NATO) and USSR (socialism, Warsaw Pa
           'Decolonization accelerated after the Suez Crisis (1956) weakened European colonial prestige.',
         ],
         resources: ['Norman Lowe — Mastering Modern World History', 'Arjun Dev — History of the World', 'NCERT Class 9 & 10 India and the Contemporary World'],
-        visuals: 'https://picsum.photos/seed/world-history-archive/960/440',
-        images: [{ url: 'https://picsum.photos/seed/world-history-archive/960/440', caption: 'Global turning points: Industrialization, World Wars, and post-1945 decolonization.' }],
+        visuals: '/images/syllabus/world-history-archive.jpg',
+        images: [{ url: '/images/syllabus/world-history-archive.jpg', caption: 'Global turning points: Industrialization, World Wars, and post-1945 decolonization.' }],
         diagrams: [
           {
             title: 'Modern World History Sequence',
@@ -419,8 +419,8 @@ Sardar Patel & V.P. Menon integrated 565 princely states (special cases: Junagad
           'Operation Flood made India the world’s largest milk producer.',
         ],
         resources: ['NCERT Class 12 — Politics in India Since Independence', 'Bipan Chandra — India Since Independence'],
-        visuals: 'https://picsum.photos/seed/post-independence-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/post-independence-india/960/440', caption: 'Building modern Indian institutions, dams, cooperatives, and democratic federalism.' }],
+        visuals: '/images/syllabus/post-independence-india.jpg',
+        images: [{ url: '/images/syllabus/post-independence-india.jpg', caption: 'Building modern Indian institutions, dams, cooperatives, and democratic federalism.' }],
         diagrams: [
           {
             title: 'Post-Independence Nation Building Flow',
@@ -477,8 +477,8 @@ Fed by both **glacier snowmelt and monsoon rain**, carving V-shaped gorges in mo
           'Cauvery is perennial among southern rivers because it receives both SW and NE monsoons.',
         ],
         resources: ['NCERT Class 11 — India: Physical Environment', 'Oxford Student Atlas (Map Practice)'],
-        visuals: 'https://picsum.photos/seed/india-rivers-himalaya/960/440',
-        images: [{ url: 'https://picsum.photos/seed/india-rivers-himalaya/960/440', caption: 'Himalayan and Peninsular river drainage networks shaping India’s plains and deltas.' }],
+        visuals: '/images/syllabus/india-rivers-himalaya.jpg',
+        images: [{ url: '/images/syllabus/india-rivers-himalaya.jpg', caption: 'Himalayan and Peninsular river drainage networks shaping India’s plains and deltas.' }],
         diagrams: [
           {
             title: 'Major Indian Rivers — Total Length (km)',
@@ -523,8 +523,8 @@ India’s Indo-Australian Plate collides northward with the Eurasian Plate (~5 c
           'Ten Degree Channel separates Andaman Islands from Nicobar Islands.',
         ],
         resources: ['NCERT Class 11 — Fundamentals of Physical Geography', 'GC Leong — Certificate Physical and Human Geography'],
-        visuals: 'https://picsum.photos/seed/himalaya-mountains-geo/960/440',
-        images: [{ url: 'https://picsum.photos/seed/himalaya-mountains-geo/960/440', caption: 'Fold mountain belts of the Himalayas formed by Indo-Eurasian plate convergence.' }],
+        visuals: '/images/syllabus/himalaya-mountains-geo.jpg',
+        images: [{ url: '/images/syllabus/himalaya-mountains-geo.jpg', caption: 'Fold mountain belts of the Himalayas formed by Indo-Eurasian plate convergence.' }],
         diagrams: [
           {
             title: 'Himalayan Foothill Soil Belt Transition',
@@ -567,8 +567,8 @@ India’s Indo-Australian Plate collides northward with the Eurasian Plate (~5 c
           'Western Disturbances originate over the Mediterranean Sea and bring vital winter rain for Rabi wheat.',
         ],
         resources: ['NCERT Class 11 — Fundamentals of Physical Geography', 'PMF IAS / GC Leong Climatology'],
-        visuals: 'https://picsum.photos/seed/monsoon-clouds-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/monsoon-clouds-india/960/440', caption: 'Southwest monsoon clouds delivering over 75% of India’s annual rainfall.' }],
+        visuals: '/images/syllabus/monsoon-clouds-india.jpg',
+        images: [{ url: '/images/syllabus/monsoon-clouds-india.jpg', caption: 'Southwest monsoon clouds delivering over 75% of India’s annual rainfall.' }],
         diagrams: [
           {
             title: 'Southwest Monsoon Mechanism Flow',
@@ -611,8 +611,8 @@ India’s Indo-Australian Plate collides northward with the Eurasian Plate (~5 c
           'India has discovered lithium reserves in Reasi (J&K) and pegmatites in Karnataka.',
         ],
         resources: ['NCERT Class 11 — India: Physical Environment', 'India State of Forest Report (ISFR)'],
-        visuals: 'https://picsum.photos/seed/western-ghats-forest/960/440',
-        images: [{ url: 'https://picsum.photos/seed/western-ghats-forest/960/440', caption: 'Western Ghats evergreen biodiversity and fertile monsoon-fed soil zones.' }],
+        visuals: '/images/syllabus/western-ghats-forest.jpg',
+        images: [{ url: '/images/syllabus/western-ghats-forest.jpg', caption: 'Western Ghats evergreen biodiversity and fertile monsoon-fed soil zones.' }],
         diagrams: [
           {
             title: 'Approximate Area Share of Major Indian Soils',
@@ -653,8 +653,8 @@ Highest salinity in subtropical high-pressure belts (evaporation > precipitation
           'Deepest trench: Mariana Trench (Challenger Deep, ~11 km).',
         ],
         resources: ['NCERT Class 11 — Fundamentals of Physical Geography', 'Savindra Singh — Oceanography (Reference)'],
-        visuals: 'https://picsum.photos/seed/ocean-currents-earth/960/440',
-        images: [{ url: 'https://picsum.photos/seed/ocean-currents-earth/960/440', caption: 'Global ocean currents, continental shelves, and coral reef ecosystems.' }],
+        visuals: '/images/syllabus/ocean-currents-earth.png',
+        images: [{ url: '/images/syllabus/ocean-currents-earth.png', caption: 'Global ocean currents, continental shelves, and coral reef ecosystems.' }],
         diagrams: [
           {
             title: 'Warm vs Cold Ocean Current Effects',
@@ -710,8 +710,8 @@ Evolved in *Kesavananda Bharati v. State of Kerala (1973)*: Parliament can amend
           'Constitutionalism means limited government bounded by higher law.',
         ],
         resources: ['M. Laxmikanth — Indian Polity', 'NCERT Class 11 — Indian Constitution at Work', 'DD Basu — Introduction to the Constitution of India'],
-        visuals: 'https://picsum.photos/seed/indian-parliament-polity/960/440',
-        images: [{ url: 'https://picsum.photos/seed/indian-parliament-polity/960/440', caption: 'Constitutional governance and parliamentary democracy in India.' }],
+        visuals: '/images/syllabus/indian-parliament-polity.jpg',
+        images: [{ url: '/images/syllabus/indian-parliament-polity.jpg', caption: 'Constitutional governance and parliamentary democracy in India.' }],
         diagrams: [
           {
             title: 'Three Routes to Amend the Indian Constitution',
@@ -764,8 +764,8 @@ DPSP guide the state toward a **Welfare State** (Uniform Civil Code Art 44, Panc
           'High Courts (Art 226) have wider writ jurisdiction than the Supreme Court (Art 32).',
         ],
         resources: ['M. Laxmikanth — Indian Polity (Ch. 7–9)', 'PRS Legislative Research'],
-        visuals: 'https://picsum.photos/seed/supreme-court-justice/960/440',
-        images: [{ url: 'https://picsum.photos/seed/supreme-court-justice/960/440', caption: 'Fundamental Rights and writ remedies protecting individual liberty and equality.' }],
+        visuals: '/images/syllabus/supreme-court-justice.jpg',
+        images: [{ url: '/images/syllabus/supreme-court-justice.jpg', caption: 'Fundamental Rights and writ remedies protecting individual liberty and equality.' }],
         diagrams: [
           {
             title: 'Part III, IV & IVA Constitutional Architecture',
@@ -806,8 +806,8 @@ DPSP guide the state toward a **Welfare State** (Uniform Civil Code Art 44, Panc
           'No-Confidence Motion can only be moved in the Lok Sabha (needs 50 members to admit).',
         ],
         resources: ['M. Laxmikanth — Indian Polity', 'PRS India Bill Tracker (prsindia.org)'],
-        visuals: 'https://picsum.photos/seed/parliament-house-delhi/960/440',
-        images: [{ url: 'https://picsum.photos/seed/parliament-house-delhi/960/440', caption: 'Union Parliament — legislative scrutiny, committees, and executive accountability.' }],
+        visuals: '/images/syllabus/parliament-house-delhi.jpg',
+        images: [{ url: '/images/syllabus/parliament-house-delhi.jpg', caption: 'Union Parliament — legislative scrutiny, committees, and executive accountability.' }],
         diagrams: [
           {
             title: 'Ordinary Bill Lifecycle in Parliament',
@@ -849,8 +849,8 @@ Single integrated system headed by the Supreme Court (Art 124–147). Original, 
           'PESA Act (1996) extends Panchayati Raj to Fifth Schedule tribal areas.',
         ],
         resources: ['M. Laxmikanth — Indian Polity', 'Second ARC Report on Local Governance'],
-        visuals: 'https://picsum.photos/seed/federal-india-court/960/440',
-        images: [{ url: 'https://picsum.photos/seed/federal-india-court/960/440', caption: 'Judicial independence and India’s three-tier cooperative federal structure.' }],
+        visuals: '/images/syllabus/federal-india-court.jpg',
+        images: [{ url: '/images/syllabus/federal-india-court.jpg', caption: 'Judicial independence and India’s three-tier cooperative federal structure.' }],
         diagrams: [
           {
             title: 'Three-Tier Federal Governance Structure',
@@ -890,8 +890,8 @@ Single integrated system headed by the Supreme Court (Art 124–147). Original, 
           'Chief Election Commissioner can only be removed like a Supreme Court judge.',
         ],
         resources: ['M. Laxmikanth — Constitutional & Non-Constitutional Bodies'],
-        visuals: 'https://picsum.photos/seed/election-commission-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/election-commission-india/960/440', caption: 'Independent watchdogs guarding elections, public finance, and civil rights.' }],
+        visuals: '/images/syllabus/election-commission-india.jpg',
+        images: [{ url: '/images/syllabus/election-commission-india.jpg', caption: 'Independent watchdogs guarding elections, public finance, and civil rights.' }],
         diagrams: [
           {
             title: 'Classification of Indian Oversight Bodies',

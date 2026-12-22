@@ -45,7 +45,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Gupta Empire', articles: 'c. 320 – 550 CE', description: 'Often called the "Golden Age of India," marked by significant achievements in science, mathematics, literature, and art.' }
           ],
           resources: ['NCERT Class 6-12', 'RS Sharma (Ancient India)', 'Upinder Singh (History of Ancient India)'],
-          visuals: 'https://picsum.photos/seed/ancient-india/800/400'
+          visuals: '/images/syllabus/indus-valley-civilization.jpg'
         }
       },
       { 
@@ -62,7 +62,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Vijayanagara Empire', articles: '1336 – 1646 CE', description: 'A powerful Hindu empire in South India that acted as a bulwark against northern invasions.' }
           ],
           resources: ['NCERT Class 7-12', 'Satish Chandra (Medieval India)', 'Medieval India by Irfan Habib'],
-          visuals: 'https://picsum.photos/seed/medieval-india/800/400'
+          visuals: '/images/syllabus/mughal-architecture-india.jpg'
         }
       },
       { 
@@ -80,7 +80,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Gandhian Era', articles: '1915-1948', description: 'Study of the major movements led by Mahatma Gandhi, including Non-Cooperation and Quit India.' }
           ],
           resources: ['Spectrum Modern India', 'NCERT Class 12', 'Bipin Chandra (India\'s Struggle for Independence)', 'Plassey to Partition by Sekhar Bandyopadhyay'],
-          visuals: 'https://picsum.photos/seed/modern-india/800/400'
+          visuals: '/images/syllabus/modern-india-freedom.jpg'
         }
       },
       { 
@@ -98,7 +98,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Cold War', articles: '1947 – 1991', description: 'Geopolitical tension between the US and the Soviet Union, defining international relations for decades.' }
           ],
           resources: ['NCERT World History', 'Norman Lowe (Mastering Modern World History)', 'Arjun Dev (Contemporary World History)'],
-          visuals: 'https://picsum.photos/seed/world-history/800/400'
+          visuals: '/images/syllabus/world-history-archive.jpg'
         }
       },
       { 
@@ -110,7 +110,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of Indian art forms, architecture, literature, and classical traditions, reflecting the diverse cultural heritage and evolution over centuries.',
           keyConcepts: ['Temple Architecture (Nagara, Dravida, Vesara)', 'Classical Dances (Forms, Origins)', 'Indian Literature (Vedic, Sanskrit, Regional)', 'Philosophy (Schools of Indian Philosophy)', 'Cave Paintings (Ajanta, Ellora)', 'UNESCO World Heritage Sites in India'],
           resources: ['Nitin Singhania (Indian Art and Culture)', 'NCERT Fine Arts Class 11', 'CCRRT Material'],
-          visuals: 'https://picsum.photos/seed/art-culture/800/400'
+          visuals: '/images/syllabus/indian-temple-art.jpg'
         }
       },
       { 
@@ -122,7 +122,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of India after 1947, including state reorganization, integration of princely states, major developmental projects, and foreign policy shifts.',
           keyConcepts: ['State Reorganization (Fazl Ali Commission)', 'Five Year Plans (Objectives, Achievements)', 'Foreign Policy (Non-Alignment, Panchsheel)', 'Major Social Changes (Land Reforms, Green Revolution)', 'Integration of Princely States (Junagadh, Hyderabad, Kashmir)'],
           resources: ['India After Gandhi by Ramachandra Guha', 'NCERT (Contemporary India)', 'Bipin Chandra (India Since Independence)'],
-          visuals: 'https://picsum.photos/seed/post-independence/800/400'
+          visuals: '/images/syllabus/post-independence-india.jpg'
         }
       },
       { 
@@ -139,7 +139,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Quit India Movement', articles: '1942', description: 'Massive protest demanding an orderly British withdrawal from India.' }
           ],
           resources: ['Spectrum Modern India', 'Bipin Chandra (India\'s Struggle for Independence)', 'NCERT Class 12'],
-          visuals: 'https://picsum.photos/seed/freedom-struggle/800/400'
+          visuals: '/images/syllabus/modern-india-freedom.jpg'
         }
       },
       { 
@@ -151,7 +151,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of social reform movements in 19th and 20th century India, aimed at eradicating social evils, promoting education, and empowering marginalized sections.',
           keyConcepts: ['Brahmo Samaj (Raja Ram Mohan Roy)', 'Arya Samaj (Dayanand Saraswati)', 'Women Empowerment (Sati, Widow Remarriage)', 'Caste Reformers (Phule, Ambedkar, Periyar)', 'Education Reforms (Wood\'s Despatch, Hunter Commission)'],
           resources: ['Spectrum', 'NCERT', 'Social Reformers Biographies (e.g., Gandhi, Ambedkar)'],
-          visuals: 'https://picsum.photos/seed/social-reforms/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
     ] 
@@ -172,7 +172,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Geological Time Scale', articles: 'Deep Time', description: 'System of chronological dating that relates geological strata to time.' }
           ],
           resources: ['NCERT Class 11', 'GC Leong'],
-          visuals: 'https://picsum.photos/seed/physical-geo/800/400'
+          visuals: '/images/syllabus/himalaya-mountains-geo.jpg'
         }
       },
       { 
@@ -188,7 +188,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Drainage System', articles: 'Evolution of Rivers', description: 'Study of the Himalayan and Peninsular river systems and their evolution over geological time.' }
           ],
           resources: ['NCERT Class 11-12', 'Majid Husain'],
-          visuals: 'https://picsum.photos/seed/indian-geo/800/400'
+          visuals: '/images/syllabus/himalaya-mountains-geo.jpg'
         }
       },
       { 
@@ -200,7 +200,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of world regions, physical features, and human geography.',
           keyConcepts: ['World Regions', 'Climate Zones', 'Resources'],
           resources: ['NCERT', 'Atlas'],
-          visuals: 'https://picsum.photos/seed/world-geo/800/400'
+          visuals: '/images/syllabus/himalaya-mountains-geo.jpg'
         }
       },
       { 
@@ -212,7 +212,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of atmosphere, weather patterns, and climate change.',
           keyConcepts: ['Atmospheric Circulation', 'Cyclones', 'Monsoon'],
           resources: ['NCERT', 'GC Leong'],
-          visuals: 'https://picsum.photos/seed/climatology/800/400'
+          visuals: '/images/syllabus/monsoon-clouds-india.jpg'
         }
       },
       { 
@@ -224,7 +224,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of landforms and the processes that shape them.',
           keyConcepts: ['Fluvial', 'Glacial', 'Aeolian processes'],
           resources: ['NCERT', 'GC Leong'],
-          visuals: 'https://picsum.photos/seed/geomorphology/800/400'
+          visuals: '/images/syllabus/himalaya-mountains-geo.jpg'
         }
       },
       { 
@@ -236,7 +236,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of oceans, marine life, and ocean currents.',
           keyConcepts: ['Ocean Currents', 'Tides', 'Coral Reefs'],
           resources: ['NCERT', 'GC Leong'],
-          visuals: 'https://picsum.photos/seed/oceanography/800/400'
+          visuals: '/images/syllabus/ocean-currents-earth.png'
         }
       },
       { 
@@ -248,7 +248,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of natural resources, their distribution, and conservation.',
           keyConcepts: ['Mineral Resources', 'Energy Resources', 'Sustainable Development'],
           resources: ['NCERT', 'Economic Survey'],
-          visuals: 'https://picsum.photos/seed/resources/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -260,7 +260,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of agricultural practices, crops, and challenges.',
           keyConcepts: ['MSP', 'Food Security', 'Agricultural Reforms', 'Irrigation'],
           resources: ['NCERT', 'Economic Survey'],
-          visuals: 'https://picsum.photos/seed/agriculture-geo/800/400'
+          visuals: '/images/syllabus/indian-temple-art.jpg'
         }
       }
     ] 
@@ -281,7 +281,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Major Amendments', articles: '1950 – Present', description: 'Key constitutional amendments that have shaped the Indian polity.' }
           ],
           resources: ['Laxmikanth', 'Constitution of India'],
-          visuals: 'https://picsum.photos/seed/constitution/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -293,7 +293,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of governance mechanisms, transparency, and accountability in administration.',
           keyConcepts: ['E-Governance', 'Transparency', 'Accountability', 'Citizen Charters'],
           resources: ['Laxmikanth', 'Second ARC Reports'],
-          visuals: 'https://picsum.photos/seed/governance/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -313,7 +313,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Right to Constitutional Remedies', articles: 'Article 32', description: 'Allows citizens to move the Supreme Court for enforcement of rights.' }
           ],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/fundamental-rights/800/400'
+          visuals: '/images/syllabus/supreme-court-justice.jpg'
         }
       },
       { 
@@ -330,7 +330,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Part V: The Union - Judiciary', articles: 'Articles 124-147', description: 'Covers the organization, jurisdiction, and powers of the Supreme Court.' }
           ],
           resources: ['Laxmikanth', 'Constitution of India'],
-          visuals: 'https://picsum.photos/seed/the-union/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -346,7 +346,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Prime Ministerial Role', articles: '1950 – Present', description: 'Transformation of the Prime Minister\'s role in the Indian executive.' }
           ],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/executive/800/400'
+          visuals: '/images/syllabus/parliament-house-delhi.jpg'
         }
       },
       { 
@@ -358,7 +358,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the legislative branch of the government.',
           keyConcepts: ['Parliament', 'Legislative Procedure', 'Parliamentary Committees', 'Anti-Defection Law'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/legislature/800/400'
+          visuals: '/images/syllabus/parliament-house-delhi.jpg'
         }
       },
       { 
@@ -370,7 +370,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the judicial system in India.',
           keyConcepts: ['Supreme Court', 'High Courts', 'Judicial Review', 'Judicial Activism'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/judiciary/800/400'
+          visuals: '/images/syllabus/supreme-court-justice.jpg'
         }
       },
       { 
@@ -382,7 +382,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of local self-governance in India.',
           keyConcepts: ['Local Self-Governance', 'Challenges', 'Devolution of Powers'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/local-govt/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -394,7 +394,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the electoral system in India.',
           keyConcepts: ['Election Commission', 'Electoral Reforms', 'Voting Process', 'Model Code of Conduct'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/elections/800/400'
+          visuals: '/images/syllabus/election-commission-india.jpg'
         }
       },
       { 
@@ -404,7 +404,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the 73rd Constitutional Amendment Act, local self-governance, and the role of Gram Sabhas.',
           keyConcepts: ['73rd Amendment Act', 'Gram Sabha', 'Three-tier Structure', 'Panchayat Finance'],
           resources: ['Laxmikanth', 'NCERT Class 11', 'Government Schemes'],
-          visuals: 'https://picsum.photos/seed/panchayati-raj/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -414,7 +414,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the 74th Constitutional Amendment Act, Municipal Corporations, and Municipalities.',
           keyConcepts: ['74th Amendment Act', 'Municipal Corporations', 'Municipal Councils', 'Urban Governance'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/urban-local/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -424,7 +424,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of quasi-judicial bodies established under Articles 323A and 323B for speedy justice.',
           keyConcepts: ['Article 323A', 'Article 323B', 'Administrative Tribunals', 'Central Administrative Tribunal'],
           resources: ['Laxmikanth', 'Constitution of India'],
-          visuals: 'https://picsum.photos/seed/tribunals/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -434,7 +434,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the 97th Constitutional Amendment Act and the constitutional status of co-operatives.',
           keyConcepts: ['97th Amendment Act', 'Right to form Co-operatives', 'Co-operative Principles', 'State Legislation'],
           resources: ['Laxmikanth', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/co-ops/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -444,7 +444,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the RTI Act, 2005, transparency in governance, and the role of Information Commissions.',
           keyConcepts: ['RTI Act 2005', 'Public Information Officer', 'Information Commissions', 'Transparency & Accountability'],
           resources: ['Laxmikanth', 'RTI Act Bare Act'],
-          visuals: 'https://picsum.photos/seed/rti/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       }
     ] 
@@ -465,7 +465,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Inflation Trends', articles: 'Historical Context', description: 'Analysis of inflation patterns and management in the Indian economy.' }
           ],
           resources: ['NCERT Class 12 Macro', 'Economic Survey'],
-          visuals: 'https://picsum.photos/seed/macro/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -477,7 +477,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of individual economic units, demand, supply, and market structures.',
           keyConcepts: ['Demand & Supply', 'Elasticity', 'Market Structures', 'Consumer Behavior'],
           resources: ['NCERT Class 11 Micro'],
-          visuals: 'https://picsum.photos/seed/micro/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -489,7 +489,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Overview of the Indian economy, its growth trajectory, and developmental issues.',
           keyConcepts: ['Economic Growth vs Development', 'Poverty & Inequality', 'Employment', 'Infrastructure'],
           resources: ['Economic Survey', 'Budget Documents', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/indian-economy/800/400'
+          visuals: '/images/syllabus/indian-economy-growth.jpg'
         }
       },
       { 
@@ -505,7 +505,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Banking Reforms', articles: '1991 – Present', description: 'Major structural reforms in the banking sector, including nationalization and liberalization.' }
           ],
           resources: ['RBI Website', 'Economic Survey', 'Laxmikanth Economy'],
-          visuals: 'https://picsum.photos/seed/banking/800/400'
+          visuals: '/images/syllabus/rbi-banking-finance.jpg'
         }
       },
       { 
@@ -517,7 +517,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of government revenue and expenditure, and its impact on the economy.',
           keyConcepts: ['Union Budget', 'Taxation', 'Fiscal Deficit', 'Public Debt'],
           resources: ['Budget Documents', 'Economic Survey'],
-          visuals: 'https://picsum.photos/seed/fiscal/800/400'
+          visuals: '/images/syllabus/union-budget-economy.jpg'
         }
       },
       { 
@@ -529,7 +529,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the industrial sector, policies, and challenges.',
           keyConcepts: ['Industrial Policy', 'MSMEs', 'Make in India', 'Industrial Corridors'],
           resources: ['Economic Survey', 'Government Reports'],
-          visuals: 'https://picsum.photos/seed/industry/800/400'
+          visuals: '/images/syllabus/indus-valley-civilization.jpg'
         }
       },
       { 
@@ -541,7 +541,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of the agricultural sector, its importance, and challenges.',
           keyConcepts: ['MSP', 'Food Security', 'Agricultural Reforms', 'Irrigation'],
           resources: ['Economic Survey', 'NCERT Class 11'],
-          visuals: 'https://picsum.photos/seed/agriculture/800/400'
+          visuals: '/images/syllabus/indian-temple-art.jpg'
         }
       },
       { 
@@ -553,7 +553,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of international trade, balance of payments, and foreign investment.',
           keyConcepts: ['Balance of Payments', 'FDI', 'Trade Agreements', 'Exchange Rates'],
           resources: ['Economic Survey', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/trade/800/400'
+          visuals: '/images/syllabus/india-ports-trade.jpg'
         }
       }
     ] 
@@ -570,7 +570,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of interactions between organisms and their environment.',
           keyConcepts: ['Ecosystems', 'Food Chains', 'Biomes'],
           resources: ['Shankar IAS', 'NCERT'],
-          visuals: 'https://picsum.photos/seed/ecology/800/400'
+          visuals: '/images/syllabus/mangrove-ecosystem.jpg'
         }
       },
       { 
@@ -586,7 +586,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Aichi Biodiversity Targets', articles: '2010 – 2020', description: 'A set of 20 ambitious targets to reduce the loss of biodiversity.' }
           ],
           resources: ['Shankar IAS', 'NCERT'],
-          visuals: 'https://picsum.photos/seed/biodiversity/800/400'
+          visuals: '/images/syllabus/indian-tiger-wildlife.jpg'
         }
       },
       { 
@@ -602,7 +602,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Paris Agreement', articles: '2015', description: 'Legally binding international treaty on climate change, adopted by 196 parties.' }
           ],
           resources: ['Shankar IAS', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/climate-change/800/400'
+          visuals: '/images/syllabus/monsoon-clouds-india.jpg'
         }
       },
       { 
@@ -614,7 +614,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of different types of pollution and their impacts.',
           keyConcepts: ['Air Pollution', 'Water Pollution', 'Waste Management'],
           resources: ['Shankar IAS', 'NCERT'],
-          visuals: 'https://picsum.photos/seed/pollution/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -626,7 +626,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of conservation strategies and protected areas.',
           keyConcepts: ['National Parks', 'Wildlife Sanctuaries', 'Biosphere Reserves'],
           resources: ['Shankar IAS', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/conservation/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -638,7 +638,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of environmental policies, laws, and conventions.',
           keyConcepts: ['Environmental Laws', 'International Conventions'],
           resources: ['Shankar IAS', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/policies/800/400'
+          visuals: '/images/syllabus/federal-india-court.jpg'
         }
       },
       { 
@@ -650,7 +650,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of disaster preparedness, response, and mitigation.',
           keyConcepts: ['Disaster Types', 'Management Cycle', 'NDMA'],
           resources: ['NCERT', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/disaster-mgmt/800/400'
+          visuals: '/images/syllabus/disaster-resilience-india.png'
         }
       },
       { 
@@ -662,7 +662,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of international environmental agreements and organizations.',
           keyConcepts: ['UNFCCC', 'CBD', 'Paris Agreement'],
           resources: ['Shankar IAS', 'Current Affairs'],
-          visuals: 'https://picsum.photos/seed/international-env/800/400'
+          visuals: '/images/syllabus/western-ghats-forest.jpg'
         }
       }
     ] 
@@ -679,7 +679,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Basic physics concepts relevant for UPSC.',
           keyConcepts: ['Mechanics', 'Optics', 'Electricity'],
           resources: ['NCERT Class 6-10'],
-          visuals: 'https://picsum.photos/seed/physics/800/400'
+          visuals: '/images/syllabus/himalaya-mountains-geo.jpg'
         }
       },
       { 
@@ -691,7 +691,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Basic chemistry concepts relevant for UPSC.',
           keyConcepts: ['Atomic Structure', 'Chemical Reactions', 'Periodic Table'],
           resources: ['NCERT Class 6-10'],
-          visuals: 'https://picsum.photos/seed/chemistry/800/400'
+          visuals: '/images/syllabus/quantum-ai-chip.jpg'
         }
       },
       { 
@@ -703,7 +703,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Basic biology concepts relevant for UPSC.',
           keyConcepts: ['Cell Biology', 'Genetics', 'Human Physiology'],
           resources: ['NCERT Class 6-10'],
-          visuals: 'https://picsum.photos/seed/biology/800/400'
+          visuals: '/images/syllabus/indian-tiger-wildlife.jpg'
         }
       },
       { 
@@ -719,7 +719,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Chandrayaan-3', articles: '2023', description: 'Successful mission to the lunar south pole, making India the fourth country to land on the Moon.' }
           ],
           resources: ['Current Affairs', 'ISRO Website'],
-          visuals: 'https://picsum.photos/seed/space-tech/800/400'
+          visuals: '/images/syllabus/isro-space-rocket.webp'
         }
       },
       { 
@@ -735,7 +735,7 @@ export const SYLLABUS_DATA: Subject[] = [
             { name: 'Launch of 5G', articles: '2022', description: 'Introduction of high-speed, low-latency connectivity for advanced digital services.' }
           ],
           resources: ['Current Affairs', 'PIB'],
-          visuals: 'https://picsum.photos/seed/it-telecom/800/400'
+          visuals: '/images/syllabus/mangrove-ecosystem.jpg'
         }
       },
       { 
@@ -747,7 +747,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of biotechnology, genetic engineering, and applications.',
           keyConcepts: ['CRISPR', 'GMOs', 'Vaccines'],
           resources: ['Current Affairs', 'PIB'],
-          visuals: 'https://picsum.photos/seed/biotech/800/400'
+          visuals: '/images/syllabus/indian-tiger-wildlife.jpg'
         }
       },
       { 
@@ -759,7 +759,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of defence technology, missiles, and military equipment.',
           keyConcepts: ['Missile Systems', 'Defence Indigenization'],
           resources: ['Current Affairs', 'PIB'],
-          visuals: 'https://picsum.photos/seed/defence/800/400'
+          visuals: '/images/syllabus/isro-space-rocket.webp'
         }
       },
       { 
@@ -771,7 +771,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of nanotechnology and its applications.',
           keyConcepts: ['Nanomaterials', 'Applications'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/nanotech/800/400'
+          visuals: '/images/syllabus/quantum-ai-chip.jpg'
         }
       },
       { 
@@ -783,7 +783,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of artificial intelligence and its applications.',
           keyConcepts: ['AI', 'Machine Learning', 'Ethics'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/ai/800/400'
+          visuals: '/images/syllabus/quantum-ai-chip.jpg'
         }
       },
       { 
@@ -795,7 +795,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of robotics and its applications.',
           keyConcepts: ['Robotics', 'Automation'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/robotics/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -807,7 +807,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of cyber security and threats.',
           keyConcepts: ['Cyber Threats', 'Security Measures'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/cyber-security/800/400'
+          visuals: '/images/syllabus/quantum-ai-chip.jpg'
         }
       },
       { 
@@ -819,7 +819,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of intellectual property rights and patents.',
           keyConcepts: ['Patents', 'Copyrights', 'Trademarks'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/ipr/800/400'
+          visuals: '/images/syllabus/indian-parliament-polity.jpg'
         }
       },
       { 
@@ -831,7 +831,7 @@ export const SYLLABUS_DATA: Subject[] = [
           overview: 'Study of energy technologies and renewable energy.',
           keyConcepts: ['Solar Energy', 'Wind Energy', 'Nuclear Energy'],
           resources: ['Current Affairs'],
-          visuals: 'https://picsum.photos/seed/energy-tech/800/400'
+          visuals: '/images/syllabus/clean-energy-nuclear.jpg'
         }
       }
     ] 
@@ -839,36 +839,36 @@ export const SYLLABUS_DATA: Subject[] = [
   {
     subject: 'Geography Optional',
     topics: [
-      { name: 'Physical Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/geo-opt-physical/800/400' } },
-      { name: 'Economic Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/geo-opt-economic/800/400' } },
-      { name: 'Human Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/geo-opt-human/800/400' } },
-      { name: 'Environmental Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/geo-opt-env/800/400' } },
-      { name: 'Regional Planning', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/geo-opt-regional/800/400' } },
+      { name: 'Physical Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/geography-optional-atlas.jpg' } },
+      { name: 'Economic Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/geography-optional-atlas.jpg' } },
+      { name: 'Human Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/geography-optional-atlas.jpg' } },
+      { name: 'Environmental Geography', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/western-ghats-forest.jpg' } },
+      { name: 'Regional Planning', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/geography-optional-atlas.jpg' } },
     ]
   },
   {
     subject: 'Public Administration Optional',
     topics: [
-      { name: 'Introduction to Public Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-intro/800/400' } },
-      { name: 'Administrative Thought', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-thought/800/400' } },
-      { name: 'Administrative Behavior', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-behavior/800/400' } },
-      { name: 'Organizations', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-org/800/400' } },
-      { name: 'Accountability and Control', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-account/800/400' } },
-      { name: 'Administrative Law', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-law/800/400' } },
-      { name: 'Comparative Public Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-comp/800/400' } },
-      { name: 'Development Dynamics', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-dev/800/400' } },
-      { name: 'Personnel Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-personnel/800/400' } },
-      { name: 'Public Policy', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-policy/800/400' } },
-      { name: 'Financial Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/pub-opt-finance/800/400' } },
+      { name: 'Introduction to Public Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Administrative Thought', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Administrative Behavior', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Organizations', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Accountability and Control', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Administrative Law', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Comparative Public Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Development Dynamics', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Personnel Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Public Policy', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
+      { name: 'Financial Administration', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/public-admin-optional.png' } },
     ]
   },
   {
     subject: 'History Optional',
     topics: [
-      { name: 'Ancient India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/hist-opt-ancient/800/400' } },
-      { name: 'Medieval India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/hist-opt-medieval/800/400' } },
-      { name: 'Modern India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/hist-opt-modern/800/400' } },
-      { name: 'World History', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: 'https://picsum.photos/seed/hist-opt-world/800/400' } },
+      { name: 'Ancient India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/indus-valley-civilization.jpg' } },
+      { name: 'Medieval India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/mughal-architecture-india.jpg' } },
+      { name: 'Modern India', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/modern-india-freedom.jpg' } },
+      { name: 'World History', mastery: 0, details: { overview: '...', keyConcepts: ['...'], resources: ['...'], visuals: '/images/syllabus/history-optional-scrolls.jpg' } },
     ]
   }
 ];

@@ -31,8 +31,8 @@ Examines **feminization of agriculture**, unpaid care work, SHGs & 106th Amendme
         ],
         keyFacts: ['India’s median age is ~28–29 years, offering a golden Demographic Dividend window until ~2045.', '106th Amendment reserves 1/3 of seats in Lok Sabha & State Assemblies for women.'],
         resources: ['NCERT Class 11 & 12 Sociology', 'UNFPA & Census / NFHS-5 Highlights'],
-        visuals: 'https://picsum.photos/seed/indian-society-diversity/960/440',
-        images: [{ url: 'https://picsum.photos/seed/indian-society-diversity/960/440', caption: 'Pluralistic democracy, women’s empowerment, and rapid urbanization in contemporary India.' }],
+        visuals: '/images/syllabus/indian-society-diversity.jpg',
+        images: [{ url: '/images/syllabus/indian-society-diversity.jpg', caption: 'Pluralistic democracy, women’s empowerment, and rapid urbanization in contemporary India.' }],
         diagrams: [
           {
             title: 'GS Paper I Marks Split (250 Marks)',
@@ -84,8 +84,8 @@ Tools: **RTI Act 2005**, **CPGRAMS** grievance redressal, **Sevottam model** for
         ],
         keyFacts: ['Meghalaya was the first state to enact a dedicated Social Audit law.', 'Direct Benefit Transfer (DBT) has saved significant fiscal leakage via Aadhaar-seeded accounts.'],
         resources: ['2nd ARC 12th Report — Citizen Centric Administration', 'NEP 2020 & Economic Survey Social Sector'],
-        visuals: 'https://picsum.photos/seed/digital-governance-india/960/440',
-        images: [{ url: 'https://picsum.photos/seed/digital-governance-india/960/440', caption: 'Citizen-centric digital governance, transparency, and inclusive social welfare delivery.' }],
+        visuals: '/images/syllabus/digital-governance-india.jpg',
+        images: [{ url: '/images/syllabus/digital-governance-india.jpg', caption: 'Citizen-centric digital governance, transparency, and inclusive social welfare delivery.' }],
         diagrams: [
           {
             title: 'Sevottam Citizen-Centric Governance Model',
@@ -134,8 +134,8 @@ Tools: **RTI Act 2005**, **CPGRAMS** grievance redressal, **Sevottam model** for
         ],
         keyFacts: ['India is NOT a member of APEC or NATO, but is active in G20, BRICS, SCO, QUAD, and BIMSTEC.', 'African Union became a permanent member of G20 at the New Delhi Summit (2023).'],
         resources: ['MEA Annual Report (mea.gov.in)', 'The Hindu / Indian Express IR Editorials', 'Pavneet Singh / Rajiv Sikri'],
-        visuals: 'https://picsum.photos/seed/global-diplomacy-summit/960/440',
-        images: [{ url: 'https://picsum.photos/seed/global-diplomacy-summit/960/440', caption: 'India’s multi-aligned diplomacy connecting the Indo-Pacific, West Asia, and Global South.' }],
+        visuals: '/images/syllabus/global-diplomacy-summit.jpg',
+        images: [{ url: '/images/syllabus/global-diplomacy-summit.jpg', caption: 'India’s multi-aligned diplomacy connecting the Indo-Pacific, West Asia, and Global South.' }],
         diagrams: [
           {
             title: 'India’s Concentric Foreign Policy Circles',
@@ -184,8 +184,8 @@ Tools: **RTI Act 2005**, **CPGRAMS** grievance redressal, **Sevottam model** for
         ],
         keyFacts: ['MHA oversees CAPFs (CRPF, BSF, CISF, ITBP, SSB) & Assam Rifles (operational control with Army).', 'India is a member of FATF (Financial Action Task Force).'],
         resources: ['MHA Annual Report', 'IDSA (idsa.in) Security Briefs', 'Ashok Kumar — Challenges to Internal Security of India'],
-        visuals: 'https://picsum.photos/seed/cybersecurity-network-shield/960/440',
-        images: [{ url: 'https://picsum.photos/seed/cybersecurity-network-shield/960/440', caption: 'Protecting critical digital infrastructure, smart borders, and financial networks.' }],
+        visuals: '/images/syllabus/cybersecurity-network-shield.jpg',
+        images: [{ url: '/images/syllabus/cybersecurity-network-shield.jpg', caption: 'Protecting critical digital infrastructure, smart borders, and financial networks.' }],
         diagrams: [
           {
             title: 'Multi-Layered Internal Security Architecture',
@@ -242,8 +242,8 @@ Combined with **Emotional Intelligence (EI)** (Self-awareness, Self-regulation, 
         ],
         keyFacts: ['GS-IV splits strictly 50/50: 125 Marks Theory + 125 Marks Case Studies.', '2nd ARC 4th Report (Ethics in Governance) is the gold-standard reference.'],
         resources: ['2nd ARC 4th Report — Ethics in Governance', 'Lexicon for Ethics, Integrity & Aptitude', 'Michael Sandel — Justice (Concepts)'],
-        visuals: 'https://picsum.photos/seed/ethics-balance-justice/960/440',
-        images: [{ url: 'https://picsum.photos/seed/ethics-balance-justice/960/440', caption: 'Balancing constitutional law, empathy, integrity, and public accountability in decision-making.' }],
+        visuals: '/images/syllabus/ethics-balance-justice.jpg',
+        images: [{ url: '/images/syllabus/ethics-balance-justice.jpg', caption: 'Balancing constitutional law, empathy, integrity, and public accountability in decision-making.' }],
         diagrams: [
           {
             title: 'GS-IV Case Study Decision Framework',
@@ -295,8 +295,8 @@ Use the **PESTLE + Temporal** framework: Past → Present → Future across **Po
         ],
         keyFacts: ['Negative marking in CSAT is −0.833 per wrong answer (+2.5 for correct).', 'Every essay requires 1000–1200 words and strong narrative flow (avoid bullet lists).'],
         resources: ['UPSC Official CSAT PYQs (2015–2024)', 'Toppers’ Essay Copies & Yojana/Kurukshetra'],
-        visuals: 'https://picsum.photos/seed/essay-logic-writing/960/440',
-        images: [{ url: 'https://picsum.photos/seed/essay-logic-writing/960/440', caption: 'Structured analytical thinking for CSAT reasoning and multidimensional Mains essays.' }],
+        visuals: '/images/syllabus/essay-logic-writing.jpg',
+        images: [{ url: '/images/syllabus/essay-logic-writing.jpg', caption: 'Structured analytical thinking for CSAT reasoning and multidimensional Mains essays.' }],
         diagrams: [
           {
             title: 'CSAT Question Distribution (80 Qs Avg)',
@@ -340,8 +340,8 @@ Use the **PESTLE + Temporal** framework: Past → Present → Future across **Po
         ],
         keyFacts: ['High overlap (~35%) with GS Paper I & III saves total preparation time.', 'Mandatory map-pointing question in Paper II carries 20 marks.'],
         resources: ['Savindra Singh — Physical Geography', 'Majid Husain — Human Geography & Models'],
-        visuals: 'https://picsum.photos/seed/geography-optional-atlas/960/440',
-        images: [{ url: 'https://picsum.photos/seed/geography-optional-atlas/960/440', caption: 'Spatial theories, regional planning, and cartographic analysis for Geography Optional.' }],
+        visuals: '/images/syllabus/geography-optional-atlas.jpg',
+        images: [{ url: '/images/syllabus/geography-optional-atlas.jpg', caption: 'Spatial theories, regional planning, and cartographic analysis for Geography Optional.' }],
         diagrams: [
           {
             title: 'Geography Optional Paper Split',
@@ -386,8 +386,8 @@ Use the **PESTLE + Temporal** framework: Past → Present → Future across **Po
         ],
         keyFacts: ['Overlaps strongly with GS-II Polity/Governance & GS-IV Ethics.', 'Concise syllabus ideal for iterative revision.'],
         resources: ['Mohit Bhattacharya — New Horizons of Public Administration', 'Prasad & Prasad — Administrative Thinkers', '2nd ARC Reports'],
-        visuals: 'https://picsum.photos/seed/public-admin-optional/960/440',
-        images: [{ url: 'https://picsum.photos/seed/public-admin-optional/960/440', caption: 'Linking classical & modern administrative thinkers to Indian public governance.' }],
+        visuals: '/images/syllabus/public-admin-optional.png',
+        images: [{ url: '/images/syllabus/public-admin-optional.png', caption: 'Linking classical & modern administrative thinkers to Indian public governance.' }],
         diagrams: [
           {
             title: 'Evolution of Public Administration Paradigms',
@@ -431,8 +431,8 @@ Use the **PESTLE + Temporal** framework: Past → Present → Future across **Po
         ],
         keyFacts: ['The 20-site map question in Paper I is worth 50 marks (highest scoring section).', 'Historiographical views differentiate average answers from topper scripts.'],
         resources: ['Upinder Singh — Ancient India', 'Satish Chandra — Medieval India', 'Sekhar Bandyopadhyay & Ranjan Chakrabarti'],
-        visuals: 'https://picsum.photos/seed/history-optional-scrolls/960/440',
-        images: [{ url: 'https://picsum.photos/seed/history-optional-scrolls/960/440', caption: 'Primary sources, archaeological maps, and historiographical debates across four eras.' }],
+        visuals: '/images/syllabus/history-optional-scrolls.jpg',
+        images: [{ url: '/images/syllabus/history-optional-scrolls.jpg', caption: 'Primary sources, archaeological maps, and historiographical debates across four eras.' }],
         diagrams: [
           {
             title: 'History Optional Paper Structure',
