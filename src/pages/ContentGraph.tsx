@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, BrainCircuit, Scale, FileText, ArrowLeft, Edit3, AlertTriangle, Map as MapIcon, ChevronDown, TrendingUp, Landmark, Leaf, Atom, History as HistoryIcon, Globe, Wifi, ShieldCheck, Menu, X } from 'lucide-react';
+import { BookOpen, BrainCircuit, Scale, FileText, ArrowLeft, AlertTriangle, Map as MapIcon, ChevronDown, TrendingUp, Landmark, Leaf, Atom, History as HistoryIcon, Menu, X, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ConstitutionalTree from '../components/polity/ConstitutionalTree';
 import BillLifecycle from '../components/polity/BillLifecycle';
@@ -30,6 +30,7 @@ import CommunicationTech from '../components/science/CommunicationTech';
 import Cybersecurity from '../components/science/Cybersecurity';
 import PracticeEngine from '../components/polity/PracticeEngine';
 import SubjectPage from '../components/common/SubjectPage';
+import { RICH_CONTENT_MODULES } from '../data/contentGraphData';
 
 type Subject = 'polity' | 'history' | 'geography' | 'economy' | 'environment' | 'science';
 
@@ -52,15 +53,15 @@ const subjectConfig: SubjectConfig = {
       id: 'constitution', name: 'Constitution', icon: <BookOpen size={18} />, 
       subTopics: [
         { id: 'tree', name: 'Constitutional Tree', component: <ConstitutionalTree /> },
-        { id: 'preamble', name: 'Preamble', component: <SubjectPage title="Preamble" subTopics={{ intro: { title: 'Philosophy', details: 'Objectives and significance.' } }} /> },
+        { id: 'preamble', name: 'Preamble', component: <SubjectPage {...RICH_CONTENT_MODULES.preamble} /> },
         { id: 'map', name: 'Constitutional Map', component: <ConstitutionalMap /> },
       ] 
     },
     { 
       id: 'rights', name: 'Rights & Duties', icon: <Scale size={18} />,
       subTopics: [
-        { id: 'fr', name: 'Fundamental Rights', component: <SubjectPage title="Fundamental Rights" subTopics={{ rights: { title: 'Articles 12-35', details: 'Rights and restrictions.' } }} /> },
-        { id: 'dpsp', name: 'DPSP', component: <SubjectPage title="DPSP" subTopics={{ dpsp: { title: 'Articles 36-51', details: 'Socio-economic goals.' } }} /> },
+        { id: 'fr', name: 'Fundamental Rights', component: <SubjectPage {...RICH_CONTENT_MODULES.fr} /> },
+        { id: 'dpsp', name: 'DPSP', component: <SubjectPage {...RICH_CONTENT_MODULES.dpsp} /> },
       ]
     },
     { 
@@ -98,8 +99,8 @@ const subjectConfig: SubjectConfig = {
     { 
       id: 'resources', name: 'Resources', icon: <Leaf size={18} />,
       subTopics: [
-        { id: 'soil', name: 'Soil Types', component: <SubjectPage title="Soil Types" subTopics={{ types: { title: 'Soil Types', details: 'Alluvial, Black, Red, Laterite, etc.' } }} /> },
-        { id: 'vegetation', name: 'Vegetation', component: <SubjectPage title="Vegetation" subTopics={{ veg: { title: 'Vegetation', details: 'Tropical evergreen, deciduous, etc.' } }} /> },
+        { id: 'soil', name: 'Soil Types', component: <SubjectPage {...RICH_CONTENT_MODULES.soil} /> },
+        { id: 'vegetation', name: 'Vegetation', component: <SubjectPage {...RICH_CONTENT_MODULES.vegetation} /> },
       ]
     },
   ],
@@ -107,7 +108,7 @@ const subjectConfig: SubjectConfig = {
     { 
       id: 'macro', name: 'Macroeconomics', icon: <TrendingUp size={18} />,
       subTopics: [
-        { id: 'growth', name: 'Economic Growth', component: <SubjectPage title="Economic Growth" subTopics={{ growth: { title: 'Growth', details: 'GDP, inflation, and development.' } }} /> },
+        { id: 'growth', name: 'Economic Growth', component: <SubjectPage {...RICH_CONTENT_MODULES.growth} /> },
         { id: 'flow', name: 'Economic Flow', component: <EconomicFlow /> },
         { id: 'fiscal', name: 'Fiscal Policy', component: <FiscalPolicy /> },
       ]
@@ -135,7 +136,7 @@ const subjectConfig: SubjectConfig = {
       subTopics: [
         { id: 'climate', name: 'Climate Change', component: <ClimateChange /> },
         { id: 'pollution', name: 'Pollution', component: <Pollution /> },
-        { id: 'laws', name: 'Environmental Laws', component: <SubjectPage title="Environmental Laws" subTopics={{ laws: { title: 'Laws', details: 'Wildlife Protection Act, Environment Protection Act, etc.' } }} /> },
+        { id: 'laws', name: 'Environmental Laws', component: <SubjectPage {...RICH_CONTENT_MODULES.laws} /> },
       ]
     },
   ],
@@ -166,6 +167,7 @@ export default function ContentGraph() {
     subjectConfig[activeSubject][0]?.subTopics?.[0]?.id || subjectConfig[activeSubject][0]?.id || ''
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>({ [activeTopicId]: true });
 
   const subjects: { id: Subject; name: string }[] = [
@@ -201,7 +203,7 @@ export default function ContentGraph() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
-      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20">
+      <header className="bg-white border-b border-gray-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
         <div className="flex items-center gap-4">
           <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="md:hidden p-2 hover:bg-gray-100 rounded-full">
             {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
@@ -212,15 +214,39 @@ export default function ContentGraph() {
           <div>
             <h1 className="text-xl font-bold text-[#1A1A1F] flex items-center gap-2">
               <Scale className="text-[#C45D30]" size={24} />
-              Content Graph
+              Interactive Content Graph
             </h1>
+            <p className="text-xs text-gray-500 hidden sm:block">Deep Dive • Active Recall Flashcards • Quick Quizzes • AI Practice</p>
           </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/syllabus" className="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200 transition-colors">
+            Full Syllabus
+          </Link>
+          <Link to="/visual-engine" className="px-3 py-1.5 rounded-lg bg-[#1A1A1F] text-white text-xs font-bold hover:bg-black transition-colors">
+            Visual Map
+          </Link>
+          <Link to="/mock-tests" className="px-3 py-1.5 rounded-lg bg-[#FCEADE] text-[#C45D30] text-xs font-bold hover:bg-[#f8d7be] transition-colors">
+            PYQ Bank
+          </Link>
         </div>
       </header>
 
       <div className="flex-1 flex overflow-hidden relative">
         {/* Sidebar */}
-        <div className={`${isSidebarOpen ? 'fixed inset-0 z-10 bg-white' : 'hidden'} md:static md:flex w-72 bg-white border-r border-gray-200 flex-col overflow-y-auto`}>
+        <div className={`${isSidebarOpen ? 'fixed inset-0 z-10 bg-white' : 'hidden'} md:static md:flex w-76 bg-white border-r border-gray-200 flex-col overflow-y-auto shrink-0`}>
+          <div className="p-3 border-b border-gray-100">
+            <div className="relative">
+              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search concepts & modules..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30]"
+              />
+            </div>
+          </div>
           {subjects.map(subject => (
             <div key={subject.id} className="border-b border-gray-100">
               <button
@@ -240,15 +266,26 @@ export default function ContentGraph() {
                 {subject.name}
                 <ChevronDown size={16} className={`transition-transform ${activeSubject === subject.id ? 'rotate-180' : ''}`} />
               </button>
-              {activeSubject === subject.id && (
+              {(activeSubject === subject.id || searchQuery.trim().length > 0) && (
                 <nav className="px-2 pb-2 space-y-1">
-                  {subjectConfig[subject.id as Subject].map(topic => (
+                  {subjectConfig[subject.id as Subject]
+                    .filter((topic) => {
+                      const q = searchQuery.trim().toLowerCase();
+                      if (!q) return true;
+                      return (
+                        topic.name.toLowerCase().includes(q) ||
+                        (topic.subTopics || []).some((st) => st.name.toLowerCase().includes(q))
+                      );
+                    })
+                    .map(topic => (
                     <div key={topic.id}>
                       <button
                         onClick={() => {
+                          setActiveSubject(subject.id as Subject);
                           setExpandedTopics(prev => ({ ...prev, [topic.id]: !prev[topic.id] }));
                           if (!topic.subTopics) {
                             setActiveTopicId(topic.id);
+                            setActiveSubTopicId(topic.id);
                             if (window.innerWidth < 768) setIsSidebarOpen(false);
                           }
                         }}
@@ -262,18 +299,25 @@ export default function ContentGraph() {
                         </div>
                         {topic.subTopics && <ChevronDown size={14} className={`transition-transform ${expandedTopics[topic.id] ? 'rotate-180' : ''}`} />}
                       </button>
-                      {topic.subTopics && expandedTopics[topic.id] && (
+                      {topic.subTopics && (expandedTopics[topic.id] || searchQuery.trim().length > 0) && (
                         <div className="pl-9 pr-2 py-1 space-y-1">
-                          {topic.subTopics.map(subTopic => (
+                          {topic.subTopics
+                            .filter((st) => {
+                              const q = searchQuery.trim().toLowerCase();
+                              if (!q) return true;
+                              return st.name.toLowerCase().includes(q) || topic.name.toLowerCase().includes(q);
+                            })
+                            .map(subTopic => (
                             <button
                               key={subTopic.id}
                               onClick={() => {
+                                setActiveSubject(subject.id as Subject);
                                 setActiveTopicId(topic.id);
                                 setActiveSubTopicId(subTopic.id);
                                 if (window.innerWidth < 768) setIsSidebarOpen(false);
                               }}
-                              className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                                activeSubTopicId === subTopic.id ? 'bg-gray-100 text-gray-900' : 'text-gray-500 hover:text-gray-700'
+                              className={`w-full text-left px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                                activeSubTopicId === subTopic.id ? 'bg-gray-100 text-gray-900 font-bold' : 'text-gray-600 hover:text-gray-900'
                               }`}
                             >
                               {subTopic.name}

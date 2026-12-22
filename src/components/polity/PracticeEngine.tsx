@@ -4,7 +4,7 @@ import { BrainCircuit, Loader2, CheckCircle, XCircle, ChevronRight, RefreshCw } 
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router-dom';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+import { apiFetch } from '../../lib/apiClient';
 
 interface Question {
   id: string;
@@ -32,6 +32,25 @@ export default function PracticeEngine() {
     setExplanation(null);
 
     try {
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
+      if (!apiKey) {
+        const res = await fetch('/api/questions?pyqOnly=true');
+        const json = await res.json();
+        const pool = Array.isArray(json.questions) ? json.questions : [];
+        if (pool.length > 0) {
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          setQuestion({
+            id: String(picked.id ?? Date.now()),
+            text: `[UPSC ${picked.examYear || 'PYQ'} • ${picked.subject}] ${picked.questionText}`,
+            options: picked.options,
+            correctAnswer: picked.correctIndex,
+            explanation: picked.explanation,
+          });
+        }
+        return;
+      }
+
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Generate a multiple-choice question for UPSC Civil Services Examination on Indian Polity.
@@ -81,9 +100,29 @@ Return ONLY a JSON object with this exact structure:
     const correct = index === question.correctAnswer;
     setIsCorrect(correct);
 
-    // Fetch explanation
+    // Record attempt & show explanation
+    apiFetch('/api/questions', {
+      method: 'POST',
+      body: JSON.stringify({ subject: 'Polity', topic, isCorrect: correct, durationMinutes: 3 }),
+    }).catch(() => {});
+
+    if (question.explanation) {
+      setExplanation(question.explanation);
+      return;
+    }
+
     setExplanationLoading(true);
     try {
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
+      if (!apiKey) {
+        setExplanation(
+          correct
+            ? 'Correct! Add `GEMINI_API_KEY` to generate expanded AI explanations.'
+            : `Incorrect. The correct option is **${question.options[question.correctAnswer]}**.`
+        );
+        return;
+      }
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Provide a detailed explanation for the following UPSC Polity question.
