@@ -1,14 +1,16 @@
 import { create } from 'zustand';
 
-export type MapLayer = 
-  | 'rivers' 
-  | 'soil' 
-  | 'climate' 
-  | 'minerals' 
-  | 'tribes' 
-  | 'biosphere' 
-  | 'seismic' 
-  | 'economic' 
+export type MapLayer =
+  | 'rivers'
+  | 'mountains'
+  | 'passes'
+  | 'soil'
+  | 'climate'
+  | 'minerals'
+  | 'tribes'
+  | 'biosphere'
+  | 'seismic'
+  | 'economic'
   | 'economy'
   | 'historical'
   | 'gdp'
@@ -29,29 +31,31 @@ interface VisualState {
 }
 
 export const useVisualStore = create<VisualState>((set) => ({
-  activeLayers: new Set(['historical']),
-  toggleLayer: (layer) => set((state) => {
-    const newLayers = new Set(state.activeLayers);
-    if (newLayers.has(layer)) {
-      newLayers.delete(layer);
-    } else {
-      newLayers.add(layer);
-    }
-    return { activeLayers: newLayers };
-  }),
-  setLayerActive: (layer, active) => set((state) => {
-    const newLayers = new Set(state.activeLayers);
-    if (active) {
-      newLayers.add(layer);
-    } else {
-      newLayers.delete(layer);
-    }
-    return { activeLayers: newLayers };
-  }),
+  activeLayers: new Set(['rivers', 'mountains']),
+  toggleLayer: (layer) =>
+    set((state) => {
+      const newLayers = new Set(state.activeLayers);
+      if (newLayers.has(layer)) {
+        newLayers.delete(layer);
+      } else {
+        newLayers.add(layer);
+      }
+      return { activeLayers: newLayers };
+    }),
+  setLayerActive: (layer, active) =>
+    set((state) => {
+      const newLayers = new Set(state.activeLayers);
+      if (active) {
+        newLayers.add(layer);
+      } else {
+        newLayers.delete(layer);
+      }
+      return { activeLayers: newLayers };
+    }),
   selectedEra: null,
   setSelectedEra: (era) => set({ selectedEra: era }),
   selectedEntity: null,
   setSelectedEntity: (entity) => set({ selectedEntity: entity }),
-  selectedMapLayer: null,
+  selectedMapLayer: 'rivers',
   setSelectedMapLayer: (layer) => set({ selectedMapLayer: layer }),
 }));
