@@ -1,4 +1,4 @@
-import type { MapLayer } from '../stores/visualStore';
+import type { MapLayer } from '../../stores/visualStore';
 
 export const LAYER_COLORS: Record<MapLayer, string> = {
   rivers: '#2563EB',

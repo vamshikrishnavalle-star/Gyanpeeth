@@ -1,15 +1,24 @@
 import { and, desc, eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
 import { getDb } from './_lib/db.js';
 import { getOrSetCache, invalidateCache } from './_lib/redis.js';
 import { verifyFirebaseBearer } from './_lib/auth.js';
 import { questions, studySessions, userTopicMastery } from '../src/db/schema.js';
 import { UPSC_SEED_PYQS } from './_lib/seedData.js';
 
+const attemptSchema = z.object({
+  subject: z.string().trim().min(1).max(80),
+  topic: z.string().trim().min(1).max(160),
+  isCorrect: z.boolean(),
+  durationMinutes: z.number().int().min(1).max(180).optional().default(5),
+});
+
 export default async function handler(req: any, res: any) {
   const db = getDb();
 
   if (req.method === 'GET') {
-    const subject = typeof req.query?.subject === 'string' ? req.query.subject : 'all';
+    const rawSubject = typeof req.query?.subject === 'string' ? req.query.subject.trim() : 'all';
+    const subject = /^[A-Za-z0-9 &-]{1,64}$/.test(rawSubject) ? rawSubject : 'all';
     const pyqOnly = req.query?.pyqOnly === 'true';
 
     if (!db) {
@@ -58,10 +67,11 @@ export default async function handler(req: any, res: any) {
       return res.status(503).json({ error: 'Database not configured' });
     }
 
-    const { subject, topic, isCorrect, durationMinutes = 5 } = req.body || {};
-    if (!subject || !topic || typeof isCorrect !== 'boolean') {
-      return res.status(400).json({ error: 'subject, topic, and isCorrect are required' });
+    const parsed = attemptSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Invalid input', details: parsed.error.issues });
     }
+    const { subject, topic, isCorrect, durationMinutes } = parsed.data;
 
     try {
       const score = isCorrect ? 100 : 0;
@@ -69,7 +79,7 @@ export default async function handler(req: any, res: any) {
         userId: uid,
         subject,
         topic,
-        durationMinutes: Number(durationMinutes) || 5,
+        durationMinutes,
         score,
         totalQuestions: 1,
       });

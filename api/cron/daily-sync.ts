@@ -136,11 +136,11 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const isCron = verifyCronSecret(req.headers?.authorization, req.query?.secret);
+  const isCron = verifyCronSecret(req.headers?.authorization);
   const uid = await verifyFirebaseBearer(req.headers?.authorization);
 
   if (!isCron && !uid) {
-    return res.status(401).json({ error: 'Unauthorized: provide CRON_SECRET or Firebase token' });
+    return res.status(401).json({ error: 'Unauthorized: provide Authorization Bearer CRON_SECRET or Firebase token' });
   }
 
   const db = getDb();

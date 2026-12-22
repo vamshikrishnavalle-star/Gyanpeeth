@@ -12,7 +12,9 @@ function lazyWithRetry<T extends ComponentType<any>>(
 ) {
   return lazy(async () => {
     try {
-      return await factory();
+      const mod = await factory();
+      sessionStorage.removeItem('gyanpeeth_chunk_reload');
+      return mod;
     } catch (err) {
       const hasReloaded = sessionStorage.getItem('gyanpeeth_chunk_reload');
       if (!hasReloaded) {
@@ -43,7 +45,6 @@ const SubjectSyllabus = lazyWithRetry(() => import('./pages/SubjectSyllabus'));
 const TopicDetail = lazyWithRetry(() => import('./pages/TopicDetail'));
 
 export default function App() {
-  console.log('App component rendering');
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [needsOnboarding, setNeedsOnboarding] = useState(false);

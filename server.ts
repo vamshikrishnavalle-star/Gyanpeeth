@@ -6,6 +6,7 @@ import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
+import { verifyFirebaseBearer } from './api/_lib/auth.js';
 import syllabusHandler from './api/syllabus.js';
 import questionsHandler from './api/questions.js';
 import currentAffairsHandler from './api/current-affairs.js';
@@ -42,18 +43,11 @@ async function startServer() {
   app.use(express.json());
   app.use('/api/', limiter);
 
-  // Readiness / Liveness probe for Docker & Kubernetes
+  // Minimal readiness / liveness probe for Docker & Kubernetes
   app.get('/health', (_req, res) => {
     res.status(200).json({
       status: 'ok',
-      pod: os.hostname(),
       uptimeSeconds: Math.round(process.uptime()),
-      postgresConfigured: Boolean(process.env.DATABASE_URL),
-      redisConfigured: Boolean(
-        (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) ||
-          process.env.REDIS_URL
-      ),
-      neo4jConfigured: Boolean(process.env.NEO4J_URI),
       timestamp: new Date().toISOString(),
     });
   });
@@ -67,12 +61,12 @@ async function startServer() {
 
   // Optional Neo4j Knowledge Graph driver
   let driver: any = null;
-  if (process.env.NEO4J_URI) {
-    console.log('Initializing Neo4j driver with URI:', process.env.NEO4J_URI);
+  if (process.env.NEO4J_URI && process.env.NEO4J_PASSWORD) {
+    console.log('Initializing Neo4j driver...');
     try {
       driver = neo4j.driver(
         process.env.NEO4J_URI,
-        neo4j.auth.basic(process.env.NEO4J_USER || 'neo4j', process.env.NEO4J_PASSWORD || 'password')
+        neo4j.auth.basic(process.env.NEO4J_USER || 'neo4j', process.env.NEO4J_PASSWORD)
       );
       await driver.verifyConnectivity();
       console.log('Neo4j driver initialized and verified successfully.');
@@ -80,10 +74,14 @@ async function startServer() {
       console.error('Failed to initialize or verify Neo4j driver:', error);
     }
   } else {
-    console.warn('NEO4J_URI not set, knowledge graph sync will be disabled.');
+    console.warn('NEO4J_URI or NEO4J_PASSWORD not set, knowledge graph sync will be disabled.');
   }
 
   app.post('/api/knowledge-graph/sync', async (req, res) => {
+    const uid = await verifyFirebaseBearer(req.headers.authorization);
+    if (!uid) {
+      return res.status(401).json({ error: 'Unauthorized' });
+    }
     if (!driver) {
       return res.status(503).json({ error: 'Knowledge graph service not configured' });
     }
@@ -105,7 +103,7 @@ async function startServer() {
           MERGE (s)-[r:has_weakness]->(t)
           SET r.mastery = $mastery
           `,
-          { studentId: 'current_student', topic: area.topic, subject: area.subject, mastery: area.mastery }
+          { studentId: uid, topic: area.topic, subject: area.subject, mastery: area.mastery }
         );
       }
       res.json({ success: true });

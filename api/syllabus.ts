@@ -9,7 +9,8 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const subjectSlug = typeof req.query?.subject === 'string' ? req.query.subject.toLowerCase() : 'all';
+  const rawSlug = typeof req.query?.subject === 'string' ? req.query.subject.toLowerCase().trim() : 'all';
+  const subjectSlug = /^[a-z0-9-]{1,64}$/.test(rawSlug) ? rawSlug : 'all';
   const db = getDb();
 
   if (!db) {

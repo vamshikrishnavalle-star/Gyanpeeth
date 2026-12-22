@@ -4,7 +4,6 @@ metadata:
   name: gyanpeeth-ingress
   namespace: gyanpeeth
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/limit-rps: "20"
 spec:
   ingressClassName: nginx

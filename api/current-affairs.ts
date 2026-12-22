@@ -42,7 +42,9 @@ export default async function handler(req: any, res: any) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const sourceFilter = typeof req.query?.source === 'string' ? req.query.source : 'all';
+  const ALLOWED_SOURCES = ['The Hindu', 'Times of India', 'PIB', 'PRS India'];
+  const rawSource = typeof req.query?.source === 'string' ? req.query.source.trim() : 'all';
+  const sourceFilter = ALLOWED_SOURCES.includes(rawSource) ? rawSource : 'all';
   const db = getDb();
 
   if (!db) {

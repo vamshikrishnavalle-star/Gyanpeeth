@@ -23,6 +23,8 @@ if (isTokenValid) {
   mapboxgl.accessToken = MAPBOX_TOKEN;
 }
 
+const EMPTY_FC: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
+
 const INDIA_BOUNDS: [[number, number], [number, number]] = [
   [67.2, 6.2],
   [98.2, 37.8],
@@ -161,14 +163,14 @@ export default function IndiaMap() {
           const color = LAYER_COLORS[layer];
           const vis = activeLayers.has(layer) ? 'visible' : 'none';
 
-          const data =
+          const data: GeoJSON.FeatureCollection =
             layer === 'historical'
               ? activeLayers.has(layer)
                 ? getHistoricalGeoJson(selectedEntity, compareAllHistorical)
-                : { type: 'FeatureCollection', features: [] }
+                : EMPTY_FC
               : activeLayers.has(layer)
               ? getIndiaLayerData(layer)
-              : { type: 'FeatureCollection', features: [] };
+              : EMPTY_FC;
 
           instance.addSource(`${layer}-source`, {
             type: 'geojson',
@@ -265,27 +267,39 @@ export default function IndiaMap() {
             },
           });
 
-          // Interactive hover tooltips across all geometry types
+          // Safe DOM-based hover tooltips (prevents HTML/XSS injection)
           [`${layer}-fill`, `${layer}-line`, `${layer}-circle`].forEach((subId) => {
             instance.on('mousemove', subId, (e) => {
               if (!popup.current || !e.features?.[0]) return;
               instance.getCanvas().style.cursor = 'pointer';
               const props = e.features[0].properties || {};
-              let html = `<div style="padding:8px;font-family:system-ui,sans-serif;min-width:170px;">
-                <div style="font-weight:700;color:#1A1A1F;font-size:13px;border-bottom:1px solid #F3F4F6;padding-bottom:4px;margin-bottom:6px;">${props.name || 'Region'}</div>
-                <div style="display:flex;flex-direction:column;gap:4px;">`;
+              const wrap = document.createElement('div');
+              wrap.style.cssText = 'padding:8px;font-family:system-ui,sans-serif;min-width:170px;';
 
+              const heading = document.createElement('div');
+              heading.style.cssText =
+                'font-weight:700;color:#1A1A1F;font-size:13px;border-bottom:1px solid #F3F4F6;padding-bottom:4px;margin-bottom:6px;';
+              heading.textContent = String(props.name ?? 'Region');
+              wrap.appendChild(heading);
+
+              const rows = document.createElement('div');
+              rows.style.cssText = 'display:flex;flex-direction:column;gap:4px;';
               Object.entries(props).forEach(([k, v]) => {
-                if (k !== 'name' && k !== 'id' && k !== 'syllabus') {
-                  html += `<div style="font-size:11px;display:flex;justify-content:space-between;gap:10px;color:#4B5563;">
-                    <span style="font-weight:700;text-transform:uppercase;color:#9CA3AF;">${k}</span>
-                    <span style="text-align:right;font-weight:600;color:#1F2937;">${v}</span>
-                  </div>`;
+                if (k !== 'name' && k !== 'id' && k !== 'syllabus' && k !== 'color') {
+                  const row = document.createElement('div');
+                  row.style.cssText = 'font-size:11px;display:flex;justify-content:space-between;gap:10px;color:#4B5563;';
+                  const keyEl = document.createElement('span');
+                  keyEl.style.cssText = 'font-weight:700;text-transform:uppercase;color:#9CA3AF;';
+                  keyEl.textContent = k;
+                  const valEl = document.createElement('span');
+                  valEl.style.cssText = 'text-align:right;font-weight:600;color:#1F2937;';
+                  valEl.textContent = String(v ?? '');
+                  row.append(keyEl, valEl);
+                  rows.appendChild(row);
                 }
               });
-
-              html += `</div></div>`;
-              popup.current.setLngLat(e.lngLat).setHTML(html).addTo(instance);
+              wrap.appendChild(rows);
+              popup.current.setLngLat(e.lngLat).setDOMContent(wrap).addTo(instance);
             });
 
             instance.on('mouseleave', subId, () => {
@@ -337,16 +351,22 @@ export default function IndiaMap() {
           if (!popup.current || !e.features?.[0]) return;
           instance.getCanvas().style.cursor = 'pointer';
           const props = e.features[0].properties || {};
-          popup.current
-            .setLngLat(e.lngLat)
-            .setHTML(
-              `<div style="padding:8px;font-family:system-ui,sans-serif;min-width:170px;">
-                <div style="font-weight:700;color:#111827;font-size:13px;">${props.name}</div>
-                <div style="font-size:11px;color:#4B5563;margin-top:2px;">${props.role}</div>
-                <div style="font-size:10px;font-weight:700;color:${props.color || '#991B1B'};margin-top:4px;text-transform:uppercase;">${props.empire}</div>
-              </div>`
-            )
-            .addTo(instance);
+          const safeColor = /^#[0-9a-fA-F]{3,8}$/.test(String(props.color ?? ''))
+            ? String(props.color)
+            : '#991B1B';
+          const wrap = document.createElement('div');
+          wrap.style.cssText = 'padding:8px;font-family:system-ui,sans-serif;min-width:170px;';
+          const title = document.createElement('div');
+          title.style.cssText = 'font-weight:700;color:#111827;font-size:13px;';
+          title.textContent = String(props.name ?? '');
+          const role = document.createElement('div');
+          role.style.cssText = 'font-size:11px;color:#4B5563;margin-top:2px;';
+          role.textContent = String(props.role ?? '');
+          const emp = document.createElement('div');
+          emp.style.cssText = `font-size:10px;font-weight:700;color:${safeColor};margin-top:4px;text-transform:uppercase;`;
+          emp.textContent = String(props.empire ?? '');
+          wrap.append(title, role, emp);
+          popup.current.setLngLat(e.lngLat).setDOMContent(wrap).addTo(instance);
         });
         instance.on('mouseleave', 'historical-sites-circle', () => {
           instance.getCanvas().style.cursor = '';

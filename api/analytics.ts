@@ -1,8 +1,17 @@
 import { desc, eq } from 'drizzle-orm';
+import { z } from 'zod';
 import { getDb } from './_lib/db.js';
 import { getOrSetCache, invalidateCache } from './_lib/redis.js';
 import { verifyFirebaseBearer } from './_lib/auth.js';
 import { studySessions, userTopicMastery } from '../src/db/schema.js';
+
+const sessionSchema = z.object({
+  subject: z.string().trim().min(1).max(80),
+  topic: z.string().trim().min(1).max(160),
+  durationMinutes: z.number().int().min(1).max(600).optional().default(15),
+  score: z.number().int().min(0).max(100).optional().default(70),
+  totalQuestions: z.number().int().min(0).max(500).optional().default(10),
+});
 
 export default async function handler(req: any, res: any) {
   const uid = await verifyFirebaseBearer(req.headers?.authorization);
@@ -90,19 +99,20 @@ export default async function handler(req: any, res: any) {
   }
 
   if (req.method === 'POST') {
-    const { subject, topic, durationMinutes = 15, score = 70, totalQuestions = 10 } = req.body || {};
-    if (!subject || !topic) {
-      return res.status(400).json({ error: 'subject and topic are required' });
+    const parsed = sessionSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Invalid input', details: parsed.error.issues });
     }
+    const { subject, topic, durationMinutes, score, totalQuestions } = parsed.data;
 
     try {
       await db.insert(studySessions).values({
         userId: uid,
         subject,
         topic,
-        durationMinutes: Number(durationMinutes) || 15,
-        score: Number(score) || 0,
-        totalQuestions: Number(totalQuestions) || 0,
+        durationMinutes,
+        score,
+        totalQuestions,
       });
 
       await invalidateCache(`gyanpeeth:analytics:v1:${uid}`);

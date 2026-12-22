@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const FIREBASE_JWKS = createRemoteJWKSet(
@@ -16,7 +17,8 @@ export async function verifyFirebaseBearer(authHeader?: string | string[]): Prom
   if (!match) return null;
 
   const token = match[1];
-  const projectId = process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || DEFAULT_PROJECT_ID;
+  const projectId =
+    process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || DEFAULT_PROJECT_ID;
 
   try {
     const { payload } = await jwtVerify(token, FIREBASE_JWKS, {
@@ -31,12 +33,18 @@ export async function verifyFirebaseBearer(authHeader?: string | string[]): Prom
 }
 
 /**
- * Verifies CRON_SECRET for scheduled/CI-CD sync endpoints.
+ * Constant-time verification of CRON_SECRET via Authorization: Bearer <secret> header only.
+ * Query-string secrets are intentionally rejected so credentials never leak into URL logs.
  */
-export function verifyCronSecret(authHeader?: string | string[], querySecret?: string | string[]): boolean {
+export function verifyCronSecret(authHeader?: string | string[]): boolean {
   const expected = process.env.CRON_SECRET;
-  if (!expected) return false;
-  if (typeof authHeader === 'string' && authHeader === `Bearer ${expected}`) return true;
-  if (typeof querySecret === 'string' && querySecret === expected) return true;
-  return false;
+  if (!expected || typeof authHeader !== 'string') return false;
+
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  if (!match) return false;
+
+  const providedBuf = Buffer.from(match[1], 'utf8');
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  if (providedBuf.length !== expectedBuf.length) return false;
+  return timingSafeEqual(providedBuf, expectedBuf);
 }

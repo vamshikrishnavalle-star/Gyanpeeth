@@ -555,7 +555,7 @@ export default function SubjectSyllabus() {
                   >
                     <BrainCircuit size={15} /> Open in Content Graph
                   </Link>
-                  {activeTopic.sourceUrl && (
+                  {activeTopic.sourceUrl && /^https?:\/\//i.test(activeTopic.sourceUrl) && (
                     <a
                       href={activeTopic.sourceUrl}
                       target="_blank"
