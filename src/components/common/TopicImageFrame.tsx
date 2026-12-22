@@ -14,7 +14,7 @@ export default function TopicImageFrame({
   url,
   caption = '',
   color = '#C45D30',
-  heightClass = 'h-72 sm:h-80 lg:h-96',
+  heightClass = 'h-80 sm:h-[26rem] lg:h-[32rem]',
   showCaption = true,
   interactive = true,
 }: TopicImageFrameProps) {
@@ -63,18 +63,18 @@ export default function TopicImageFrame({
             className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-30 pointer-events-none select-none"
             referrerPolicy="no-referrer"
           />
-          {/* Full uncropped primary image centered cleanly */}
+          {/* Full uncropped primary image scaled to fill cleanly */}
           <img
             src={url}
             alt={caption}
-            className="relative z-10 max-h-full max-w-full w-auto h-auto object-contain rounded-md shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
+            className="relative z-10 w-full h-full object-contain p-1.5 drop-shadow-sm transition-transform duration-300 group-hover:scale-[1.02]"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
           />
 
           {interactive && (
-            <span className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
-              <Maximize2 size={12} /> View Full Image
+            <span className="absolute top-3 right-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-sm text-white text-xs font-semibold opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              <Maximize2 size={13} /> View Full Image
             </span>
           )}
         </div>

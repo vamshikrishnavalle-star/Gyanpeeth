@@ -75,7 +75,7 @@ function ImageWithFallback({ url, caption, color }: { url: string; caption: stri
       url={url}
       caption={caption}
       color={color}
-      heightClass="h-72 sm:h-80 lg:h-[26rem]"
+      heightClass="h-80 sm:h-[26rem] lg:h-[32rem]"
       showCaption={true}
       interactive={true}
     />
@@ -429,7 +429,7 @@ export default function SubjectSyllabus() {
                           url={topic.visuals}
                           caption={topic.title}
                           color={activeSubject.color}
-                          heightClass="h-48 sm:h-56"
+                          heightClass="h-60 sm:h-72 lg:h-80"
                           showCaption={false}
                           interactive={false}
                         />
@@ -569,7 +569,7 @@ export default function SubjectSyllabus() {
 
                 {/* Images Gallery */}
                 {activeTopic.images.length > 0 && (
-                  <div className={activeTopic.images.length > 1 ? 'grid grid-cols-1 lg:grid-cols-2 gap-4' : ''}>
+                  <div className="space-y-5">
                     {activeTopic.images.map((img, i) => (
                       <ImageWithFallback
                         key={i}

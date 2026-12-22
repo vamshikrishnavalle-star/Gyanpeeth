@@ -30,7 +30,7 @@ export default function TopicDetail() {
             <TopicImageFrame
               url={topic.details.visuals}
               caption={topic.name}
-              heightClass="h-80 sm:h-[26rem]"
+              heightClass="h-96 sm:h-[30rem] lg:h-[34rem]"
               showCaption={false}
               interactive={true}
             />
