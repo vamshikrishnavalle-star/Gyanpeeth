@@ -30,13 +30,13 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
     <div className="bg-[#FAFAF7] rounded-2xl p-5 border border-gray-200/80">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <h5 className="text-sm font-bold text-[#1A1A1F] flex items-center gap-2">
-            <Icon size={16} style={{ color: accent }} />
+          <h5 className="text-base font-bold text-[#1A1A1F] flex items-center gap-2">
+            <Icon size={18} style={{ color: accent }} />
             {diagram.title}
           </h5>
-          <p className="text-xs text-gray-500 mt-0.5">{diagram.description}</p>
+          <p className="text-sm text-gray-600 mt-0.5">{diagram.description}</p>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-500 shrink-0">
+        <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-gray-200 text-gray-600 shrink-0">
           {diagram.type}
         </span>
       </div>
@@ -48,15 +48,15 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: '#4B5563', fontSize: 11 }}
+                tick={{ fill: '#374151', fontSize: 12 }}
                 interval={0}
                 angle={-15}
                 textAnchor="end"
-                height={42}
+                height={48}
               />
-              <YAxis tick={{ fill: '#6B7280', fontSize: 11 }} />
+              <YAxis tick={{ fill: '#4B5563', fontSize: 12 }} />
               <Tooltip
-                contentStyle={{ borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '12px' }}
+                contentStyle={{ borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '14px' }}
                 formatter={(val: any) => [`${val}${diagram.unit ? ` ${diagram.unit}` : ''}`, 'Value']}
               />
               <Bar dataKey="value" radius={[6, 6, 0, 0]} fill={accent}>
@@ -88,10 +88,10 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '12px' }}
+                contentStyle={{ borderRadius: '10px', border: '1px solid #E5E7EB', fontSize: '14px' }}
                 formatter={(val: any) => [`${val}${diagram.unit ? ` ${diagram.unit}` : ''}`, 'Share']}
               />
-              <Legend wrapperStyle={{ fontSize: '11px' }} />
+              <Legend wrapperStyle={{ fontSize: '13px' }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
@@ -105,16 +105,16 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
                 className="absolute -left-[23px] top-4 w-3 h-3 rounded-full border-2 border-white shadow-xs"
                 style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
               />
-              <div className="flex flex-wrap items-center gap-2 mb-0.5">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span
-                  className="text-[11px] font-bold px-2 py-0.5 rounded-md text-white"
+                  className="text-xs font-bold px-2.5 py-0.5 rounded-md text-white"
                   style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                 >
                   {String(item.period ?? '')}
                 </span>
-                <span className="text-sm font-bold text-[#1A1A1F]">{String(item.label ?? '')}</span>
+                <span className="text-base font-bold text-[#1A1A1F]">{String(item.label ?? '')}</span>
               </div>
-              <p className="text-xs text-gray-600">{String(item.detail ?? '')}</p>
+              <p className="text-sm text-gray-700 leading-relaxed">{String(item.detail ?? '')}</p>
             </div>
           ))}
         </div>
@@ -129,12 +129,12 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
                 style={{ borderLeftWidth: '4px', borderLeftColor: PALETTE[idx % PALETTE.length] }}
               >
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
                     {String(item.level ?? '')}
                   </span>
-                  <div className="text-sm font-bold text-[#1A1A1F]">{String(item.label ?? '')}</div>
+                  <div className="text-base font-bold text-[#1A1A1F]">{String(item.label ?? '')}</div>
                 </div>
-                <p className="text-xs text-gray-600 sm:text-right max-w-sm">{String(item.detail ?? '')}</p>
+                <p className="text-sm text-gray-700 sm:text-right max-w-md">{String(item.detail ?? '')}</p>
               </div>
               {idx < diagram.data.length - 1 && (
                 <div className="w-0.5 h-3 bg-gray-300" />
@@ -150,16 +150,16 @@ export default function TopicDiagram({ diagram, accent = '#C45D30' }: { diagram:
             <div key={idx} className="relative bg-white rounded-xl p-3 border border-gray-200 shadow-xs flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span
-                  className="text-xs font-bold"
+                  className="text-sm font-bold"
                   style={{ color: PALETTE[idx % PALETTE.length] }}
                 >
                   {String(item.step ?? '')}
                 </span>
                 {idx < diagram.data.length - 1 && (
-                  <ArrowRight size={13} className="text-gray-300 hidden sm:block shrink-0" />
+                  <ArrowRight size={15} className="text-gray-300 hidden sm:block shrink-0" />
                 )}
               </div>
-              <p className="text-xs text-gray-600 leading-relaxed">{String(item.detail ?? '')}</p>
+              <p className="text-sm text-gray-700 leading-relaxed">{String(item.detail ?? '')}</p>
             </div>
           ))}
         </div>

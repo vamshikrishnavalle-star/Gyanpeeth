@@ -93,7 +93,7 @@ function ImageWithFallback({ url, caption, color }: { url: string; caption: stri
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
       />
-      <figcaption className="px-3.5 py-2 text-xs text-gray-600 bg-white border-t border-gray-100">
+      <figcaption className="px-4 py-2.5 text-sm text-gray-700 bg-white border-t border-gray-100">
         {caption}
       </figcaption>
     </figure>
@@ -302,7 +302,7 @@ export default function SubjectSyllabus() {
       </header>
 
       {syncStatus && (
-        <div className="bg-[#E0F5EC] border-b border-[#1B7A4E]/20 px-6 py-2 text-xs font-medium text-[#1B7A4E] flex items-center justify-between shrink-0">
+        <div className="bg-[#E0F5EC] border-b border-[#1B7A4E]/20 px-6 py-2.5 text-sm font-medium text-[#1B7A4E] flex items-center justify-between shrink-0">
           <span>{syncStatus}</span>
           <button onClick={() => setSyncStatus(null)} className="text-[#1B7A4E]/70 hover:text-[#1B7A4E]">
             <X size={14} />
@@ -318,8 +318,8 @@ export default function SubjectSyllabus() {
             mobileRailOpen ? 'translate-x-0' : '-translate-x-full'
           } lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-30 w-64 bg-white border-r border-gray-200 flex flex-col transition-transform duration-200 shrink-0 shadow-lg lg:shadow-none`}
         >
-          <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+          <div className="px-4 py-3.5 border-b border-gray-100 flex items-center justify-between">
+            <span className="text-sm font-bold uppercase tracking-wider text-gray-500">
               All UPSC Subjects ({subjects.length})
             </span>
             <button onClick={() => setMobileRailOpen(false)} className="lg:hidden text-gray-400">
@@ -331,7 +331,7 @@ export default function SubjectSyllabus() {
               if (list.length === 0) return null;
               return (
                 <div key={stage}>
-                  <div className="px-2 mb-1.5 text-[10px] font-black uppercase tracking-wider text-gray-400">
+                  <div className="px-2 mb-2 text-xs font-black uppercase tracking-wider text-gray-500">
                     {stage}
                   </div>
                   <div className="space-y-1">
@@ -353,8 +353,8 @@ export default function SubjectSyllabus() {
                               style={{ backgroundColor: sub.color }}
                             />
                             <div className="min-w-0">
-                              <div className="text-xs font-bold truncate">{sub.name}</div>
-                              <div className={`text-[10px] ${isActive ? 'text-gray-300' : 'text-gray-400'}`}>
+                              <div className="text-sm font-bold truncate">{sub.name}</div>
+                              <div className={`text-xs ${isActive ? 'text-gray-300' : 'text-gray-500'}`}>
                                 {sub.paper} • {sub.topics.length} topic{sub.topics.length === 1 ? '' : 's'}
                               </div>
                             </div>
@@ -394,21 +394,21 @@ export default function SubjectSyllabus() {
               className="rounded-2xl p-5 text-white shadow-sm"
               style={{ background: `linear-gradient(135deg, ${activeSubject.color}, #1A1A1F)` }}
             >
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+              <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20">
                   {activeSubject.paper}
                 </span>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15">
                   {activeSubject.totalMarks}
                 </span>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15">
                   {activeSubject.weightage}
                 </span>
               </div>
               <h2 className={`${activeTopic ? 'text-xl' : 'text-2xl sm:text-3xl'} font-serif font-bold`}>
                 {activeSubject.name}
               </h2>
-              <p className="text-xs sm:text-sm text-white/85 mt-1.5 leading-relaxed">
+              <p className="text-sm sm:text-base text-white/90 mt-2 leading-relaxed">
                 {activeSubject.description}
               </p>
             </div>
@@ -468,31 +468,31 @@ export default function SubjectSyllabus() {
                           </button>
                           <div className="min-w-0">
                             <h3
-                              className={`text-sm font-bold leading-snug ${
+                              className={`text-base font-bold leading-snug ${
                                 isMastered ? 'line-through text-gray-400' : 'text-[#1A1A1F]'
                               }`}
                             >
                               {topic.title}
                             </h3>
-                            <p className="text-xs text-gray-500 mt-1 line-clamp-2">{topic.overview}</p>
+                            <p className="text-sm text-gray-600 mt-1 line-clamp-2 leading-relaxed">{topic.overview}</p>
                           </div>
                         </div>
                         <ChevronRight size={16} className="text-gray-300 shrink-0 mt-1" />
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-2.5 border-t border-gray-50">
+                      <div className="flex flex-wrap items-center gap-2 mt-3 pt-2.5 border-t border-gray-50">
                         <span
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-md text-white"
+                          className="text-xs font-bold px-2.5 py-0.5 rounded-md text-white"
                           style={{ backgroundColor: activeSubject.color }}
                         >
                           {topic.upscRelevance}
                         </span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700">
                           {topic.subtopics.length} Sub-topics
                         </span>
                         {topic.diagrams.length > 0 && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
-                            <BarChart3 size={10} />
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700">
+                            <BarChart3 size={12} />
                             {topic.diagrams.length} Diagram{topic.diagrams.length > 1 ? 's' : ''}
                           </span>
                         )}
@@ -504,7 +504,7 @@ export default function SubjectSyllabus() {
             </div>
 
             {!activeTopic && (
-              <div className="text-center text-xs text-gray-400 pt-2">
+              <div className="text-center text-sm text-gray-500 pt-2">
                 Click any topic above to open its complete notes, images, graphs & diagrams in a side-by-side reading tab.
               </div>
             )}
@@ -525,14 +525,14 @@ export default function SubjectSyllabus() {
               {/* Sticky Half-Tab Header */}
               <div className="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between gap-3 bg-white shrink-0">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-500">
                     <span style={{ color: activeSubject.color }}>{activeSubject.name}</span>
                     <span>•</span>
                     <span>{activeSubject.paper}</span>
                     <span>•</span>
                     <span>{activeTopic.upscRelevance} Relevance</span>
                   </div>
-                  <h2 className="text-lg sm:text-xl font-serif font-bold text-[#1A1A1F] truncate">
+                  <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1A1A1F] truncate">
                     {activeTopic.title}
                   </h2>
                 </div>
@@ -561,27 +561,27 @@ export default function SubjectSyllabus() {
               {/* Scrollable Complete Topic Content */}
               <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-7">
                 {/* Quick Cross-Navigation */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   <Link
                     to="/visual-engine"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1A1F] text-white text-xs font-semibold hover:bg-black"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A1A1F] text-white text-sm font-semibold hover:bg-black"
                   >
-                    <MapIcon size={13} /> Open in Visual Map
+                    <MapIcon size={15} /> Open in Visual Map
                   </Link>
                   <Link
                     to="/content-graph"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FCEADE] text-[#C45D30] text-xs font-semibold hover:bg-[#f9dac4]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FCEADE] text-[#C45D30] text-sm font-semibold hover:bg-[#f9dac4]"
                   >
-                    <BrainCircuit size={13} /> Open in Content Graph
+                    <BrainCircuit size={15} /> Open in Content Graph
                   </Link>
                   {activeTopic.sourceUrl && (
                     <a
                       href={activeTopic.sourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-semibold hover:bg-gray-200"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-100 text-gray-700 text-sm font-semibold hover:bg-gray-200"
                     >
-                      <ExternalLink size={13} /> Official Reference
+                      <ExternalLink size={15} /> Official Reference
                     </a>
                   )}
                 </div>
@@ -602,17 +602,17 @@ export default function SubjectSyllabus() {
 
                 {/* Overview */}
                 <div className="bg-[#FAFAF7] rounded-2xl p-5 border border-gray-100">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">
                     Syllabus Overview
                   </h3>
-                  <p className="text-sm text-gray-700 leading-relaxed">{activeTopic.overview}</p>
+                  <p className="text-base text-gray-800 leading-relaxed">{activeTopic.overview}</p>
                 </div>
 
                 {/* Interactive Graphs & Diagrams (stored in PostgreSQL) */}
                 {activeTopic.diagrams.length > 0 && (
                   <div className="space-y-4">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#1E3A6D] flex items-center gap-2">
-                      <BarChart3 size={15} />
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-[#1E3A6D] flex items-center gap-2">
+                      <BarChart3 size={16} />
                       Diagrams, Timelines & Data Visualizations
                     </h3>
                     {activeTopic.diagrams.map((diag, idx) => (
@@ -624,10 +624,10 @@ export default function SubjectSyllabus() {
                 {/* Full Detailed Notes */}
                 {activeTopic.detailedNotes && (
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                       Complete Study Notes
                     </h3>
-                    <div className="prose prose-sm max-w-none text-gray-700 leading-relaxed prose-headings:font-serif prose-headings:text-[#1A1A1F] prose-strong:text-[#1A1A1F] prose-li:my-0.5 bg-white border border-gray-200 rounded-2xl p-5">
+                    <div className="prose prose-base max-w-none text-gray-800 leading-relaxed prose-headings:font-serif prose-headings:text-[#1A1A1F] prose-strong:text-[#1A1A1F] prose-li:my-1 bg-white border border-gray-200 rounded-2xl p-6">
                       <Markdown>{activeTopic.detailedNotes}</Markdown>
                     </div>
                   </div>
@@ -636,25 +636,25 @@ export default function SubjectSyllabus() {
                 {/* All Sub-Topics */}
                 {activeTopic.subtopics.length > 0 && (
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                       Detailed Sub-Topics ({activeTopic.subtopics.length})
                     </h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       {activeTopic.subtopics.map((sub, idx) => (
                         <div key={idx} className="bg-[#FAFAF7] rounded-xl p-4 border border-gray-200">
                           <div className="flex items-start justify-between gap-2 mb-1.5">
-                            <span className="text-sm font-bold text-[#1A1A1F]">{sub.name}</span>
+                            <span className="text-base font-bold text-[#1A1A1F]">{sub.name}</span>
                             {sub.articles && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-600 shrink-0">
+                              <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-white border border-gray-200 text-gray-700 shrink-0">
                                 {sub.articles}
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-gray-600 leading-relaxed">{sub.description}</p>
+                          <p className="text-sm text-gray-700 leading-relaxed">{sub.description}</p>
                           {sub.keyPoints && sub.keyPoints.length > 0 && (
-                            <ul className="mt-2 pt-2 border-t border-gray-200/70 space-y-1">
+                            <ul className="mt-2.5 pt-2.5 border-t border-gray-200/70 space-y-1.5">
                               {sub.keyPoints.map((kp, kpIdx) => (
-                                <li key={kpIdx} className="text-[11px] text-gray-700 flex items-start gap-1.5">
+                                <li key={kpIdx} className="text-sm text-gray-700 flex items-start gap-2">
                                   <span style={{ color: activeSubject.color }}>•</span>
                                   <span>{kp}</span>
                                 </li>
@@ -670,10 +670,10 @@ export default function SubjectSyllabus() {
                 {/* Key Facts & UPSC Trend / PYQ Focus */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div className="bg-amber-50/60 border border-amber-200/60 rounded-2xl p-5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5 mb-2.5">
-                      <Lightbulb size={14} /> High-Yield Key Facts
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5 mb-3">
+                      <Lightbulb size={16} /> High-Yield Key Facts
                     </h3>
-                    <ul className="space-y-2 text-xs text-amber-950/90">
+                    <ul className="space-y-2.5 text-sm text-amber-950/95 leading-relaxed">
                       {activeTopic.keyFacts.map((fact, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span className="font-bold">•</span>
@@ -684,16 +684,16 @@ export default function SubjectSyllabus() {
                   </div>
 
                   <div className="bg-blue-50/70 border border-blue-200/60 rounded-2xl p-5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-800 flex items-center gap-1.5 mb-2">
-                      <Target size={14} /> UPSC Trend & PYQ Themes
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-blue-800 flex items-center gap-1.5 mb-2.5">
+                      <Target size={16} /> UPSC Trend & PYQ Themes
                     </h3>
                     {activeTopic.upscTrend && (
-                      <p className="text-xs text-blue-900/90 mb-3 leading-relaxed">{activeTopic.upscTrend}</p>
+                      <p className="text-sm text-blue-900/95 mb-3 leading-relaxed">{activeTopic.upscTrend}</p>
                     )}
                     {activeTopic.pyqFocus.length > 0 && (
-                      <ul className="space-y-1.5 text-xs text-blue-900">
+                      <ul className="space-y-2 text-sm text-blue-900 leading-relaxed">
                         {activeTopic.pyqFocus.map((p, idx) => (
-                          <li key={idx} className="flex items-start gap-1.5">
+                          <li key={idx} className="flex items-start gap-2">
                             <span className="font-bold">→</span>
                             <span>{p}</span>
                           </li>
@@ -706,14 +706,14 @@ export default function SubjectSyllabus() {
                 {/* Recommended Resources */}
                 {activeTopic.resources.length > 0 && (
                   <div className="bg-white border border-gray-200 rounded-2xl p-5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                       Recommended Books & Official Portals
                     </h3>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {activeTopic.resources.map((res, idx) => (
                         <span
                           key={idx}
-                          className="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-gray-700"
+                          className="text-sm font-medium px-3.5 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-gray-800"
                         >
                           {res}
                         </span>
