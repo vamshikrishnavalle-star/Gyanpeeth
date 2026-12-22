@@ -5,6 +5,7 @@ import { auth, db } from './firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { LanguageProvider } from './contexts/LanguageContext';
 import ConsentBanner from './components/ConsentBanner';
+import UpscLoader from './components/UpscLoader';
 
 function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>
@@ -67,13 +68,13 @@ export default function App() {
   }, []);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#FAFAF7]">Loading...</div>;
+    return <UpscLoader label="Verifying your study session…" />;
   }
 
   return (
     <LanguageProvider>
       <BrowserRouter>
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#FAFAF7]">Loading...</div>}>
+        <Suspense fallback={<UpscLoader />}>
           <Routes>
             <Route path="/" element={
               user ? (needsOnboarding ? <Navigate to="/onboarding" /> : <Navigate to="/dashboard" />) : <Navigate to="/login" />
