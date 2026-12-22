@@ -1,3 +1,4 @@
+import os from 'os';
 import express from 'express';
 import neo4j from 'neo4j-driver';
 import dotenv from 'dotenv';
@@ -5,6 +6,11 @@ import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
+import syllabusHandler from './api/syllabus.js';
+import questionsHandler from './api/questions.js';
+import currentAffairsHandler from './api/current-affairs.js';
+import analyticsHandler from './api/analytics.js';
+import dailySyncHandler from './api/cron/daily-sync.js';
 
 dotenv.config();
 
@@ -16,20 +22,50 @@ const limiter = rateLimit({
 });
 
 const syncSchema = z.object({
-  weakAreas: z.array(z.object({
-    topic: z.string().min(1).max(100),
-    subject: z.string().min(1).max(100),
-    mastery: z.number().min(0).max(100),
-  })).min(1).max(50),
+  weakAreas: z
+    .array(
+      z.object({
+        topic: z.string().min(1).max(100),
+        subject: z.string().min(1).max(100),
+        mastery: z.number().min(0).max(100),
+      })
+    )
+    .min(1)
+    .max(50),
 });
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
+  app.set('trust proxy', 1);
   app.use(express.json());
   app.use('/api/', limiter);
 
+  // Readiness / Liveness probe for Docker & Kubernetes
+  app.get('/health', (_req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      pod: os.hostname(),
+      uptimeSeconds: Math.round(process.uptime()),
+      postgresConfigured: Boolean(process.env.DATABASE_URL),
+      redisConfigured: Boolean(
+        (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) ||
+          process.env.REDIS_URL
+      ),
+      neo4jConfigured: Boolean(process.env.NEO4J_URI),
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // Mount Vercel-compatible API routes inside Express for Docker / Kubernetes
+  app.all('/api/syllabus', (req, res) => syllabusHandler(req, res));
+  app.all('/api/questions', (req, res) => questionsHandler(req, res));
+  app.all('/api/current-affairs', (req, res) => currentAffairsHandler(req, res));
+  app.all('/api/analytics', (req, res) => analyticsHandler(req, res));
+  app.all('/api/cron/daily-sync', (req, res) => dailySyncHandler(req, res));
+
+  // Optional Neo4j Knowledge Graph driver
   let driver: any = null;
   if (process.env.NEO4J_URI) {
     console.log('Initializing Neo4j driver with URI:', process.env.NEO4J_URI);
@@ -48,7 +84,6 @@ async function startServer() {
   }
 
   app.post('/api/knowledge-graph/sync', async (req, res) => {
-    console.log('Received sync request:', req.body);
     if (!driver) {
       return res.status(503).json({ error: 'Knowledge graph service not configured' });
     }
@@ -82,7 +117,7 @@ async function startServer() {
     }
   });
 
-  // Vite middleware for development
+  // Vite middleware for development; static dist/ + SPA fallback in production
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -92,13 +127,13 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+    console.log(`Gyanpeeth server [${os.hostname()}] running on http://localhost:${PORT}`);
   });
 }
 

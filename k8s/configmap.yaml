@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gyanpeeth-config
+  namespace: gyanpeeth
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  VITE_FIREBASE_PROJECT_ID: "gyanpeeth-9108f"
+  REDIS_URL: "redis://gyanpeeth-redis:6379"
+  APP_URL: "http://gyanpeeth.local"
