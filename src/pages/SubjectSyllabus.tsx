@@ -17,7 +17,6 @@ import {
   Lightbulb,
   Target,
   BarChart3,
-  Image as ImageIcon,
   Menu,
   ChevronRight,
 } from 'lucide-react';
@@ -30,6 +29,7 @@ import {
   type FullTopic,
 } from '../data/upscFullSyllabus';
 import TopicDiagram from '../components/syllabus/TopicDiagram';
+import TopicImageFrame from '../components/common/TopicImageFrame';
 import { apiFetch } from '../lib/apiClient';
 
 function normalizeApiSubject(raw: any): FullSubject {
@@ -70,33 +70,15 @@ function normalizeApiSubject(raw: any): FullSubject {
 }
 
 function ImageWithFallback({ url, caption, color }: { url: string; caption: string; color: string }) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed || !url) {
-    return (
-      <div
-        className="w-full h-44 rounded-xl flex flex-col items-center justify-center text-white p-6 text-center"
-        style={{ background: `linear-gradient(135deg, ${color}, #1A1A1F)` }}
-      >
-        <ImageIcon size={28} className="opacity-80 mb-2" />
-        <p className="text-xs font-medium opacity-90 max-w-md">{caption}</p>
-      </div>
-    );
-  }
-
   return (
-    <figure className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-      <img
-        src={url}
-        alt={caption}
-        className="w-full h-52 object-cover"
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-      />
-      <figcaption className="px-4 py-2.5 text-sm text-gray-700 bg-white border-t border-gray-100">
-        {caption}
-      </figcaption>
-    </figure>
+    <TopicImageFrame
+      url={url}
+      caption={caption}
+      color={color}
+      heightClass="h-72 sm:h-80 lg:h-[26rem]"
+      showCaption={true}
+      interactive={true}
+    />
   );
 }
 
@@ -442,15 +424,14 @@ export default function SubjectSyllabus() {
                     }`}
                   >
                     {!activeTopic && topic.visuals && (
-                      <div className="h-32 w-full bg-gray-100 overflow-hidden">
-                        <img
-                          src={topic.visuals}
-                          alt={topic.title}
-                          className="w-full h-full object-cover"
-                          referrerPolicy="no-referrer"
-                          onError={(e) => {
-                            (e.currentTarget as HTMLImageElement).style.display = 'none';
-                          }}
+                      <div className="p-2.5 pb-0">
+                        <TopicImageFrame
+                          url={topic.visuals}
+                          caption={topic.title}
+                          color={activeSubject.color}
+                          heightClass="h-48 sm:h-56"
+                          showCaption={false}
+                          interactive={false}
                         />
                       </div>
                     )}

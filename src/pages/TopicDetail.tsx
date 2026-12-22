@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { SYLLABUS_DATA } from '../lib/syllabus';
 import { ArrowLeft, BookOpen, ExternalLink, Calendar } from 'lucide-react';
+import TopicImageFrame from '../components/common/TopicImageFrame';
 
 export default function TopicDetail() {
   const { subject, topicName } = useParams<{ subject: string; topicName: string }>();
@@ -25,7 +26,15 @@ export default function TopicDetail() {
         </Link>
         
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          <img src={topic.details.visuals} alt={topic.name} className="w-full h-64 object-cover" referrerPolicy="no-referrer" />
+          <div className="p-4 pb-0">
+            <TopicImageFrame
+              url={topic.details.visuals}
+              caption={topic.name}
+              heightClass="h-80 sm:h-[26rem]"
+              showCaption={false}
+              interactive={true}
+            />
+          </div>
           <div className="p-8">
             <h1 className="text-4xl font-bold mb-4">{topic.name}</h1>
             <p className="text-lg text-gray-700 mb-6">{topic.details.overview}</p>
