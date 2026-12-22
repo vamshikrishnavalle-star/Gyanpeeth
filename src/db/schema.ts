@@ -9,13 +9,37 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 
+export interface TopicImage {
+  url: string;
+  caption: string;
+  credit?: string;
+}
+
+export interface TopicDiagram {
+  title: string;
+  type: 'bar' | 'pie' | 'timeline' | 'hierarchy' | 'flow';
+  description: string;
+  unit?: string;
+  data: Array<Record<string, string | number>>;
+}
+
+export interface TopicSubtopic {
+  name: string;
+  articles?: string;
+  description: string;
+  keyPoints?: string[];
+}
+
 export const syllabusSubjects = pgTable('syllabus_subjects', {
   id: serial('id').primaryKey(),
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
   paper: text('paper').notNull(),
+  examStage: text('exam_stage').notNull().default('Prelims & Mains'),
+  totalMarks: text('total_marks').notNull().default('250 Marks'),
   description: text('description').notNull(),
   weightage: text('weightage').notNull().default('Core'),
+  color: text('color').notNull().default('#C45D30'),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
@@ -26,13 +50,17 @@ export const syllabusTopics = pgTable(
     subjectSlug: text('subject_slug').notNull(),
     title: text('title').notNull(),
     overview: text('overview').notNull(),
+    detailedNotes: text('detailed_notes').notNull().default(''),
     mastery: integer('mastery').notNull().default(50),
     upscRelevance: text('upsc_relevance').notNull().default('High'),
     upscTrend: text('upsc_trend').notNull().default(''),
-    subtopics: jsonb('subtopics').$type<{ name: string; articles?: string; description: string }[]>().default([]).notNull(),
+    subtopics: jsonb('subtopics').$type<TopicSubtopic[]>().default([]).notNull(),
     keyFacts: jsonb('key_facts').$type<string[]>().default([]).notNull(),
     resources: jsonb('resources').$type<string[]>().default([]).notNull(),
     visuals: text('visuals'),
+    images: jsonb('images').$type<TopicImage[]>().default([]).notNull(),
+    diagrams: jsonb('diagrams').$type<TopicDiagram[]>().default([]).notNull(),
+    pyqFocus: jsonb('pyq_focus').$type<string[]>().default([]).notNull(),
     sourceUrl: text('source_url'),
     updatedAt: timestamp('updated_at').defaultNow().notNull(),
   },

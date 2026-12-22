@@ -16,6 +16,7 @@ export default function Dashboard() {
 
   const navLinks = [
     { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { to: "/syllabus", icon: BookOpen, label: "Full Syllabus" },
     { to: "/visual-engine", icon: MapIcon, label: "Visual Engine" },
     { to: "/content-graph", icon: BrainCircuit, label: "Content Graph" },
     { to: "/mains-lab", icon: PenTool, label: "Mains Lab" },

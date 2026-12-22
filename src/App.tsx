@@ -91,6 +91,7 @@ export default function App() {
             <Route path="/community" element={user && !needsOnboarding ? <Community /> : <Navigate to="/" />} />
             <Route path="/interview-prep" element={user && !needsOnboarding ? <InterviewPrep /> : <Navigate to="/" />} />
             <Route path="/settings" element={user && !needsOnboarding ? <UserSettings /> : <Navigate to="/" />} />
+            <Route path="/syllabus" element={user && !needsOnboarding ? <SubjectSyllabus /> : <Navigate to="/" />} />
             <Route path="/syllabus/:subject" element={user && !needsOnboarding ? <SubjectSyllabus /> : <Navigate to="/" />} />
             <Route path="/syllabus/:subject/:topicName" element={user && !needsOnboarding ? <TopicDetail /> : <Navigate to="/" />} />
             <Route path="*" element={<Navigate to="/" />} />

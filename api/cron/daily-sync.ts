@@ -151,7 +151,7 @@ export default async function handler(req: any, res: any) {
   const triggerType = isCron ? (req.headers?.['x-sync-source'] === 'github-actions' ? 'cicd' : 'cron') : 'manual';
 
   try {
-    // 1. Upsert Syllabus Subjects & Topics
+    // 1. Upsert Syllabus Subjects & Topics (Full UPSC dataset incl. notes, images & diagrams)
     let syllabusCount = 0;
     for (const sub of UPSC_SEED_SUBJECTS) {
       await db
@@ -160,8 +160,11 @@ export default async function handler(req: any, res: any) {
           slug: sub.slug,
           name: sub.name,
           paper: sub.paper,
+          examStage: sub.examStage,
+          totalMarks: sub.totalMarks,
           description: sub.description,
           weightage: sub.weightage,
+          color: sub.color,
           updatedAt: new Date(),
         })
         .onConflictDoUpdate({
@@ -169,8 +172,11 @@ export default async function handler(req: any, res: any) {
           set: {
             name: sub.name,
             paper: sub.paper,
+            examStage: sub.examStage,
+            totalMarks: sub.totalMarks,
             description: sub.description,
             weightage: sub.weightage,
+            color: sub.color,
             updatedAt: new Date(),
           },
         });
@@ -182,6 +188,7 @@ export default async function handler(req: any, res: any) {
             subjectSlug: sub.slug,
             title: topic.title,
             overview: topic.overview,
+            detailedNotes: topic.detailedNotes,
             mastery: topic.mastery ?? 50,
             upscRelevance: topic.upscRelevance,
             upscTrend: topic.upscTrend ?? '',
@@ -189,6 +196,9 @@ export default async function handler(req: any, res: any) {
             keyFacts: topic.keyFacts,
             resources: topic.resources ?? [],
             visuals: topic.visuals ?? null,
+            images: topic.images ?? [],
+            diagrams: topic.diagrams ?? [],
+            pyqFocus: topic.pyqFocus ?? [],
             sourceUrl: topic.sourceUrl ?? null,
             updatedAt: new Date(),
           })
@@ -196,6 +206,7 @@ export default async function handler(req: any, res: any) {
             target: [syllabusTopics.subjectSlug, syllabusTopics.title],
             set: {
               overview: topic.overview,
+              detailedNotes: topic.detailedNotes,
               mastery: topic.mastery ?? 50,
               upscRelevance: topic.upscRelevance,
               upscTrend: topic.upscTrend ?? '',
@@ -203,6 +214,9 @@ export default async function handler(req: any, res: any) {
               keyFacts: topic.keyFacts,
               resources: topic.resources ?? [],
               visuals: topic.visuals ?? null,
+              images: topic.images ?? [],
+              diagrams: topic.diagrams ?? [],
+              pyqFocus: topic.pyqFocus ?? [],
               sourceUrl: topic.sourceUrl ?? null,
               updatedAt: new Date(),
             },
@@ -269,12 +283,7 @@ export default async function handler(req: any, res: any) {
 
     await invalidateCache(
       'gyanpeeth:syllabus:v1:all',
-      'gyanpeeth:syllabus:v1:polity',
-      'gyanpeeth:syllabus:v1:history',
-      'gyanpeeth:syllabus:v1:geography',
-      'gyanpeeth:syllabus:v1:economy',
-      'gyanpeeth:syllabus:v1:environment',
-      'gyanpeeth:syllabus:v1:science',
+      ...UPSC_SEED_SUBJECTS.map((s) => `gyanpeeth:syllabus:v1:${s.slug}`),
       'gyanpeeth:ca:v1:all',
       'gyanpeeth:ca:v1:the hindu',
       'gyanpeeth:ca:v1:times of india',

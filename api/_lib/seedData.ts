@@ -1,62 +1,13 @@
-import { SYLLABUS_DATA } from '../../src/lib/syllabus.js';
+import { FULL_UPSC_SYLLABUS, type FullSubject } from '../../src/data/upscFullSyllabus.js';
 
-export interface SeedSubject {
-  slug: string;
-  name: string;
-  paper: string;
-  description: string;
-  weightage: string;
-  topics: {
-    title: string;
-    overview: string;
-    mastery: number;
-    upscRelevance: string;
-    upscTrend: string;
-    subtopics: { name: string; articles?: string; description: string }[];
-    keyFacts: string[];
-    resources: string[];
-    visuals?: string;
-    sourceUrl?: string;
-  }[];
-}
+export type SeedSubject = FullSubject;
 
-const PAPER_MAP: Record<string, { paper: string; description: string; weightage: string }> = {
-  history: { paper: 'GS-I', description: 'Ancient, Medieval, Modern Freedom Struggle, World History & Art & Culture.', weightage: '15–18% Prelims' },
-  geography: { paper: 'GS-I', description: 'Geomorphology, Climatology, Oceanography, Indian Drainage, Soils & Resources.', weightage: '12–15% Prelims' },
-  polity: { paper: 'GS-II', description: 'Constitution, Fundamental Rights, Parliament, Judiciary, Federalism & Governance.', weightage: '15–20% Prelims' },
-  economy: { paper: 'GS-III', description: 'Macroeconomics, Monetary & Fiscal Policy, Banking, Agriculture & External Sector.', weightage: '15–18% Prelims' },
-  environment: { paper: 'GS-III', description: 'Biodiversity, Protected Areas, Ramsar Wetlands, Climate Change & Environmental Acts.', weightage: '12–16% Prelims' },
-  'science-tech': { paper: 'GS-III', description: 'Space (ISRO), Defence, Biotechnology, AI, Quantum Tech & Public Health.', weightage: '10–12% Prelims' },
-};
-
-export const UPSC_SEED_SUBJECTS: SeedSubject[] = SYLLABUS_DATA.map((sub) => {
-  const slug = sub.subject.toLowerCase().replace(' & ', '-');
-  const meta = PAPER_MAP[slug] || { paper: 'GS', description: `${sub.subject} UPSC Civil Services Syllabus`, weightage: 'Core' };
-  return {
-    slug,
-    name: sub.subject,
-    paper: meta.paper,
-    description: meta.description,
-    weightage: meta.weightage,
-    topics: sub.topics.map((t) => ({
-      title: t.name,
-      overview: t.details?.overview || `${t.name} — ${sub.subject} UPSC syllabus module.`,
-      mastery: t.mastery ?? 50,
-      upscRelevance: t.upscRelevance || 'High',
-      upscTrend: t.upscTrend || '',
-      subtopics: t.details?.subTopics || [],
-      keyFacts: t.details?.keyConcepts || [],
-      resources: t.details?.resources || [],
-      visuals: t.details?.visuals,
-      sourceUrl: 'https://upsc.gov.in/',
-    })),
-  };
-});
+export const UPSC_SEED_SUBJECTS: SeedSubject[] = FULL_UPSC_SYLLABUS;
 
 export const UPSC_SEED_PYQS = [
   {
     subject: 'Polity',
-    topic: 'Fundamental Rights',
+    topic: 'Fundamental Rights, DPSP & Duties',
     paper: 'GS-II',
     examYear: 2023,
     isPyq: true,
@@ -92,7 +43,7 @@ export const UPSC_SEED_PYQS = [
   },
   {
     subject: 'History',
-    topic: 'Indus Valley & Vedic Civilization',
+    topic: 'Ancient India',
     paper: 'GS-I',
     examYear: 2021,
     isPyq: true,
@@ -104,7 +55,7 @@ export const UPSC_SEED_PYQS = [
   },
   {
     subject: 'Environment',
-    topic: 'Biodiversity, Ramsar Sites & Protected Areas',
+    topic: 'Biodiversity, Protected Areas & Environmental Acts',
     paper: 'GS-III',
     examYear: 2023,
     isPyq: true,
