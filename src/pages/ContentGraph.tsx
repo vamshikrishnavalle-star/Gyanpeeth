@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, BrainCircuit, Scale, FileText, ArrowLeft, AlertTriangle, Map as MapIcon, ChevronDown, TrendingUp, Landmark, Leaf, Atom, History as HistoryIcon, Menu, X, Search } from 'lucide-react';
+import { BookOpen, BrainCircuit, Scale, FileText, ArrowLeft, AlertTriangle, Map as MapIcon, ChevronDown, TrendingUp, Landmark, Leaf, Atom, History as HistoryIcon, Menu, X, Search, Globe, ShieldAlert, HeartHandshake, GitBranch, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ConstitutionalTree from '../components/polity/ConstitutionalTree';
 import BillLifecycle from '../components/polity/BillLifecycle';
@@ -31,8 +31,21 @@ import Cybersecurity from '../components/science/Cybersecurity';
 import PracticeEngine from '../components/polity/PracticeEngine';
 import SubjectPage from '../components/common/SubjectPage';
 import { RICH_CONTENT_MODULES } from '../data/contentGraphData';
+import { EXTENDED_CONTENT_MODULES } from '../data/contentGraphExtra';
+import MindMapView from '../components/content-graph/MindMapView';
 
-type Subject = 'polity' | 'history' | 'geography' | 'economy' | 'environment' | 'science';
+type Subject =
+  | 'polity'
+  | 'history'
+  | 'geography'
+  | 'economy'
+  | 'environment'
+  | 'science'
+  | 'society'
+  | 'governance'
+  | 'ir'
+  | 'security'
+  | 'ethics';
 
 const subjectColors: Record<Subject, string> = {
   polity: '#C45D30',
@@ -41,6 +54,11 @@ const subjectColors: Record<Subject, string> = {
   economy: '#C68B1E',
   environment: '#1B7A4E',
   science: '#5A5A40',
+  society: '#D9534F',
+  governance: '#0D6EFD',
+  ir: '#2B6CB0',
+  security: '#4A5568',
+  ethics: '#7C3AED',
 };
 
 type SubTopic = { id: string; name: string; component: React.ReactNode };
@@ -158,6 +176,46 @@ const subjectConfig: SubjectConfig = {
       ]
     },
   ],
+  society: [
+    {
+      id: 'soc-main', name: 'Society & Diversity', icon: <Users size={18} />,
+      subTopics: [
+        { id: 'secularism', name: 'Secularism & Diversity', component: <SubjectPage {...EXTENDED_CONTENT_MODULES.secularism} /> },
+      ],
+    },
+  ],
+  governance: [
+    {
+      id: 'gov-main', name: 'Governance & Social Justice', icon: <Landmark size={18} />,
+      subTopics: [
+        { id: 'egov', name: 'e-Gov, RTI & Sevottam', component: <SubjectPage {...EXTENDED_CONTENT_MODULES.governanceMod} /> },
+      ],
+    },
+  ],
+  ir: [
+    {
+      id: 'ir-main', name: 'Foreign Policy & Groupings', icon: <Globe size={18} />,
+      subTopics: [
+        { id: 'foreign-policy', name: 'Neighborhood & Plurilaterals', component: <SubjectPage {...EXTENDED_CONTENT_MODULES.irMod} /> },
+      ],
+    },
+  ],
+  security: [
+    {
+      id: 'sec-main', name: 'Security & Cyber Defence', icon: <ShieldAlert size={18} />,
+      subTopics: [
+        { id: 'cyber-sec', name: 'LWE, Borders & Cyber', component: <SubjectPage {...EXTENDED_CONTENT_MODULES.securityMod} /> },
+      ],
+    },
+  ],
+  ethics: [
+    {
+      id: 'ethics-main', name: 'Ethics & Case Studies', icon: <HeartHandshake size={18} />,
+      subTopics: [
+        { id: 'nolan-ethics', name: 'Values, Thinkers & Cases', component: <SubjectPage {...EXTENDED_CONTENT_MODULES.ethicsMod} /> },
+      ],
+    },
+  ],
 };
 
 export default function ContentGraph() {
@@ -168,15 +226,21 @@ export default function ContentGraph() {
   );
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'modules' | 'mindmap'>('modules');
   const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>({ [activeTopicId]: true });
 
   const subjects: { id: Subject; name: string }[] = [
-    { id: 'polity', name: 'Polity' },
-    { id: 'history', name: 'History' },
-    { id: 'geography', name: 'Geography' },
-    { id: 'economy', name: 'Economy' },
-    { id: 'environment', name: 'Environment' },
-    { id: 'science', name: 'Science' },
+    { id: 'polity', name: 'Polity (GS-II)' },
+    { id: 'history', name: 'History (GS-I)' },
+    { id: 'geography', name: 'Geography (GS-I)' },
+    { id: 'society', name: 'Indian Society (GS-I)' },
+    { id: 'governance', name: 'Governance (GS-II)' },
+    { id: 'ir', name: 'Intl. Relations (GS-II)' },
+    { id: 'economy', name: 'Economy (GS-III)' },
+    { id: 'environment', name: 'Environment (GS-III)' },
+    { id: 'science', name: 'Science & Tech (GS-III)' },
+    { id: 'security', name: 'Internal Security (GS-III)' },
+    { id: 'ethics', name: 'Ethics & Cases (GS-IV)' },
   ];
 
   const currentTopics = subjectConfig[activeSubject];
@@ -220,13 +284,24 @@ export default function ContentGraph() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setViewMode((v) => (v === 'modules' ? 'mindmap' : 'modules'))}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              viewMode === 'mindmap'
+                ? 'bg-[#C45D30] text-white'
+                : 'bg-[#FCEADE] text-[#C45D30] hover:bg-[#f8d7be]'
+            }`}
+          >
+            <GitBranch size={14} />
+            {viewMode === 'mindmap' ? 'Back to Modules' : 'Concept Map'}
+          </button>
           <Link to="/syllabus" className="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200 transition-colors">
             Full Syllabus
           </Link>
           <Link to="/visual-engine" className="px-3 py-1.5 rounded-lg bg-[#1A1A1F] text-white text-xs font-bold hover:bg-black transition-colors">
             Visual Map
           </Link>
-          <Link to="/mock-tests" className="px-3 py-1.5 rounded-lg bg-[#FCEADE] text-[#C45D30] text-xs font-bold hover:bg-[#f8d7be] transition-colors">
+          <Link to="/mock-tests" className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors">
             PYQ Bank
           </Link>
         </div>
@@ -251,6 +326,7 @@ export default function ContentGraph() {
             <div key={subject.id} className="border-b border-gray-100">
               <button
                 onClick={() => {
+                  setViewMode('modules');
                   setActiveSubject(subject.id as Subject);
                   const firstTopic = subjectConfig[subject.id as Subject][0];
                   setActiveTopicId(firstTopic.id);
@@ -311,6 +387,7 @@ export default function ContentGraph() {
                             <button
                               key={subTopic.id}
                               onClick={() => {
+                                setViewMode('modules');
                                 setActiveSubject(subject.id as Subject);
                                 setActiveTopicId(topic.id);
                                 setActiveSubTopicId(subTopic.id);
@@ -353,8 +430,22 @@ export default function ContentGraph() {
 
         {/* Main Content Area */}
         <div className="flex-1 overflow-auto bg-[#FAFAF7] p-6" onClick={() => isSidebarOpen && setIsSidebarOpen(false)}>
-          <div key={`${activeSubject}-${activeTopicId}-${activeSubTopicId}`} className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            {activeSubTopicId === 'practice' ? <PracticeEngine /> : activeComponent}
+          <div key={viewMode === 'mindmap' ? 'mindmap' : `${activeSubject}-${activeTopicId}-${activeSubTopicId}`} className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            {viewMode === 'mindmap' ? (
+              <MindMapView
+                onSelectNode={(sub, topId, subTopId) => {
+                  setActiveSubject(sub as Subject);
+                  setActiveTopicId(topId);
+                  setActiveSubTopicId(subTopId);
+                  setExpandedTopics({ [topId]: true });
+                  setViewMode('modules');
+                }}
+              />
+            ) : activeSubTopicId === 'practice' ? (
+              <PracticeEngine />
+            ) : (
+              activeComponent
+            )}
           </div>
         </div>
       </div>

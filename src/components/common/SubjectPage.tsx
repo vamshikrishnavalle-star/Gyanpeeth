@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ChevronRight,
@@ -12,6 +12,8 @@ import {
   Bookmark,
   ArrowRight,
   Layers,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -63,6 +65,7 @@ export default function SubjectPage({
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [speaking, setSpeaking] = useState(false);
   const [bookmarked, setBookmarked] = useState<boolean>(() => {
     try {
       const list = JSON.parse(localStorage.getItem('gyanpeeth_cg_bookmarks') || '[]');
@@ -74,6 +77,31 @@ export default function SubjectPage({
 
   const currentKey = subTopics[activeSub] ? activeSub : keys[0];
   const currentTopic = currentKey ? subTopics[currentKey] : undefined;
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [currentKey]);
+
+  const toggleSpeak = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !currentTopic) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const text = `${currentTopic.title}. ${currentTopic.details}. ${(currentTopic.keyPoints || []).join('. ')}`;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 0.98;
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+    setSpeaking(true);
+  };
 
   const toggleBookmark = () => {
     setBookmarked((prev) => {
@@ -118,6 +146,20 @@ export default function SubjectPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {typeof window !== 'undefined' && 'speechSynthesis' in window && (
+            <button
+              onClick={toggleSpeak}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                speaking
+                  ? 'bg-red-50 border-red-200 text-red-700'
+                  : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+              }`}
+              title="Listen to active topic summary"
+            >
+              {speaking ? <VolumeX size={14} /> : <Volume2 size={14} />}
+              {speaking ? 'Stop Audio' : 'Listen'}
+            </button>
+          )}
           <button
             onClick={toggleBookmark}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
