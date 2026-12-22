@@ -1,3 +1,5 @@
+import { SYLLABUS_DATA } from '../../src/lib/syllabus.js';
+
 export interface SeedSubject {
   slug: string;
   name: string;
@@ -7,168 +9,49 @@ export interface SeedSubject {
   topics: {
     title: string;
     overview: string;
+    mastery: number;
     upscRelevance: string;
+    upscTrend: string;
     subtopics: { name: string; articles?: string; description: string }[];
     keyFacts: string[];
+    resources: string[];
+    visuals?: string;
     sourceUrl?: string;
   }[];
 }
 
-export const UPSC_SEED_SUBJECTS: SeedSubject[] = [
-  {
-    slug: 'polity',
-    name: 'Indian Polity & Governance',
-    paper: 'GS-II',
-    description: 'Constitutional framework, Fundamental Rights, Parliament, Judiciary, Federalism, and Governance.',
-    weightage: '15–20% Prelims',
-    topics: [
-      {
-        title: 'Constitutional Framework & Basic Structure',
-        overview: 'Historical underpinnings, Preamble, Salient Features, and the Basic Structure Doctrine (Kesavananda Bharati, 1973).',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Preamble & Objectives', articles: 'Preamble', description: 'Sovereign, Socialist, Secular, Democratic, Republic & Justice/Liberty/Equality.' },
-          { name: 'Amendment Procedure', articles: 'Article 368', description: 'Simple majority, special majority, and state ratification.' },
-        ],
-        keyFacts: ['42nd Amendment added Socialist, Secular, Integrity.', 'Kesavananda Bharati (1973) established Basic Structure.'],
-        sourceUrl: 'https://upsc.gov.in/examinations/Civil%20Services%20%28Preliminary%29%20Examination',
-      },
-      {
-        title: 'Fundamental Rights, DPSP & Fundamental Duties',
-        overview: 'Part III (Art 12–35), Part IV (Art 36–51), and Part IVA (Art 51A) balancing individual liberty and socio-economic justice.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Right to Equality & Freedom', articles: 'Art 14–22', description: 'Rule of law, due process, freedom of speech, and Art 21.' },
-          { name: 'Directive Principles (DPSP)', articles: 'Art 36–51', description: 'Socialistic, Gandhian, and Liberal-Intellectual principles.' },
-        ],
-        keyFacts: ['Art 32 is the Heart and Soul of the Constitution (Dr. Ambedkar).', '86th Amendment added Art 21A (Right to Education).'],
-        sourceUrl: 'https://legislative.gov.in/constitution-of-india/',
-      },
-    ],
-  },
-  {
-    slug: 'history',
-    name: 'History & Culture',
-    paper: 'GS-I',
-    description: 'Indian Heritage & Culture, Ancient, Medieval, Modern Freedom Struggle, and Post-Independence consolidation.',
-    weightage: '15–18% Prelims',
-    topics: [
-      {
-        title: 'Indus Valley & Vedic Civilization',
-        overview: 'Urban planning of Harappa/Mohenjo-daro, trade networks, and transition from Early to Later Vedic society.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Harappan Urbanism', articles: '3300–1300 BCE', description: 'Grid streets, Great Bath, dockyard at Lothal, water management at Dholavira.' },
-          { name: 'Vedic Literature', articles: '1500–500 BCE', description: 'Rigveda, Samaveda, Yajurveda, Atharvaveda, Brahmanas, Upanishads.' },
-        ],
-        keyFacts: ['Dholavira is a UNESCO World Heritage Site.', 'Satyameva Jayate comes from Mundaka Upanishad.'],
-        sourceUrl: 'https://upsc.gov.in/',
-      },
-      {
-        title: 'Indian National Movement (1885–1947)',
-        overview: 'Moderate & Extremist phases, Gandhian mass movements (Non-Cooperation, Civil Disobedience, Quit India), and Constitutional Acts.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Gandhian Era', articles: '1917–1947', description: 'Champaran, Kheda, Dandi March, Poona Pact, Quit India Movement.' },
-          { name: 'Constitutional Reforms', articles: '1909–1947', description: 'Morley-Minto, Montagu-Chelmsford, GOI Act 1935, Indian Independence Act.' },
-        ],
-        keyFacts: ['GOI Act 1935 introduced Provincial Autonomy.', 'Lahore Session (1929) declared Purna Swaraj.'],
-        sourceUrl: 'https://upsc.gov.in/',
-      },
-    ],
-  },
-  {
-    slug: 'geography',
-    name: 'Indian & World Geography',
-    paper: 'GS-I',
-    description: 'Geomorphology, Climatology, Oceanography, Indian Drainage Systems, Soils, and Resource Distribution.',
-    weightage: '12–15% Prelims',
-    topics: [
-      {
-        title: 'Indian Drainage & River Systems',
-        overview: 'Himalayan perennial rivers (Indus, Ganga, Brahmaputra) vs Peninsular rivers (Godavari, Krishna, Cauvery, Narmada, Tapi).',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Himalayan Rivers', articles: 'Indus-Ganga-Brahmaputra', description: 'Antecedent rivers forming deep gorges and fertile alluvial plains.' },
-          { name: 'Peninsular Rivers', articles: 'East & West Flowing', description: 'Narmada & Tapi flow west through rift valleys; Godavari is Dakshin Ganga.' },
-        ],
-        keyFacts: ['Indus Water Treaty (1960) allocates eastern/western rivers.', 'Majuli on Brahmaputra is the largest river island.'],
-        sourceUrl: 'https://upsc.gov.in/',
-      },
-      {
-        title: 'Indian Monsoon & Climate',
-        overview: 'ITCZ shift, Tibetan Plateau heating, Somali Jet, El Niño / IOD impacts on Southwest and Northeast monsoons.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Southwest Monsoon', articles: 'June–Sept', description: 'Arabian Sea and Bay of Bengal branches.' },
-          { name: 'Western Disturbances', articles: 'Winter', description: 'Extratropical storms bringing winter rain to NW India (Rabi crops).' },
-        ],
-        keyFacts: ['Positive Indian Ocean Dipole (IOD) strengthens Indian monsoon.', 'Retreating monsoon causes heavy rainfall in Tamil Nadu.'],
-        sourceUrl: 'https://upsc.gov.in/',
-      },
-    ],
-  },
-  {
-    slug: 'economy',
-    name: 'Indian Economy',
-    paper: 'GS-III',
-    description: 'Macroeconomics, Monetary Policy (RBI/MPC), Fiscal Policy & Budgeting, Banking, Agriculture, and External Sector.',
-    weightage: '15–18% Prelims',
-    topics: [
-      {
-        title: 'Monetary Policy & Banking System',
-        overview: 'RBI tools (Repo, Reverse Repo, SDF, CRR, SLR, OMO), Inflation Targeting (4% ± 2%), and NPA resolution.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'MPC Framework', articles: '6 Members', description: '3 RBI + 3 Govt nominees; RBI Governor holds casting vote.' },
-          { name: 'Basel III & PCA', articles: 'Banking', description: 'Capital Adequacy Ratio (CAR) and Prompt Corrective Action.' },
-        ],
-        keyFacts: ['Flexible Inflation Targeting uses CPI Combined.', 'Standing Deposit Facility (SDF) requires no collateral.'],
-        sourceUrl: 'https://rbi.org.in/',
-      },
-    ],
-  },
-  {
-    slug: 'environment',
-    name: 'Environment & Ecology',
-    paper: 'GS-III',
-    description: 'Biodiversity, Protected Areas, Ramsar Wetlands, Climate Change Conventions, EIA, and Environmental Acts.',
-    weightage: '12–16% Prelims',
-    topics: [
-      {
-        title: 'Biodiversity, Ramsar Sites & Protected Areas',
-        overview: 'Wildlife Protection Act 1972, Biosphere Reserves (MAB), National Parks, Tiger Reserves, and Ramsar Wetlands.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Protected Area Network', articles: 'WPA 1972', description: 'National Parks, Wildlife Sanctuaries, Conservation & Community Reserves.' },
-          { name: 'Ramsar Convention', articles: 'Wetlands', description: 'Wise use of wetlands; Montreux Record for threatened sites.' },
-        ],
-        keyFacts: ['Nilgiri was India’s first Biosphere Reserve (1986).', 'Project Tiger was launched in 1973.'],
-        sourceUrl: 'https://moef.gov.in/',
-      },
-    ],
-  },
-  {
-    slug: 'science',
-    name: 'Science & Technology',
-    paper: 'GS-III',
-    description: 'Space (ISRO), Defence, Biotechnology, AI & Quantum Computing, and Public Health.',
-    weightage: '10–12% Prelims',
-    topics: [
-      {
-        title: 'Space Technology & ISRO Missions',
-        overview: 'PSLV, GSLV Mk-III (LVM3), Gaganyaan, Chandrayaan-3, Aditya-L1, and NavIC.',
-        upscRelevance: 'High',
-        subtopics: [
-          { name: 'Launch Vehicles', articles: 'PSLV / LVM3 / SSLV', description: 'Polar vs Geosynchronous Transfer Orbits (GTO).' },
-          { name: 'Deep Space', articles: 'L1 & Lunar South Pole', description: 'Aditya-L1 at Sun-Earth Lagrange Point 1; Chandrayaan-3 soft landing.' },
-        ],
-        keyFacts: ['India was the first to land near the Lunar South Pole.', 'PSLV is a 4-stage rocket alternating solid and liquid stages.'],
-        sourceUrl: 'https://www.isro.gov.in/',
-      },
-    ],
-  },
-];
+const PAPER_MAP: Record<string, { paper: string; description: string; weightage: string }> = {
+  history: { paper: 'GS-I', description: 'Ancient, Medieval, Modern Freedom Struggle, World History & Art & Culture.', weightage: '15–18% Prelims' },
+  geography: { paper: 'GS-I', description: 'Geomorphology, Climatology, Oceanography, Indian Drainage, Soils & Resources.', weightage: '12–15% Prelims' },
+  polity: { paper: 'GS-II', description: 'Constitution, Fundamental Rights, Parliament, Judiciary, Federalism & Governance.', weightage: '15–20% Prelims' },
+  economy: { paper: 'GS-III', description: 'Macroeconomics, Monetary & Fiscal Policy, Banking, Agriculture & External Sector.', weightage: '15–18% Prelims' },
+  environment: { paper: 'GS-III', description: 'Biodiversity, Protected Areas, Ramsar Wetlands, Climate Change & Environmental Acts.', weightage: '12–16% Prelims' },
+  'science-tech': { paper: 'GS-III', description: 'Space (ISRO), Defence, Biotechnology, AI, Quantum Tech & Public Health.', weightage: '10–12% Prelims' },
+};
+
+export const UPSC_SEED_SUBJECTS: SeedSubject[] = SYLLABUS_DATA.map((sub) => {
+  const slug = sub.subject.toLowerCase().replace(' & ', '-');
+  const meta = PAPER_MAP[slug] || { paper: 'GS', description: `${sub.subject} UPSC Civil Services Syllabus`, weightage: 'Core' };
+  return {
+    slug,
+    name: sub.subject,
+    paper: meta.paper,
+    description: meta.description,
+    weightage: meta.weightage,
+    topics: sub.topics.map((t) => ({
+      title: t.name,
+      overview: t.details?.overview || `${t.name} — ${sub.subject} UPSC syllabus module.`,
+      mastery: t.mastery ?? 50,
+      upscRelevance: t.upscRelevance || 'High',
+      upscTrend: t.upscTrend || '',
+      subtopics: t.details?.subTopics || [],
+      keyFacts: t.details?.keyConcepts || [],
+      resources: t.details?.resources || [],
+      visuals: t.details?.visuals,
+      sourceUrl: 'https://upsc.gov.in/',
+    })),
+  };
+});
 
 export const UPSC_SEED_PYQS = [
   {

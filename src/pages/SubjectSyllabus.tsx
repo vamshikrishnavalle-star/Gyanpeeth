@@ -22,13 +22,17 @@ export default function SubjectSyllabus() {
         setRemoteTopics(
           first.topics.map((t: any) => ({
             name: t.title,
-            mastery: 50,
+            mastery: t.mastery ?? 50,
             upscRelevance: t.upscRelevance || 'High',
+            upscTrend: t.upscTrend || '',
             details: {
               overview: t.overview,
               subTopics: t.subtopics || [],
               keyConcepts: t.keyFacts || [],
-              resources: t.sourceUrl ? [t.sourceUrl] : ['NCERT & Standard UPSC Reference'],
+              resources: (t.resources && t.resources.length > 0)
+                ? t.resources
+                : t.sourceUrl ? [t.sourceUrl] : ['NCERT & Standard UPSC Reference'],
+              visuals: t.visuals || `https://picsum.photos/seed/${encodeURIComponent(t.title.toLowerCase().replace(/\s+/g, '-'))}/800/400`,
             },
           }))
         );
@@ -55,9 +59,16 @@ export default function SubjectSyllabus() {
   const localData = SYLLABUS_DATA.find(s => 
     s.subject.toLowerCase().replace(' & ', '-') === subject?.toLowerCase()
   );
-  const data = localData
-    ? { ...localData, topics: remoteTopics && remoteTopics.length > 0 ? remoteTopics : localData.topics }
-    : null;
+  const mergedTopics = (() => {
+    if (!localData) return remoteTopics || [];
+    if (!remoteTopics || remoteTopics.length === 0) return localData.topics;
+    const byName = new Map(localData.topics.map((t) => [t.name.toLowerCase(), t]));
+    remoteTopics.forEach((rt) => {
+      byName.set(rt.name.toLowerCase(), rt);
+    });
+    return Array.from(byName.values());
+  })();
+  const data = localData ? { ...localData, topics: mergedTopics } : null;
 
   if (!data) {
     return <div className="p-6">Subject not found</div>;
@@ -150,9 +161,46 @@ export default function SubjectSyllabus() {
                       <div className="p-6 pt-0 border-t border-gray-100">
                         {topic.details ? (
                           <div className="mt-4 space-y-6">
+                            {topic.details.visuals && (
+                              <div className="rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                                <img
+                                  src={topic.details.visuals}
+                                  alt={topic.name}
+                                  className="w-full h-52 object-cover"
+                                  referrerPolicy="no-referrer"
+                                />
+                              </div>
+                            )}
+
                             <div>
                               <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Overview</h4>
                               <p className="text-gray-700 leading-relaxed">{topic.details.overview}</p>
+                            </div>
+
+                            {/* Visual Concept Diagram */}
+                            <div className="bg-[#FAFAF7] rounded-xl p-4 border border-gray-200">
+                              <div className="flex items-center justify-between mb-3">
+                                <h4 className="text-xs font-bold text-[#C45D30] uppercase tracking-wider">Visual Concept Diagram</h4>
+                                <Link to="/content-graph" className="text-xs font-semibold text-[#1E3A6D] hover:underline">
+                                  Open Interactive Graph →
+                                </Link>
+                              </div>
+                              <div className="flex flex-col items-center">
+                                <div className="px-4 py-2 rounded-lg bg-[#1A1A1F] text-white text-xs font-bold shadow-sm">
+                                  {topic.name}
+                                </div>
+                                <div className="w-0.5 h-4 bg-gray-300" />
+                                <div className="flex flex-wrap justify-center gap-2 pt-1 border-t-2 border-gray-200 w-full">
+                                  {(topic.details.subTopics && topic.details.subTopics.length > 0
+                                    ? topic.details.subTopics.map((s: any) => s.name)
+                                    : (topic.details.keyConcepts || []).slice(0, 4)
+                                  ).map((nodeLabel: string, nIdx: number) => (
+                                    <div key={nIdx} className="px-3 py-1.5 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-700 shadow-xs">
+                                      {nodeLabel}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
                             </div>
                             
                             {topic.details.subTopics && topic.details.subTopics.length > 0 && (
