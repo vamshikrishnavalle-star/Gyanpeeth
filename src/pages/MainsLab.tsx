@@ -4,8 +4,6 @@ import { ArrowLeft, PenTool, Send, CheckCircle, Loader2, Upload, Image as ImageI
 import { Link } from 'react-router-dom';
 import { GoogleGenAI } from '@google/genai';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
-
 export default function MainsLab() {
   const [question, setQuestion] = useState('Discuss the role of the Election Commission of India in ensuring free and fair elections. What are the recent challenges it faces? (250 words)');
   const [answer, setAnswer] = useState('');
@@ -74,6 +72,12 @@ export default function MainsLab() {
         });
       }
 
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
+      if (!apiKey) {
+        alert('GEMINI_API_KEY is not configured.');
+        return;
+      }
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: contents,

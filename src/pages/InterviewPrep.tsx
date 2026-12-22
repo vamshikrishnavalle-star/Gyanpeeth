@@ -3,8 +3,6 @@ import { ArrowLeft, BrainCircuit, FileText, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GoogleGenAI } from '@google/genai';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
-
 export default function InterviewPrep() {
   const [daf, setDaf] = useState('');
   const [questions, setQuestions] = useState<string[]>([]);
@@ -13,6 +11,12 @@ export default function InterviewPrep() {
   const analyzeDaf = async () => {
     setLoading(true);
     try {
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
+      if (!apiKey) {
+        setQuestions(['GEMINI_API_KEY is not configured. Please add it to your environment variables.']);
+        return;
+      }
+      const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
         contents: `Analyze this DAF and generate 5 mock interview questions: ${daf}`,

@@ -1,7 +1,7 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, db, handleFirestoreError, OperationType } from './firebase';
+import { auth, db } from './firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { LanguageProvider } from './contexts/LanguageContext';
 import ConsentBanner from './components/ConsentBanner';
@@ -33,16 +33,14 @@ export default function App() {
       setUser(currentUser);
       if (currentUser) {
         try {
-          // Check if user exists in Firestore
           const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
-          if (!userDoc.exists()) {
-            setNeedsOnboarding(true);
-          } else {
-            setNeedsOnboarding(false);
-          }
+          setNeedsOnboarding(!userDoc.exists());
         } catch (error) {
-          handleFirestoreError(error, OperationType.GET, `users/${currentUser.uid}`);
+          console.error('Failed to check user profile:', error);
+          setNeedsOnboarding(false);
         }
+      } else {
+        setNeedsOnboarding(false);
       }
       setLoading(false);
     });

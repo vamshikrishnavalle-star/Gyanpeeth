@@ -10,19 +10,6 @@ export const db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestore
   : getFirestore(app);
 export const googleProvider = new GoogleAuthProvider();
 
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if(error instanceof Error && error.message.includes('the client is offline')) {
-      console.error("Firebase connection error: The client is offline. This usually means the Firestore database is not initialized or the configuration is incorrect. Config:", firebaseConfig);
-    } else {
-      console.error("Firebase connection error:", error);
-    }
-  }
-}
-testConnection();
-
 export enum OperationType {
   CREATE = 'create',
   UPDATE = 'update',
