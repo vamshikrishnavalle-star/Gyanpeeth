@@ -28,6 +28,8 @@ interface VisualState {
   setSelectedEntity: (entity: string | null) => void;
   selectedMapLayer: MapLayer | null;
   setSelectedMapLayer: (layer: MapLayer | null) => void;
+  compareAllHistorical: boolean;
+  setCompareAllHistorical: (val: boolean) => void;
 }
 
 export const useVisualStore = create<VisualState>((set) => ({
@@ -58,4 +60,6 @@ export const useVisualStore = create<VisualState>((set) => ({
   setSelectedEntity: (entity) => set({ selectedEntity: entity }),
   selectedMapLayer: 'rivers',
   setSelectedMapLayer: (layer) => set({ selectedMapLayer: layer }),
+  compareAllHistorical: false,
+  setCompareAllHistorical: (val) => set({ compareAllHistorical: val }),
 }));

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Layers, Map as MapIcon, Clock, ChevronLeft, Search, ArrowRight } from 'lucide-react';
+import { Layers, Map as MapIcon, Clock, ChevronLeft, Search, ArrowRight, Play, Pause, GitCompare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import IndiaMap from '../components/map/IndiaMap';
 import HistoryTimeline from '../components/timeline/HistoryTimeline';
 import { useVisualStore, MapLayer } from '../stores/visualStore';
 import { LAYER_COLORS } from '../components/map/indiaGeoData';
+import { HISTORICAL_EMPIRES, HISTORICAL_EMPIRES_BY_ID } from '../components/map/historicalEmpiresData';
 
 type LayerCategory = 'Geography' | 'History' | 'Economy' | 'Science';
 
@@ -181,9 +182,33 @@ const LAYER_DETAILS: Record<
 };
 
 export default function VisualEngine() {
-  const { activeLayers, toggleLayer, selectedEra, selectedEntity, selectedMapLayer, setSelectedMapLayer } =
-    useVisualStore();
+  const {
+    activeLayers,
+    toggleLayer,
+    selectedEra,
+    selectedEntity,
+    setSelectedEntity,
+    selectedMapLayer,
+    setSelectedMapLayer,
+    compareAllHistorical,
+    setCompareAllHistorical,
+  } = useVisualStore();
   const [searchQuery, setSearchQuery] = useState('');
+  const [playingHistory, setPlayingHistory] = useState(false);
+
+  const activeEmpire = HISTORICAL_EMPIRES_BY_ID[selectedEntity || 'maurya'] || HISTORICAL_EMPIRES_BY_ID.maurya;
+  const historicalOn = activeLayers.has('historical');
+
+  useEffect(() => {
+    if (!playingHistory || !historicalOn) return;
+    const timer = window.setInterval(() => {
+      const idx = HISTORICAL_EMPIRES.findIndex((e) => e.id === (selectedEntity || 'maurya'));
+      const next = HISTORICAL_EMPIRES[(idx + 1) % HISTORICAL_EMPIRES.length];
+      setCompareAllHistorical(false);
+      setSelectedEntity(next.id);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [playingHistory, historicalOn, selectedEntity, setSelectedEntity, setCompareAllHistorical]);
 
   const handleLayerClick = (layerId: MapLayer) => {
     if (!activeLayers.has(layerId)) {
@@ -326,17 +351,31 @@ export default function VisualEngine() {
             </motion.div>
           )}
 
-          {/* Selected Historical Entity */}
-          {selectedEntity && (
+          {/* Selected Historical Empire Rich Card */}
+          {historicalOn && (
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              key={activeEmpire.id}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 bg-[#FCEADE] border-t border-[#C45D30]/20 shrink-0"
+              className="p-4 border-t shrink-0"
+              style={{ backgroundColor: `${activeEmpire.color}12`, borderColor: `${activeEmpire.color}30` }}
             >
-              <div className="text-xs font-bold text-[#C45D30] uppercase tracking-wider mb-0.5">Selected Era / Empire</div>
-              <h3 className="font-serif font-bold text-[#1A1A1F] text-base capitalize">{selectedEntity.replace('-', ' ')}</h3>
-              <Link to="/syllabus/history" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#C45D30] hover:underline">
-                View Complete History Syllabus <ArrowRight size={13} />
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: activeEmpire.color }}>
+                  {activeEmpire.era}
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style={{ backgroundColor: activeEmpire.color }}>
+                  {activeEmpire.sites.length} Key Sites
+                </span>
+              </div>
+              <h3 className="font-serif font-bold text-[#1A1A1F] text-base">{activeEmpire.name}</h3>
+              <div className="text-xs text-gray-700 mt-1.5 space-y-0.5">
+                <div><span className="font-bold">Capital:</span> {activeEmpire.capital}</div>
+                <div><span className="font-bold">Peak Ruler:</span> {activeEmpire.peakRuler}</div>
+              </div>
+              <p className="text-xs text-gray-600 mt-1.5 leading-relaxed">{activeEmpire.highlights}</p>
+              <Link to="/syllabus/history" className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold hover:underline" style={{ color: activeEmpire.color }}>
+                Open Full History Syllabus <ArrowRight size={13} />
               </Link>
             </motion.div>
           )}
@@ -346,6 +385,62 @@ export default function VisualEngine() {
         <div className="flex-1 flex flex-col relative bg-[#F2F0EB]">
           <div className="flex-1 p-4 relative z-0">
             <IndiaMap />
+
+            {/* Interactive Historical Dynasty Selector Bar (only when Historical Boundaries is ON) */}
+            {historicalOn && (
+              <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 max-w-[92%] bg-white/95 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+                <button
+                  onClick={() => {
+                    setCompareAllHistorical(false);
+                    setPlayingHistory((p) => !p);
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1A1A1F] text-white text-xs font-bold shrink-0 hover:bg-black"
+                  title="Animate chronological rise of Indian empires"
+                >
+                  {playingHistory ? <Pause size={12} /> : <Play size={12} />}
+                  {playingHistory ? 'Pause' : 'Play'}
+                </button>
+                <div className="w-px h-5 bg-gray-200 mx-0.5 shrink-0" />
+                {HISTORICAL_EMPIRES.map((emp) => {
+                  const isActive = !compareAllHistorical && (selectedEntity || 'maurya') === emp.id;
+                  return (
+                    <button
+                      key={emp.id}
+                      onClick={() => {
+                        setPlayingHistory(false);
+                        setCompareAllHistorical(false);
+                        setSelectedEntity(emp.id);
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
+                        isActive ? 'text-white shadow-sm' : 'text-gray-700 hover:bg-gray-100'
+                      }`}
+                      style={isActive ? { backgroundColor: emp.color } : {}}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: isActive ? '#FFFFFF' : emp.color }}
+                      />
+                      {emp.shortLabel}
+                    </button>
+                  );
+                })}
+                <div className="w-px h-5 bg-gray-200 mx-0.5 shrink-0" />
+                <button
+                  onClick={() => {
+                    setPlayingHistory(false);
+                    setCompareAllHistorical(!compareAllHistorical);
+                  }}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
+                    compareAllHistorical
+                      ? 'bg-gray-900 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  <GitCompare size={12} />
+                  Compare
+                </button>
+              </div>
+            )}
 
             {/* Floating Active Legend */}
             <div className="absolute top-7 right-7 w-64 bg-white/92 backdrop-blur-md rounded-2xl border border-gray-200 shadow-lg p-4 z-20">

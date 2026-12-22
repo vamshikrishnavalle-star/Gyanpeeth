@@ -4,6 +4,11 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import { useVisualStore } from '../../stores/visualStore';
 import { Map as MapIcon, RotateCcw } from 'lucide-react';
 import { ALL_MAP_LAYERS, LAYER_COLORS, getIndiaLayerData } from './indiaGeoData';
+import {
+  HISTORICAL_EMPIRES_BY_ID,
+  getHistoricalGeoJson,
+  getHistoricalSitesGeoJson,
+} from './historicalEmpiresData';
 
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN || '';
 
@@ -72,7 +77,7 @@ export default function IndiaMap() {
   const map = useRef<mapboxgl.Map | null>(null);
   const popup = useRef<mapboxgl.Popup | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
-  const { activeLayers, selectedEntity } = useVisualStore();
+  const { activeLayers, selectedEntity, compareAllHistorical } = useVisualStore();
 
   const handleResetView = () => {
     map.current?.fitBounds(INDIA_BOUNDS, { padding: 28, duration: 600 });
@@ -156,22 +161,29 @@ export default function IndiaMap() {
           const color = LAYER_COLORS[layer];
           const vis = activeLayers.has(layer) ? 'visible' : 'none';
 
+          const data =
+            layer === 'historical'
+              ? activeLayers.has(layer)
+                ? getHistoricalGeoJson(selectedEntity, compareAllHistorical)
+                : { type: 'FeatureCollection', features: [] }
+              : activeLayers.has(layer)
+              ? getIndiaLayerData(layer)
+              : { type: 'FeatureCollection', features: [] };
+
           instance.addSource(`${layer}-source`, {
             type: 'geojson',
-            data: activeLayers.has(layer)
-              ? getIndiaLayerData(layer)
-              : { type: 'FeatureCollection', features: [] },
+            data,
           });
 
-          // Polygon Fill
+          // Polygon Fill (per-empire distinct colors for historical!)
           instance.addLayer({
             id: `${layer}-fill`,
             type: 'fill',
             source: `${layer}-source`,
             filter: ['==', ['geometry-type'], 'Polygon'],
             paint: {
-              'fill-color': color,
-              'fill-opacity': layer === 'historical' ? 0.35 : 0.28,
+              'fill-color': layer === 'historical' ? ['coalesce', ['get', 'color'], color] : color,
+              'fill-opacity': layer === 'historical' ? (compareAllHistorical ? 0.14 : 0.28) : 0.28,
             },
             layout: { visibility: vis },
           });
@@ -183,11 +195,16 @@ export default function IndiaMap() {
             source: `${layer}-source`,
             filter: ['==', ['geometry-type'], 'Polygon'],
             paint: {
-              'line-color': color,
-              'line-width': 1.6,
-              'line-opacity': 0.85,
+              'line-color': layer === 'historical' ? ['coalesce', ['get', 'color'], color] : color,
+              'line-width': layer === 'historical' ? 2.4 : 1.6,
+              'line-opacity': 0.92,
+              ...(layer === 'historical' ? { 'line-dasharray': [3, 1.5] } : {}),
             },
-            layout: { visibility: vis },
+            layout: {
+              visibility: vis,
+              'line-join': 'round',
+              'line-cap': 'round',
+            },
           });
 
           // LineString (Rivers, Mountain Ranges, Industrial Corridors)
@@ -277,6 +294,64 @@ export default function IndiaMap() {
             });
           });
         });
+
+        // Dedicated Historical Capitals & Key Archaeological Sites layer
+        instance.addSource('historical-sites-source', {
+          type: 'geojson',
+          data: activeLayers.has('historical')
+            ? getHistoricalSitesGeoJson(selectedEntity, compareAllHistorical)
+            : { type: 'FeatureCollection', features: [] },
+        });
+        instance.addLayer({
+          id: 'historical-sites-circle',
+          type: 'circle',
+          source: 'historical-sites-source',
+          paint: {
+            'circle-radius': 6,
+            'circle-color': ['coalesce', ['get', 'color'], '#991B1B'],
+            'circle-stroke-width': 2.2,
+            'circle-stroke-color': '#FFFFFF',
+          },
+          layout: { visibility: activeLayers.has('historical') ? 'visible' : 'none' },
+        });
+        instance.addLayer({
+          id: 'historical-sites-label',
+          type: 'symbol',
+          source: 'historical-sites-source',
+          layout: {
+            visibility: activeLayers.has('historical') ? 'visible' : 'none',
+            'text-field': ['get', 'name'],
+            'text-size': 12,
+            'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'],
+            'text-offset': [0, 1.15],
+            'text-anchor': 'top',
+            'text-optional': true,
+          },
+          paint: {
+            'text-color': '#111827',
+            'text-halo-color': '#FFFFFF',
+            'text-halo-width': 1.8,
+          },
+        });
+        instance.on('mousemove', 'historical-sites-circle', (e) => {
+          if (!popup.current || !e.features?.[0]) return;
+          instance.getCanvas().style.cursor = 'pointer';
+          const props = e.features[0].properties || {};
+          popup.current
+            .setLngLat(e.lngLat)
+            .setHTML(
+              `<div style="padding:8px;font-family:system-ui,sans-serif;min-width:170px;">
+                <div style="font-weight:700;color:#111827;font-size:13px;">${props.name}</div>
+                <div style="font-size:11px;color:#4B5563;margin-top:2px;">${props.role}</div>
+                <div style="font-size:10px;font-weight:700;color:${props.color || '#991B1B'};margin-top:4px;text-transform:uppercase;">${props.empire}</div>
+              </div>`
+            )
+            .addTo(instance);
+        });
+        instance.on('mouseleave', 'historical-sites-circle', () => {
+          instance.getCanvas().style.cursor = '';
+          popup.current?.remove();
+        });
       });
 
       const resizeObserver = new ResizeObserver(() => {
@@ -305,7 +380,15 @@ export default function IndiaMap() {
       const vis = active ? 'visible' : 'none';
       const source = instance.getSource(`${layer}-source`) as mapboxgl.GeoJSONSource | undefined;
       if (source) {
-        source.setData(active ? getIndiaLayerData(layer) : { type: 'FeatureCollection', features: [] });
+        if (layer === 'historical') {
+          source.setData(
+            active
+              ? getHistoricalGeoJson(selectedEntity, compareAllHistorical)
+              : { type: 'FeatureCollection', features: [] }
+          );
+        } else {
+          source.setData(active ? getIndiaLayerData(layer) : { type: 'FeatureCollection', features: [] });
+        }
       }
       ['fill', 'outline', 'line', 'circle', 'label'].forEach((suffix) => {
         const layerId = `${layer}-${suffix}`;
@@ -314,27 +397,37 @@ export default function IndiaMap() {
         }
       });
     });
-  }, [activeLayers]);
 
-  // Highlight selected historical entity
+    // Update Historical Capital & Site Markers
+    const histActive = activeLayers.has('historical');
+    const sitesSrc = instance.getSource('historical-sites-source') as mapboxgl.GeoJSONSource | undefined;
+    if (sitesSrc) {
+      sitesSrc.setData(
+        histActive
+          ? getHistoricalSitesGeoJson(selectedEntity, compareAllHistorical)
+          : { type: 'FeatureCollection', features: [] }
+      );
+    }
+    ['historical-sites-circle', 'historical-sites-label'].forEach((id) => {
+      if (instance.getLayer(id)) {
+        instance.setLayoutProperty(id, 'visibility', histActive ? 'visible' : 'none');
+      }
+    });
+  }, [activeLayers, selectedEntity, compareAllHistorical]);
+
+  // Smoothly fit map bounds to the active historical empire when changed
   useEffect(() => {
     const instance = map.current;
-    if (!instance || !instance.isStyleLoaded()) return;
-    if (instance.getLayer('historical-fill')) {
-      instance.setPaintProperty('historical-fill', 'fill-opacity', [
-        'case',
-        ['==', ['get', 'id'], selectedEntity || ''],
-        0.65,
-        selectedEntity ? 0.12 : 0.35,
-      ]);
-      instance.setPaintProperty('historical-outline', 'line-width', [
-        'case',
-        ['==', ['get', 'id'], selectedEntity || ''],
-        2.8,
-        1.4,
-      ]);
+    if (!instance || !instance.isStyleLoaded() || !activeLayers.has('historical')) return;
+    if (compareAllHistorical) {
+      instance.fitBounds(INDIA_BOUNDS, { padding: 28, duration: 600 });
+      return;
     }
-  }, [selectedEntity]);
+    const emp = HISTORICAL_EMPIRES_BY_ID[selectedEntity || 'maurya'];
+    if (emp) {
+      instance.fitBounds(emp.bounds, { padding: 55, duration: 750, maxZoom: 6.2 });
+    }
+  }, [selectedEntity, compareAllHistorical, activeLayers]);
 
   if (!isTokenValid || mapError) {
     return (
