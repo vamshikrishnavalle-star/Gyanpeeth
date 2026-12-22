@@ -309,7 +309,7 @@ export default function ContentGraph() {
 
         {/* Main Content Area */}
         <div className="flex-1 overflow-auto bg-[#FAFAF7] p-6" onClick={() => isSidebarOpen && setIsSidebarOpen(false)}>
-          <div className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div key={`${activeSubject}-${activeTopicId}-${activeSubTopicId}`} className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             {activeSubTopicId === 'practice' ? <PracticeEngine /> : activeComponent}
           </div>
         </div>
