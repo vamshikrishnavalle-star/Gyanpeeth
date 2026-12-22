@@ -1,17 +1,14 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ],
-  "builds": [
+  "crons": [
     {
-      "src": "package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "dist"
-      }
+      "path": "/api/cron/daily-sync",
+      "schedule": "0 1 * * *"
     }
   ]
 }

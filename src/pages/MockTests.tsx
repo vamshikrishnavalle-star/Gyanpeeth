@@ -5,15 +5,56 @@ import { Link } from 'react-router-dom';
 import { SYLLABUS_DATA } from '../lib/syllabus';
 import { GoogleGenAI } from '@google/genai';
 import Markdown from 'react-markdown';
+import { apiFetch } from '../lib/apiClient';
+
+interface PyqQuestion {
+  id?: number;
+  subject: string;
+  topic: string;
+  paper: string;
+  examYear?: number;
+  questionText: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  difficulty: string;
+}
 
 export default function MockTests() {
-  const [activeTab, setActiveTab] = useState<'prelims' | 'csat' | 'mains'>('prelims');
+  const [activeTab, setActiveTab] = useState<'prelims' | 'pyqs' | 'csat' | 'mains'>('prelims');
   const [recommendations, setRecommendations] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [pyqs, setPyqs] = useState<PyqQuestion[]>([]);
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
 
   useEffect(() => {
     generateRecommendations();
+    fetch('/api/questions?pyqOnly=true')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.questions)) setPyqs(data.questions);
+      })
+      .catch((err) => console.warn('Failed to fetch PYQs:', err));
   }, []);
+
+  const handleSelectPyqOption = async (qIdx: number, optIdx: number, q: PyqQuestion) => {
+    if (selectedAnswers[qIdx] !== undefined) return;
+    setSelectedAnswers((prev) => ({ ...prev, [qIdx]: optIdx }));
+    const isCorrect = optIdx === q.correctIndex;
+    try {
+      await apiFetch('/api/questions', {
+        method: 'POST',
+        body: JSON.stringify({
+          subject: q.subject,
+          topic: q.topic,
+          isCorrect,
+          durationMinutes: 3,
+        }),
+      });
+    } catch (err) {
+      console.warn('Could not record PYQ attempt:', err);
+    }
+  };
 
   const generateRecommendations = async () => {
     setIsGenerating(true);
@@ -158,7 +199,7 @@ export default function MockTests() {
 
         {/* Tabs */}
         <div className="flex space-x-1 bg-gray-100 p-1 rounded-xl mb-8 overflow-x-auto">
-          {['prelims', 'history', 'csat', 'mains'].map((tab) => (
+          {['prelims', 'pyqs', 'csat', 'mains'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab as any)}
@@ -168,12 +209,57 @@ export default function MockTests() {
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
-              {tab === 'prelims' ? 'GS Paper I (Prelims)' : tab === 'history' ? 'History' : tab === 'csat' ? 'CSAT Paper II' : 'GS Mains'}
+              {tab === 'prelims' ? 'GS Paper I (Prelims)' : tab === 'pyqs' ? 'UPSC PYQ Bank (Live)' : tab === 'csat' ? 'CSAT Paper II' : 'GS Mains'}
             </button>
           ))}
         </div>
 
-        {/* Test List */}
+        {/* Test List or Live PYQ Bank */}
+        {activeTab === 'pyqs' ? (
+          <div className="space-y-6">
+            {pyqs.map((q, qIdx) => {
+              const chosen = selectedAnswers[qIdx];
+              const answered = chosen !== undefined;
+              return (
+                <div key={q.id ?? qIdx} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                  <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-bold">
+                    <span className="px-2.5 py-1 rounded bg-[#FCEADE] text-[#C45D30]">{q.subject}</span>
+                    {q.examYear && <span className="px-2.5 py-1 rounded bg-gray-100 text-gray-700">UPSC {q.examYear}</span>}
+                    <span className="px-2.5 py-1 rounded bg-blue-50 text-blue-700">{q.paper}</span>
+                  </div>
+                  <p className="text-base font-semibold text-[#1A1A1F] mb-4">{q.questionText}</p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {q.options.map((opt, optIdx) => {
+                      const isCorrect = optIdx === q.correctIndex;
+                      const isChosen = chosen === optIdx;
+                      let cls = 'bg-gray-50 border-gray-200 hover:border-gray-400 text-gray-800';
+                      if (answered) {
+                        if (isCorrect) cls = 'bg-green-50 border-green-500 text-green-800 font-semibold';
+                        else if (isChosen) cls = 'bg-red-50 border-red-500 text-red-800';
+                      }
+                      return (
+                        <button
+                          key={optIdx}
+                          onClick={() => handleSelectPyqOption(qIdx, optIdx, q)}
+                          disabled={answered}
+                          className={`p-3 rounded-xl border text-left text-sm transition-colors ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {answered && (
+                    <div className="mt-4 p-4 rounded-xl bg-[#FAFAF7] border border-gray-200 text-xs text-gray-700 leading-relaxed">
+                      <span className="font-bold text-[#1A1A1F]">Explanation: </span>
+                      {q.explanation}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : (
         <div className="space-y-4">
           {tests[activeTab].map((test, index) => (
             <motion.div 
@@ -226,6 +312,7 @@ export default function MockTests() {
             </motion.div>
           ))}
         </div>
+        )}
 
       </main>
     </div>

@@ -36,6 +36,7 @@ const REVISION_QUEUE = [
 ];
 
 import { SYLLABUS_DATA } from '../lib/syllabus';
+import { apiFetch } from '../lib/apiClient';
 
 const BADGES = [
   { id: 'streak-7', name: '7-Day Streak', icon: Flame, color: 'text-orange-500', bg: 'bg-orange-50', earned: true },
@@ -46,20 +47,59 @@ const BADGES = [
 ];
 
 export default function Progress() {
-  console.log('Progress component mounted');
+  const [trendData, setTrendData] = useState(TREND_DATA);
+  const [weakAreas, setWeakAreas] = useState(WEAK_AREAS);
+  const [revisionQueue, setRevisionQueue] = useState(REVISION_QUEUE);
+  const [analyticsSource, setAnalyticsSource] = useState<'loading' | 'postgres' | 'fallback'>('loading');
+  const [cacheHit, setCacheHit] = useState(false);
+  const [loggingSession, setLoggingSession] = useState(false);
+
+  const loadAnalytics = async () => {
+    try {
+      const res = await apiFetch('/api/analytics');
+      if (!res.ok) {
+        setAnalyticsSource('fallback');
+        return;
+      }
+      const data = await res.json();
+      setAnalyticsSource(data.source === 'postgres' ? 'postgres' : 'fallback');
+      setCacheHit(Boolean(data.cacheHit));
+      if (Array.isArray(data.trend) && data.trend.length > 0) setTrendData(data.trend);
+      if (Array.isArray(data.weakAreas) && data.weakAreas.length > 0) setWeakAreas(data.weakAreas);
+      if (Array.isArray(data.revisionQueue) && data.revisionQueue.length > 0) setRevisionQueue(data.revisionQueue);
+    } catch (err) {
+      console.error('Analytics fetch failed:', err);
+      setAnalyticsSource('fallback');
+    }
+  };
+
   useEffect(() => {
-    console.log('Sync effect running');
+    loadAnalytics();
     fetch('/api/knowledge-graph/sync', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ weakAreas: WEAK_AREAS })
-    })
-    .then(async (res) => {
-      const data = await res.json();
-      console.log('Sync response:', { status: res.status, data });
-    })
-    .catch((err) => console.error('Sync error:', err));
+    }).catch(() => {});
   }, []);
+
+  const handleQuickLogSession = async () => {
+    setLoggingSession(true);
+    try {
+      await apiFetch('/api/analytics', {
+        method: 'POST',
+        body: JSON.stringify({
+          subject: 'Polity',
+          topic: 'Fundamental Rights',
+          durationMinutes: 15,
+          score: 82,
+          totalQuestions: 10,
+        }),
+      });
+      await loadAnalytics();
+    } finally {
+      setLoggingSession(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
@@ -77,6 +117,16 @@ export default function Progress() {
           </div>
         </div>
         <div className="flex items-center gap-3">
+          <span className="text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-600">
+            {cacheHit ? 'Upstash Redis Hit' : analyticsSource === 'postgres' ? 'Postgres Live' : 'Demo Baseline'}
+          </span>
+          <button
+            onClick={handleQuickLogSession}
+            disabled={loggingSession}
+            className="px-3.5 py-2 bg-[#1A1A1F] text-white rounded-full text-xs font-bold hover:bg-black transition-colors disabled:opacity-50"
+          >
+            {loggingSession ? 'Logging...' : '+ Log 15m Session'}
+          </button>
           <div className="flex items-center gap-1.5 bg-orange-50 text-orange-600 px-4 py-2 rounded-full font-bold text-sm border border-orange-100">
             <Flame size={18} className="fill-current" />
             <span>12 Day Streak</span>
@@ -154,7 +204,7 @@ export default function Progress() {
               </div>
               <div className="h-64 w-full min-h-[256px] overflow-hidden">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                  <ComposedChart data={TREND_DATA} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <ComposedChart data={trendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#2D8F6F" stopOpacity={0.3}/>
@@ -187,7 +237,7 @@ export default function Progress() {
                 Weak Areas (Bottom 5)
               </h2>
               <div className="flex-1 space-y-4 overflow-y-auto pr-2">
-                {WEAK_AREAS.map((area, idx) => (
+                {weakAreas.map((area, idx) => (
                   <div key={idx} className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-center">
                       <span className="text-sm font-bold text-gray-800">{area.topic}</span>
@@ -281,7 +331,7 @@ export default function Progress() {
               </div>
               
               <div className="flex-1 space-y-3 overflow-y-auto pr-2">
-                {REVISION_QUEUE.map((item) => (
+                {revisionQueue.map((item) => (
                   <div key={item.id} className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:bg-white hover:border-orange-200 transition-colors cursor-pointer group">
                     <div className="flex justify-between items-start mb-2">
                       <span className="text-sm font-bold text-gray-900 group-hover:text-orange-600 transition-colors">{item.topic}</span>

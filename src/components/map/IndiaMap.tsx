@@ -56,6 +56,26 @@ const getMockData = (layer: MapLayer): GeoJSON.FeatureCollection => {
       properties: { name: 'Godavari River', length: '1465 km', significance: 'Dakshin Ganga' },
       geometry: { type: 'LineString', coordinates: [[73.5, 19.9], [77.3, 18.8], [80.8, 17.5], [82.3, 16.9]] }
     });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Brahmaputra River', length: '2900 km', significance: 'Lifeline of Assam & NE India' },
+      geometry: { type: 'LineString', coordinates: [[82.0, 30.8], [91.5, 29.2], [95.3, 28.1], [91.7, 26.2], [89.8, 24.0]] }
+    });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Narmada River', length: '1312 km', significance: 'West-flowing Rift Valley River' },
+      geometry: { type: 'LineString', coordinates: [[81.7, 22.7], [78.8, 22.8], [75.8, 22.1], [72.6, 21.7]] }
+    });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Krishna River', length: '1400 km', significance: 'Major Peninsular East-Flowing River' },
+      geometry: { type: 'LineString', coordinates: [[73.7, 17.9], [76.5, 16.3], [79.5, 16.5], [81.0, 15.8]] }
+    });
+    features.push({
+      type: 'Feature',
+      properties: { name: 'Cauvery River', length: '805 km', significance: 'Sacred River of South India' },
+      geometry: { type: 'LineString', coordinates: [[75.5, 12.4], [77.2, 12.2], [78.7, 10.8], [79.8, 11.1]] }
+    });
   } else if (layer === 'soil') {
     features.push({
       type: 'Feature',
@@ -476,6 +496,19 @@ export default function IndiaMap() {
   return (
     <div className="relative w-full h-full min-h-[400px] rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
       <div ref={mapContainer} className="absolute inset-0 w-full h-full" />
+      {activeLayers.size > 0 && (
+        <div className="absolute bottom-4 left-4 z-10 bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl px-3.5 py-2.5 shadow-sm max-w-xs">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">Active Map Layers</div>
+          <div className="flex flex-wrap gap-2">
+            {Array.from(activeLayers).map((layer) => (
+              <div key={layer} className="flex items-center gap-1.5 text-xs font-medium text-gray-700 bg-gray-50 px-2 py-0.5 rounded-md border border-gray-100">
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: LAYER_COLORS[layer] }} />
+                <span className="capitalize">{layer}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Layers, Map as MapIcon, Clock, ChevronLeft, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -98,6 +99,7 @@ const LAYER_DETAILS: Record<MapLayer, { title: string; description: string; keyF
 
 export default function VisualEngine() {
   const { activeLayers, toggleLayer, selectedEra, selectedEntity, selectedMapLayer, setSelectedMapLayer } = useVisualStore();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleLayerClick = (layerId: MapLayer) => {
     if (selectedMapLayer === layerId) {
@@ -128,8 +130,10 @@ export default function VisualEngine() {
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input 
               type="text" 
-              placeholder="Search places, dynasties, concepts..." 
-              className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30] w-64"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter layers (rivers, historical, biosphere)..." 
+              className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30] w-72"
             />
           </div>
         </div>
@@ -143,11 +147,18 @@ export default function VisualEngine() {
             <h2 className="font-bold text-[#1A1A1F]">Map Layers</h2>
           </div>
           <div className="flex-1 overflow-y-auto p-4 space-y-6">
-            {(['Geography', 'History'] as LayerCategory[]).map(category => (
+            {(['Geography', 'History', 'Economy', 'Science'] as LayerCategory[]).map(category => {
+              const filteredLayers = LAYERS.filter(
+                layer =>
+                  layer.category === category &&
+                  (!searchQuery.trim() || layer.label.toLowerCase().includes(searchQuery.toLowerCase()))
+              );
+              if (filteredLayers.length === 0) return null;
+              return (
               <div key={category} className="space-y-2">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider px-2">{category}</h3>
                 <div className="space-y-1">
-                  {LAYERS.filter(layer => layer.category === category).map(layer => {
+                  {filteredLayers.map(layer => {
                     const isActive = activeLayers.has(layer.id);
                     return (
                       <div
@@ -185,7 +196,8 @@ export default function VisualEngine() {
                   })}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           
           {/* Layer Details Panel (Shows when a map layer is selected) */}

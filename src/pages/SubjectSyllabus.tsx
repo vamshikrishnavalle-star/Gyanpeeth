@@ -1,17 +1,62 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SYLLABUS_DATA } from '../lib/syllabus';
-import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, CheckCircle2, Circle } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronDown, ChevronUp, CheckCircle2, Circle, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { apiFetch } from '../lib/apiClient';
 
 export default function SubjectSyllabus() {
   const { subject } = useParams<{ subject: string }>();
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null);
   const [masteredTopics, setMasteredTopics] = useState<Set<string>>(new Set());
+  const [remoteTopics, setRemoteTopics] = useState<any[] | null>(null);
+  const [syncing, setSyncing] = useState(false);
 
-  const data = SYLLABUS_DATA.find(s => 
+  const loadSyllabus = async () => {
+    if (!subject) return;
+    try {
+      const res = await fetch(`/api/syllabus?subject=${encodeURIComponent(subject.toLowerCase())}`);
+      const json = await res.json();
+      const first = Array.isArray(json.subjects) ? json.subjects[0] : null;
+      if (first && Array.isArray(first.topics) && first.topics.length > 0) {
+        setRemoteTopics(
+          first.topics.map((t: any) => ({
+            name: t.title,
+            mastery: 50,
+            upscRelevance: t.upscRelevance || 'High',
+            details: {
+              overview: t.overview,
+              subTopics: t.subtopics || [],
+              keyFacts: t.keyFacts || [],
+            },
+          }))
+        );
+      }
+    } catch (err) {
+      console.warn('Using local syllabus fallback:', err);
+    }
+  };
+
+  useEffect(() => {
+    loadSyllabus();
+  }, [subject]);
+
+  const handleSyncSyllabus = async () => {
+    setSyncing(true);
+    try {
+      await apiFetch('/api/cron/daily-sync', { method: 'POST' });
+      await loadSyllabus();
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const localData = SYLLABUS_DATA.find(s => 
     s.subject.toLowerCase().replace(' & ', '-') === subject?.toLowerCase()
   );
+  const data = localData
+    ? { ...localData, topics: remoteTopics && remoteTopics.length > 0 ? remoteTopics : localData.topics }
+    : null;
 
   if (!data) {
     return <div className="p-6">Subject not found</div>;
@@ -40,10 +85,20 @@ export default function SubjectSyllabus() {
         <Link to="/dashboard" className="flex items-center gap-2 text-gray-500 hover:text-gray-900 mb-6 w-fit">
           <ArrowLeft size={20} /> Back to Dashboard
         </Link>
-        <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
-          <BookOpen className="text-[#C45D30]" size={32} />
-          {data.subject} - Visual Syllabus
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <h1 className="text-3xl font-bold flex items-center gap-3">
+            <BookOpen className="text-[#C45D30]" size={32} />
+            {data.subject} - Visual Syllabus
+          </h1>
+          <button
+            onClick={handleSyncSyllabus}
+            disabled={syncing}
+            className="flex items-center gap-2 px-4 py-2 bg-[#1A1A1F] text-white rounded-xl text-sm font-medium hover:bg-black transition-colors disabled:opacity-50"
+          >
+            <RefreshCw size={15} className={syncing ? 'animate-spin' : ''} />
+            {syncing ? 'Syncing...' : 'Sync Syllabus'}
+          </button>
+        </div>
         <div className="space-y-4">
           {data.topics.map((topic, i) => {
             const isExpanded = expandedTopic === topic.name;
