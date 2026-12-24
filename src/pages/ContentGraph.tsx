@@ -267,26 +267,26 @@ export default function ContentGraph() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
-      <header className="bg-white border-b border-gray-200 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
-        <div className="flex items-center gap-4">
-          <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="md:hidden p-2 hover:bg-gray-100 rounded-full">
+      <header className="bg-white border-b border-gray-200 px-3 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sticky top-0 z-20">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="md:hidden p-2 hover:bg-gray-100 rounded-full shrink-0" aria-label="Toggle content sidebar">
             {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-900">
+          <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-900 shrink-0">
             <ArrowLeft size={20} />
           </Link>
-          <div>
-            <h1 className="text-xl font-bold text-[#1A1A1F] flex items-center gap-2">
-              <Scale className="text-[#C45D30]" size={24} />
-              Interactive Content Graph
+          <div className="min-w-0">
+            <h1 className="text-base sm:text-xl font-bold text-[#1A1A1F] flex items-center gap-2 truncate">
+              <Scale className="text-[#C45D30] shrink-0" size={20} />
+              <span className="truncate">Interactive Content Graph</span>
             </h1>
             <p className="text-xs text-gray-500 hidden sm:block">Deep Dive • Active Recall Flashcards • Quick Quizzes • AI Practice</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5 sm:pb-0">
           <button
             onClick={() => setViewMode((v) => (v === 'modules' ? 'mindmap' : 'modules'))}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
               viewMode === 'mindmap'
                 ? 'bg-[#C45D30] text-white'
                 : 'bg-[#FCEADE] text-[#C45D30] hover:bg-[#f8d7be]'
@@ -295,23 +295,30 @@ export default function ContentGraph() {
             <GitBranch size={14} />
             {viewMode === 'mindmap' ? 'Back to Modules' : 'Concept Map'}
           </button>
-          <Link to="/syllabus" className="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200 transition-colors">
+          <Link to="/syllabus" className="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-xs font-bold whitespace-nowrap shrink-0 hover:bg-gray-200 transition-colors">
             Full Syllabus
           </Link>
-          <Link to="/visual-engine" className="px-3 py-1.5 rounded-lg bg-[#1A1A1F] text-white text-xs font-bold hover:bg-black transition-colors">
+          <Link to="/visual-engine" className="px-3 py-1.5 rounded-lg bg-[#1A1A1F] text-white text-xs font-bold whitespace-nowrap shrink-0 hover:bg-black transition-colors">
             Visual Map
           </Link>
-          <Link to="/mock-tests" className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors">
+          <Link to="/mock-tests" className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold whitespace-nowrap shrink-0 hover:bg-blue-100 transition-colors">
             PYQ Bank
           </Link>
         </div>
       </header>
 
       <div className="flex-1 flex overflow-hidden relative">
+        {/* Mobile Sidebar Backdrop */}
+        {isSidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 z-20 md:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        )}
         {/* Sidebar */}
-        <div className={`${isSidebarOpen ? 'fixed inset-0 z-10 bg-white' : 'hidden'} md:static md:flex w-76 bg-white border-r border-gray-200 flex-col overflow-y-auto shrink-0`}>
-          <div className="p-3 border-b border-gray-100">
-            <div className="relative">
+        <div className={`${isSidebarOpen ? 'fixed inset-y-0 left-0 z-30 flex w-72 max-w-[85vw] shadow-2xl' : 'hidden'} md:static md:flex md:w-72 lg:w-80 md:shadow-none bg-white border-r border-gray-200 flex-col overflow-y-auto shrink-0`}>
+          <div className="p-3 border-b border-gray-100 flex items-center gap-2">
+            <div className="relative flex-1">
               <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
@@ -321,6 +328,9 @@ export default function ContentGraph() {
                 className="w-full pl-9 pr-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30]"
               />
             </div>
+            <button onClick={() => setIsSidebarOpen(false)} className="md:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 shrink-0" aria-label="Close sidebar">
+              <X size={18} />
+            </button>
           </div>
           {subjects.map(subject => (
             <div key={subject.id} className="border-b border-gray-100">
@@ -429,7 +439,7 @@ export default function ContentGraph() {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 overflow-auto bg-[#FAFAF7] p-6" onClick={() => isSidebarOpen && setIsSidebarOpen(false)}>
+        <div className="flex-1 overflow-auto bg-[#FAFAF7] p-3 sm:p-6" onClick={() => isSidebarOpen && setIsSidebarOpen(false)}>
           <div key={viewMode === 'mindmap' ? 'mindmap' : `${activeSubject}-${activeTopicId}-${activeSubTopicId}`} className="max-w-6xl mx-auto h-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
             {viewMode === 'mindmap' ? (
               <MindMapView

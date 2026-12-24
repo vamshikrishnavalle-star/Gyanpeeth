@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { auth } from '../firebase';
 import { signOut } from 'firebase/auth';
-import { motion } from 'motion/react';
-import { Flame, BookOpen, Clock, LogOut, Map as MapIcon, BrainCircuit, Languages, PenTool, Newspaper, ShieldAlert, Users, Calendar, History, Target, ChevronRight, TrendingUp, Award, LayoutDashboard } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Flame, BookOpen, Clock, LogOut, Map as MapIcon, BrainCircuit, Languages, PenTool, Newspaper, ShieldAlert, Users, Calendar, History, Target, ChevronRight, TrendingUp, Award, LayoutDashboard, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SubjectTimeBreakdown, PerformanceInsights, StudyActivityHeatmap } from '../components/Analytics';
@@ -9,6 +10,7 @@ import { SubjectTimeBreakdown, PerformanceInsights, StudyActivityHeatmap } from 
 export default function Dashboard() {
   const { t, toggleLanguage, language } = useLanguage();
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     signOut(auth);
@@ -54,40 +56,103 @@ export default function Dashboard() {
         </div>
       </aside>
 
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 bg-black/40 z-40 lg:hidden"
+            />
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: 'tween', duration: 0.22 }}
+              className="fixed inset-y-0 left-0 w-72 max-w-[82vw] bg-white z-50 flex flex-col shadow-2xl lg:hidden"
+            >
+              <div className="px-5 py-4 flex items-center justify-between border-b border-gray-200">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 bg-gradient-to-br from-[#C45D30] to-[#E27A4D] rounded-xl flex items-center justify-center text-white shadow-md">
+                    <BookOpen size={20} />
+                  </div>
+                  <h2 className="text-xl font-serif font-bold text-gray-900">Gyanpeeth</h2>
+                </div>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-lg text-gray-500 hover:bg-gray-100"
+                  aria-label="Close navigation menu"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+              <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+                {navLinks.map((link, i) => {
+                  const isActive = location.pathname === link.to;
+                  return (
+                    <Link
+                      key={i}
+                      to={link.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all ${
+                        isActive ? 'bg-[#1E3A6D] text-white shadow-md' : 'text-gray-700 hover:bg-gray-50'
+                      }`}
+                    >
+                      <link.icon size={20} className={isActive ? 'text-white' : 'text-gray-400'} />
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0">
         {/* Topbar */}
-        <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30 shadow-sm lg:justify-end">
-          {/* Mobile Logo */}
-          <div className="flex items-center gap-3 lg:hidden">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#C45D30] to-[#E27A4D] rounded-xl flex items-center justify-center text-white shadow-md">
-              <BookOpen size={22} />
+        <header className="bg-white border-b border-gray-200 px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-sm lg:justify-end">
+          {/* Mobile Menu + Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 lg:hidden min-w-0">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-2 rounded-xl text-gray-600 hover:bg-gray-100 shrink-0"
+              aria-label="Open navigation menu"
+            >
+              <Menu size={22} />
+            </button>
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#C45D30] to-[#E27A4D] rounded-xl flex items-center justify-center text-white shadow-md shrink-0">
+              <BookOpen size={18} />
             </div>
-            <h1 className="text-2xl font-serif font-bold text-gray-900 tracking-tight">Gyanpeeth</h1>
+            <h1 className="text-lg sm:text-2xl font-serif font-bold text-gray-900 tracking-tight truncate">Gyanpeeth</h1>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-5">
+          <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
             <button 
               onClick={toggleLanguage}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-sm font-medium transition-all"
+              className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-700 text-xs sm:text-sm font-medium transition-all"
               aria-label="Toggle language"
             >
-              <Languages size={18} className="text-gray-500" />
+              <Languages size={17} className="text-gray-500" />
               <span className="hidden sm:inline">{language === 'en' ? 'English' : language === 'hi' ? 'हिंदी' : language === 'te' ? 'తెలుగు' : language === 'ta' ? 'தமிழ்' : 'Bilingual'}</span>
             </button>
-            <Link to="/progress" className="flex items-center gap-2 bg-orange-50 border border-orange-100 text-orange-600 px-4 py-2 rounded-full font-bold text-sm hover:bg-orange-100 transition-colors shadow-sm">
-              <Flame size={18} className="fill-current" />
-              <span>12 {t('streak')}</span>
+            <Link to="/progress" className="flex items-center gap-1 sm:gap-2 bg-orange-50 border border-orange-100 text-orange-600 px-2.5 sm:px-4 py-2 rounded-full font-bold text-xs sm:text-sm hover:bg-orange-100 transition-colors shadow-sm whitespace-nowrap">
+              <Flame size={16} className="fill-current" />
+              <span>12<span className="hidden sm:inline"> {t('streak')}</span></span>
             </Link>
             <div className="h-8 w-px bg-gray-200 hidden sm:block"></div>
-            <Link to="/settings" className="flex items-center gap-3 px-2 py-1.5 rounded-full hover:bg-gray-50 transition-colors group">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-r from-gray-700 to-gray-900 flex items-center justify-center text-sm font-bold text-white shadow-sm group-hover:shadow transition-all">
+            <Link to="/settings" className="flex items-center gap-2 px-1 sm:px-2 py-1 rounded-full hover:bg-gray-50 transition-colors group">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-gray-700 to-gray-900 flex items-center justify-center text-xs sm:text-sm font-bold text-white shadow-sm group-hover:shadow transition-all">
                 {auth.currentUser?.email?.charAt(0).toUpperCase() || 'U'}
               </div>
               <span className="hidden sm:inline font-medium text-gray-700 group-hover:text-gray-900">Profile</span>
             </Link>
-            <button onClick={handleLogout} className="p-2.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors" aria-label="Logout">
-              <LogOut size={20} />
+            <button onClick={handleLogout} className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors" aria-label="Logout">
+              <LogOut size={18} />
             </button>
           </div>
         </header>
@@ -187,17 +252,17 @@ export default function Dashboard() {
 
             {/* Subject Progress */}
             <section>
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                  <TrendingUp className="text-orange-600" size={24} />
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+                  <TrendingUp className="text-orange-600" size={22} />
                   {t('syllabusProgress')}
                 </h3>
-                <Link to="/diagnostic" className="text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 bg-orange-50 px-3 py-1.5 rounded-lg transition-colors">
-                  <BrainCircuit size={16} />
+                <Link to="/diagnostic" className="text-xs sm:text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 bg-orange-50 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap">
+                  <BrainCircuit size={15} />
                   {t('retakeDiagnostic')}
                 </Link>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
                 {[
                   { name: t('history'), color: '#C45D30', bg: '#FCEADE', progress: 45 },
                   { name: t('geography'), color: '#1B7A4E', bg: '#E0F5EC', progress: 62 },
@@ -252,8 +317,8 @@ export default function Dashboard() {
 
             {/* Growth Tools */}
             <section>
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Growth Tools</h3>
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-5">
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-5">Growth Tools</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                 {[
                   { to: "/mains-lab", icon: PenTool, title: "Mains Lab", desc: "AI Answer Evaluation", color: "text-orange-600", bg: "bg-orange-50", hoverBg: "group-hover:bg-orange-600" },
                   { to: "/current-affairs", icon: Newspaper, title: "Daily Brief", desc: "Current Affairs & PDF", color: "text-blue-700", bg: "bg-blue-50", hoverBg: "group-hover:bg-blue-700" },

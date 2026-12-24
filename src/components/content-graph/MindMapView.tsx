@@ -67,7 +67,8 @@ export default function MindMapView({
         </div>
       </div>
 
-      <div className="relative flex-1 min-h-[420px] rounded-2xl bg-[#FAFAF7] border border-gray-200 overflow-hidden">
+      {/* Desktop Interactive Node-Edge Canvas */}
+      <div className="hidden md:block relative flex-1 min-h-[420px] rounded-2xl bg-[#FAFAF7] border border-gray-200 overflow-hidden">
         <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
           {EDGES.map((edge, idx) => {
             const a = NODES.find((n) => n.id === edge.from)!;
@@ -100,7 +101,7 @@ export default function MindMapView({
                 top: `${node.y}%`,
                 borderColor: isSelected ? node.color : '#E5E7EB',
               }}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-2.5 rounded-xl bg-white border-2 shadow-sm hover:shadow-md transition-all text-left w-36 sm:w-44 ${
+              className={`absolute -translate-x-1/2 -translate-y-1/2 px-3.5 py-2.5 rounded-xl bg-white border-2 shadow-sm hover:shadow-md transition-all text-left w-40 lg:w-44 ${
                 isSelected ? 'scale-105 z-10' : 'z-0'
               }`}
             >
@@ -111,6 +112,39 @@ export default function MindMapView({
                 </span>
               </div>
               <div className="text-xs sm:text-sm font-bold text-[#1A1A1F] leading-tight">{node.label}</div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Mobile Touch-Friendly Card Grid */}
+      <div className="md:hidden grid grid-cols-1 gap-3">
+        {NODES.map((node) => {
+          const links = EDGES.filter((e) => e.from === node.id || e.to === node.id).map((e) => e.label);
+          return (
+            <button
+              key={node.id}
+              onClick={() => onSelectNode(node.subject, node.topicId, node.subTopicId)}
+              className="w-full text-left bg-[#FAFAF7] border border-gray-200 rounded-2xl p-4 hover:border-gray-300 transition-colors"
+              style={{ borderLeftWidth: '4px', borderLeftColor: node.color }}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: node.color }}>
+                  {node.paper}
+                </span>
+                <ArrowRight size={14} className="text-gray-400 shrink-0" />
+              </div>
+              <div className="text-base font-bold text-[#1A1A1F]">{node.label}</div>
+              <p className="text-xs text-gray-600 mt-1 leading-relaxed">{node.summary}</p>
+              {links.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2.5">
+                  {links.map((lbl, i) => (
+                    <span key={i} className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-600">
+                      ↔ {lbl}
+                    </span>
+                  ))}
+                </div>
+              )}
             </button>
           );
         })}

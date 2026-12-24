@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Layers, Map as MapIcon, Clock, ChevronLeft, Search, ArrowRight, Play, Pause, GitCompare } from 'lucide-react';
+import { Layers, Map as MapIcon, Clock, ChevronLeft, Search, ArrowRight, Play, Pause, GitCompare, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import IndiaMap from '../components/map/IndiaMap';
 import HistoryTimeline from '../components/timeline/HistoryTimeline';
@@ -195,6 +195,8 @@ export default function VisualEngine() {
   } = useVisualStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [playingHistory, setPlayingHistory] = useState(false);
+  const [mobileLayersOpen, setMobileLayersOpen] = useState(false);
+  const [mobileLegendOpen, setMobileLegendOpen] = useState(false);
 
   const activeEmpire = HISTORICAL_EMPIRES_BY_ID[selectedEntity || 'maurya'] || HISTORICAL_EMPIRES_BY_ID.maurya;
   const historicalOn = activeLayers.has('historical');
@@ -218,47 +220,81 @@ export default function VisualEngine() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF7] flex flex-col h-screen overflow-hidden">
+    <div className="min-h-screen lg:h-screen bg-[#FAFAF7] flex flex-col lg:overflow-hidden">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between z-10 shrink-0">
-        <div className="flex items-center gap-4">
-          <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-lg transition-colors text-gray-600">
-            <ChevronLeft size={20} />
-          </Link>
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#1A1A1F] rounded-lg flex items-center justify-center text-white">
-              <MapIcon size={18} />
-            </div>
-            <div>
-              <h1 className="text-lg font-serif font-bold text-[#1A1A1F] leading-tight">Visual Engine — Official India Map</h1>
-              <p className="text-xs text-gray-500">Composite India Boundaries • Connected to Full UPSC Syllabus</p>
+      <header className="bg-white border-b border-gray-200 px-3 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 z-20 shrink-0">
+        <div className="flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-lg transition-colors text-gray-600 shrink-0">
+              <ChevronLeft size={20} />
+            </Link>
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 bg-[#1A1A1F] rounded-lg flex items-center justify-center text-white shrink-0">
+                <MapIcon size={17} />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-base sm:text-lg font-serif font-bold text-[#1A1A1F] leading-tight truncate">
+                  <span className="sm:hidden">Visual Engine</span>
+                  <span className="hidden sm:inline">Visual Engine — Official India Map</span>
+                </h1>
+                <p className="text-[11px] sm:text-xs text-gray-500 truncate hidden sm:block">
+                  Composite India Boundaries • Connected to Full UPSC Syllabus
+                </p>
+              </div>
             </div>
           </div>
+
+          <button
+            onClick={() => setMobileLayersOpen(true)}
+            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1A1A1F] text-white text-xs font-bold shrink-0"
+          >
+            <Layers size={14} />
+            Layers ({activeLayers.size})
+          </button>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter rivers, Himalayas, passes..."
-              className="pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30] w-64 sm:w-72"
-            />
-          </div>
+        <div className="relative w-full sm:w-72">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Filter rivers, Himalayas, passes..."
+            className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#C45D30]"
+          />
         </div>
       </header>
 
-      <main className="flex-1 flex overflow-hidden">
-        {/* Left Sidebar - Layers */}
-        <aside className="w-80 bg-white border-r border-gray-200 flex flex-col shrink-0 z-10">
+      <main className="flex-1 flex flex-col lg:flex-row lg:overflow-hidden relative">
+        {/* Mobile Backdrop */}
+        {mobileLayersOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 z-30 lg:hidden"
+            onClick={() => setMobileLayersOpen(false)}
+          />
+        )}
+
+        {/* Left Sidebar - Layers (Slide-over drawer on mobile) */}
+        <aside
+          className={`${
+            mobileLayersOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] bg-white border-r border-gray-200 flex flex-col shrink-0 transition-transform duration-200 shadow-2xl lg:shadow-none`}
+        >
           <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Layers size={18} className="text-[#5A5A65]" />
               <h2 className="font-bold text-sm text-[#1A1A1F]">Map Layers</h2>
             </div>
-            <span className="text-xs font-semibold text-gray-500">{activeLayers.size} active</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-gray-500">{activeLayers.size} active</span>
+              <button
+                onClick={() => setMobileLayersOpen(false)}
+                className="lg:hidden p-1 rounded-lg text-gray-500 hover:bg-gray-100"
+                aria-label="Close layers"
+              >
+                <X size={18} />
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 overflow-y-auto p-3 space-y-5">
@@ -382,13 +418,15 @@ export default function VisualEngine() {
         </aside>
 
         {/* Main Area: Official India Map + Timeline */}
-        <div className="flex-1 flex flex-col relative bg-[#F2F0EB]">
-          <div className="flex-1 p-4 relative z-0">
-            <IndiaMap />
+        <div className="flex-1 flex flex-col relative bg-[#F2F0EB] min-w-0">
+          <div className="flex-1 p-2.5 sm:p-4 relative z-0 min-h-[420px] lg:min-h-0 flex flex-col">
+            <div className="flex-1 relative min-h-[400px]">
+              <IndiaMap />
+            </div>
 
             {/* Interactive Historical Dynasty Selector Bar (only when Historical Boundaries is ON) */}
             {historicalOn && (
-              <div className="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 max-w-[92%] bg-white/95 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+              <div className="absolute bottom-5 left-4 right-4 sm:bottom-7 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-20 sm:max-w-[92%] bg-white/95 backdrop-blur-md border border-gray-200 rounded-2xl shadow-lg px-2.5 py-2 flex items-center gap-1.5 overflow-x-auto">
                 <button
                   onClick={() => {
                     setCompareAllHistorical(false);
@@ -442,11 +480,33 @@ export default function VisualEngine() {
               </div>
             )}
 
+            {/* Mobile Legend Toggle Button */}
+            <button
+              onClick={() => setMobileLegendOpen((o) => !o)}
+              className="sm:hidden absolute top-5 right-5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 backdrop-blur-md rounded-xl border border-gray-200 shadow-md text-xs font-bold text-[#1A1A1F]"
+            >
+              <span className="w-2 h-2 rounded-full bg-green-500" />
+              Legend ({activeLayers.size})
+            </button>
+
             {/* Floating Active Legend */}
-            <div className="absolute top-7 right-7 w-64 bg-white/92 backdrop-blur-md rounded-2xl border border-gray-200 shadow-lg p-4 z-20">
+            <div
+              className={`${
+                mobileLegendOpen ? 'block' : 'hidden'
+              } sm:block absolute top-14 right-5 sm:top-7 sm:right-7 w-56 sm:w-64 bg-white/95 backdrop-blur-md rounded-2xl border border-gray-200 shadow-lg p-4 z-20`}
+            >
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-xs font-bold text-[#1A1A1F] uppercase tracking-wider">Active Legend</h3>
-                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                  <button
+                    onClick={() => setMobileLegendOpen(false)}
+                    className="sm:hidden text-gray-400 hover:text-gray-700"
+                    aria-label="Close legend"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
@@ -476,11 +536,11 @@ export default function VisualEngine() {
           </div>
 
           {/* Timeline Container */}
-          <div className="h-64 bg-white border-t border-gray-200 p-4 shrink-0 z-10 flex flex-col">
-            <div className="flex items-center justify-between mb-2 shrink-0">
+          <div className="h-60 sm:h-64 bg-white border-t border-gray-200 p-3 sm:p-4 shrink-0 z-10 flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0">
               <div className="flex items-center gap-2">
-                <Clock size={18} className="text-[#5A5A65]" />
-                <h2 className="font-bold text-sm text-[#1A1A1F]">Historical Timeline (Synced to India Map)</h2>
+                <Clock size={17} className="text-[#5A5A65]" />
+                <h2 className="font-bold text-xs sm:text-sm text-[#1A1A1F]">Historical Timeline (Synced to India Map)</h2>
               </div>
               {selectedEra && (
                 <div className="text-xs font-semibold bg-[#FAFAF7] px-3 py-1 rounded-lg border border-gray-200 text-[#1A1A1F]">

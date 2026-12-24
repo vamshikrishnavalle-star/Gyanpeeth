@@ -145,51 +145,51 @@ export default function CurrentAffairs() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] pb-12">
-      <header className="bg-white border-b border-gray-100 px-6 py-4 sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+      <header className="bg-white border-b border-gray-100 px-4 sm:px-6 py-3.5 sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors shrink-0">
               <ArrowLeft size={20} className="text-gray-600" />
             </Link>
-            <div>
-              <h1 className="text-xl font-serif font-bold text-[#1A1A1F] flex items-center gap-2">
-                <Newspaper size={20} className="text-[#C45D30]" />
-                News, Current Affairs & English Proficiency
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-xl font-serif font-bold text-[#1A1A1F] flex items-center gap-2 truncate">
+                <Newspaper size={20} className="text-[#C45D30] shrink-0" />
+                <span className="truncate">Current Affairs & English Brief</span>
               </h1>
-              <div className="flex items-center gap-2 text-xs text-gray-500 mt-0.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-500 mt-0.5">
                 <span className="inline-flex items-center gap-1 font-medium text-[#1B7A4E]">
                   <Database size={12} />
                   {cacheInfo.cacheHit ? 'Upstash Redis Hit' : cacheInfo.source === 'postgres' ? 'Postgres Live' : 'Fallback Feed'}
                 </span>
                 {cacheInfo.lastSyncedAt && (
-                  <span>• Last synced: {new Date(cacheInfo.lastSyncedAt).toLocaleString('en-IN')}</span>
+                  <span className="hidden sm:inline">• Last synced: {new Date(cacheInfo.lastSyncedAt).toLocaleString('en-IN')}</span>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
             <button
               onClick={handleSyncNow}
               disabled={syncing}
-              className="flex items-center gap-2 px-4 py-2 bg-[#1A1A1F] text-white rounded-xl text-sm font-medium hover:bg-black transition-colors disabled:opacity-50"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 bg-[#1A1A1F] text-white rounded-xl text-xs sm:text-sm font-medium hover:bg-black transition-colors disabled:opacity-50 whitespace-nowrap"
             >
-              <RefreshCw size={15} className={syncing ? 'animate-spin' : ''} />
-              {syncing ? 'Syncing RSS & DB...' : 'Sync / Refresh Now'}
+              <RefreshCw size={14} className={syncing ? 'animate-spin' : ''} />
+              {syncing ? 'Syncing...' : 'Sync Now'}
             </button>
             <button
               onClick={handleDownloadPDF}
               disabled={loading || generatingPDF || briefs.length === 0}
-              className="flex items-center gap-2 px-4 py-2 bg-[#C45D30] text-white rounded-xl text-sm font-medium hover:bg-[#b05027] transition-colors disabled:opacity-50"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-4 py-2 bg-[#C45D30] text-white rounded-xl text-xs sm:text-sm font-medium hover:bg-[#b05027] transition-colors disabled:opacity-50 whitespace-nowrap"
             >
-              {generatingPDF ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+              {generatingPDF ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />}
               Export PDF
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-8">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {syncMessage && (
           <div className="mb-6 px-4 py-3 rounded-xl bg-white border border-gray-200 text-sm text-gray-700 shadow-sm">
             {syncMessage}
@@ -197,8 +197,8 @@ export default function CurrentAffairs() {
         )}
 
         {/* Source Tabs & Search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 sm:mb-8">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1 sm:pb-0">
             {SOURCES.map((src) => (
               <button
                 key={src}

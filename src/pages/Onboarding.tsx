@@ -100,7 +100,7 @@ export default function Onboarding({ onComplete }: { onComplete: () => void }) {
               >
                 <div>
                   <h3 className="text-lg font-medium mb-4">Preferred Language</h3>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {LANGUAGES.map(l => (
                       <button
                         key={l.id}

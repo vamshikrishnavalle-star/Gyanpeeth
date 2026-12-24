@@ -103,38 +103,38 @@ export default function Progress() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF7] flex flex-col">
-      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-20">
-        <div className="flex items-center gap-4">
-          <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-900">
+      <header className="bg-white border-b border-gray-200 px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 sticky top-0 z-20">
+        <div className="flex items-center gap-3 min-w-0">
+          <Link to="/dashboard" className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-900 shrink-0">
             <ArrowLeft size={20} />
           </Link>
-          <div>
-            <h1 className="text-xl font-bold text-[#1A1A1F] flex items-center gap-2">
-              <Activity className="text-[#2D8F6F]" size={24} />
-              Knowledge Graph & Progress
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold text-[#1A1A1F] flex items-center gap-2 truncate">
+              <Activity className="text-[#2D8F6F] shrink-0" size={22} />
+              <span className="truncate">Knowledge Graph & Progress</span>
             </h1>
-            <p className="text-sm text-gray-500">Track your mastery and optimize your revision</p>
+            <p className="text-xs sm:text-sm text-gray-500 truncate">Track your mastery and optimize your revision</p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-600">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span className="text-xs font-medium px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 whitespace-nowrap">
             {cacheHit ? 'Upstash Redis Hit' : analyticsSource === 'postgres' ? 'Postgres Live' : 'Demo Baseline'}
           </span>
           <button
             onClick={handleQuickLogSession}
             disabled={loggingSession}
-            className="px-3.5 py-2 bg-[#1A1A1F] text-white rounded-full text-xs font-bold hover:bg-black transition-colors disabled:opacity-50"
+            className="px-3.5 py-2 bg-[#1A1A1F] text-white rounded-full text-xs font-bold hover:bg-black transition-colors disabled:opacity-50 whitespace-nowrap"
           >
             {loggingSession ? 'Logging...' : '+ Log 15m Session'}
           </button>
-          <div className="flex items-center gap-1.5 bg-orange-50 text-orange-600 px-4 py-2 rounded-full font-bold text-sm border border-orange-100">
-            <Flame size={18} className="fill-current" />
+          <div className="flex items-center gap-1.5 bg-orange-50 text-orange-600 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm border border-orange-100 whitespace-nowrap">
+            <Flame size={16} className="fill-current" />
             <span>12 Day Streak</span>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 p-6 overflow-y-auto">
+      <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
         <div className="max-w-7xl mx-auto space-y-6">
           
           {/* Top Row: Stats & Badges */}

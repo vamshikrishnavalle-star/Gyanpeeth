@@ -36,10 +36,13 @@
   --color-accent-highlight: #FFD166;
 }
 
+html,
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 .markdown-body {
