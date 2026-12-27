@@ -7,6 +7,19 @@
 
 ---
 
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    A["UPSC Syllabus & RSS News Feeds"] --> B["Next.js / Node API + RAG & NLP Pipeline"]
+    B --> C["Neon PostgreSQL (38 Topics, 40 Charts)"]
+    B --> D["AI Answer Evaluator + Flashcards / Voice"]
+    C --> E["Split-View Workspace + Composite India Map (Vercel)"]
+    D --> E
+```
+
+---
+
 ## Key Features
 
 ### 1. Complete 15-Subject UPSC Syllabus (Split-View Half-Tab Workspace)
